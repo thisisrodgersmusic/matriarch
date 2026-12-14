@@ -1,6 +1,7 @@
 #include "DSP/AnalogEngine/Engine.h"
 #include "Presets/Bank.h"
 #include <iostream>
+#include <set>
 using namespace lab;
 int main() {
   Keys k;
@@ -49,7 +50,12 @@ int main() {
     if (e.index != 45)
       return 11;
   }
+  std::set<std::string> uniqueNames;
+  std::set<uint64_t> signatures;
   for (int n = 0; n < int(std::size(names)); n++) {
+    if (!uniqueNames.insert(names[n]).second)
+      return 12;
+    uint64_t signature = 17;
     Engine e;
     auto p = preset(n);
     e.keys.note(57, .8);
@@ -65,9 +71,12 @@ int main() {
         if (!std::isfinite(x) || std::abs(x) > 1)
           return 4;
         energy += x * x;
+        signature = signature * 1712691667u + uint64_t(std::lround(x * 32767));
       }
     }
     std::cout << names[n] << " rms " << std::sqrt(energy / 96000) << "\n";
+    if (!signatures.insert(signature).second)
+      return 13;
     if (energy < .001)
       return 5;
   }

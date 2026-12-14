@@ -1,20 +1,35 @@
 #pragma once
 #include "Classics.h"
+#include "Factory.h"
 namespace lab {
-inline constexpr const char *factoryNames[] = {"Init",
-                                               "Analog Bass",
-                                               "Saturated Bass",
-                                               "Classic Analog Lead",
-                                               "Indie Dance Bass",
-                                               "Melodic Techno Lead",
-                                               "Acid Sequence",
-                                               "Analog Pluck",
-                                               "Paraphonic Chords",
-                                               "Stereo Pads",
-                                               "Dark Drone",
-                                               "Modular FM",
-                                               "BBD Atmospheres"};
-inline constexpr int factoryCount = std::size(factoryNames);
+inline constexpr const char *originalNames[] = {"Init",
+                                                "Analog Bass",
+                                                "Saturated Bass",
+                                                "Classic Analog Lead",
+                                                "Indie Dance Bass",
+                                                "Melodic Techno Lead",
+                                                "Acid Sequence",
+                                                "Analog Pluck",
+                                                "Paraphonic Chords",
+                                                "Stereo Pads",
+                                                "Dark Drone",
+                                                "Modular FM",
+                                                "BBD Atmospheres"};
+// Init is available on its own, outside the two 128-slot banks.
+inline constexpr int originalCount = std::size(originalNames);
+inline constexpr int factoryCount =
+    originalCount + 4 * std::size(voiceset::factory);
+static_assert(factoryCount == 129);
+inline constexpr auto factoryNames = [] {
+  std::array<const char *, factoryCount> bank{};
+  int i = 0;
+  for (auto title : originalNames)
+    bank[i++] = title;
+  for (auto &set : voiceset::factory)
+    for (auto &sound : set.sounds)
+      bank[i++] = sound.name;
+  return bank;
+}();
 inline constexpr int bankSize = factoryCount + std::size(classics);
 inline constexpr auto names = [] {
   std::array<const char *, bankSize> all{};
@@ -25,15 +40,30 @@ inline constexpr auto names = [] {
 }();
 inline const char *category(int i) {
   constexpr const char *factoryCategories[] = {
-      "Init", "Bass", "Bass", "Lead", "Bass", "Lead", "Sequence",
-      "Keys", "Keys", "Pad",  "FX",   "FX",   "FX"};
-  static_assert(std::size(factoryCategories) == factoryCount);
-  return i < factoryCount ? factoryCategories[i]
+      "Init",     "Bass",         "Bass",  "Lead",       "Arpeggio",
+      "Arpeggio", "Sequence",     "Pluck", "Paraphonic", "Pad",
+      "Drone",    "Experimental", "FX"};
+  static_assert(std::size(factoryCategories) == originalCount);
+  if (i < 0 || i >= bankSize)
+    return "Other";
+  if (i < originalCount)
+    return factoryCategories[i];
+  return i < factoryCount ? voiceset::factory[(i - originalCount) / 4].category
                           : classics[i - factoryCount].category;
+}
+inline const char *tip(int i) {
+  if (i < originalCount || i >= bankSize)
+    return "";
+  return i < factoryCount ? voiceset::factory[(i - originalCount) / 4].tip
+                          : classics[i - factoryCount].tip;
 }
 inline Patch preset(int index) {
   if (index >= factoryCount)
     return classic(index - factoryCount);
+  if (index >= originalCount) {
+    int i = index - originalCount;
+    return voiceset::make(voiceset::factory[i / 4], i % 4);
+  }
   Patch p;
   auto &v = p.value;
   switch (index) {

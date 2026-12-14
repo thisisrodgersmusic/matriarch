@@ -1,5 +1,5 @@
 #pragma once
-#include "../Parameters/Params.h"
+#include "Studies.h"
 
 namespace lab {
 // Original patches. These are performance references, not transcriptions.
@@ -9,7 +9,7 @@ struct Classic {
   const char *artist;
   const char *tip;
 };
-inline constexpr Classic classics[] = {
+inline constexpr Classic originals[] = {
     {"Flash Light", "Bass", "Parliament",
      "Three layers, a square sub and a sliding attack. Play single notes "
      "around C2."},
@@ -42,7 +42,26 @@ inline constexpr Classic classics[] = {
     {"Reid Trumpet", "Brass", "Gordon Reid / Synth Secrets",
      "Single saw at 4 ft. Hold a note to hear the slow increase in "
      "brightness."}};
+inline constexpr auto classics = [] {
+  std::array<Classic, 128> bank{};
+  int i = 0;
+  for (auto &sound : originals)
+    bank[i++] = sound;
+  for (auto &set : voiceset::studies)
+    for (auto &sound : set.sounds)
+      bank[i++] = {sound.name, set.category, set.reference, set.tip};
+  return bank;
+}();
+static_assert(std::size(originals) + 4 * std::size(voiceset::studies) ==
+              classics.size());
 inline Patch classic(int index) {
+  if (index < 0 || index >= int(classics.size()))
+    return {};
+  if (index >= int(std::size(originals))) {
+    auto i = index - int(std::size(originals));
+    return voiceset::make(voiceset::studies[i / 4], i % 4);
+  }
+
   Patch p;
   auto &v = p.value;
   auto osc = [&](int n, int shape, int octave, double cents, double gain) {
