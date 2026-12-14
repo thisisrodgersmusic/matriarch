@@ -4,6 +4,32 @@ using namespace juce;
 using PointF = Point<float>;
 constexpr uint32 paints[] = {0xffb29264, 0xff97bbc4, 0xff97bbc4, 0xffe59250,
                              0xff9aa985, 0xffdfb864, 0xffaf92b1, 0xffbac4be};
+struct Dial : LookAndFeel_V4 {
+  void drawRotarySlider(Graphics &g, int x, int y, int w, int h, float pos,
+                        float start, float stop, Slider &) override {
+    float r = jmin(w, h) * .38f;
+    PointF c(x + w * .5f, y + h * .5f);
+    g.setColour(Colour(0xff202124));
+    for (int i = 0; i <= 10; i++) {
+      auto a = std::lerp(start, stop, i * .1f);
+      g.drawLine({c.getPointOnCircumference(r + 2, a),
+                  c.getPointOnCircumference(r + (i % 5 ? 4 : 6), a)},
+                 1.3f);
+    }
+    g.setColour(Colours::black.withAlpha(.35f));
+    g.fillEllipse(c.x - r, c.y - r + 2, 2 * r, 2 * r);
+    g.setColour(Colour(0xff171717));
+    g.fillEllipse(c.x - r, c.y - r, 2 * r, 2 * r);
+    g.setGradientFill(ColourGradient(Colour(0xff63605a), c.x, c.y - r,
+                                     Colour(0xff101111), c.x, c.y + r, false));
+    g.fillEllipse(c.x - r + 3, c.y - r + 3, 2 * r - 6, 2 * r - 6);
+    g.setColour(Colours::ivory);
+    float a = std::lerp(start, stop, pos);
+    g.drawLine({c.getPointOnCircumference(3.f, a),
+                c.getPointOnCircumference(r - 1, a)},
+               2.6f);
+  }
+};
 class Panel final : public Component,
                     private MidiKeyboardState::Listener,
                     private Timer {
@@ -13,7 +39,39 @@ class Panel final : public Component,
                                  MidiKeyboardComponent::horizontalKeyboard};
   ComboBox bank;
   TextButton hide{"Cables"};
+  TextButton open{"Open"}, save{"Save as"};
+  std::unique_ptr<FileChooser> chooser;
   Label hint;
+  void filePreset(bool writing) {
+    chooser = std::make_unique<FileChooser>(
+        writing ? "Save patch" : "Open patch", File{}, "*.mlab");
+    int flags = writing ? FileBrowserComponent::saveMode |
+                              FileBrowserComponent::warnAboutOverwriting
+                        : FileBrowserComponent::openMode |
+                              FileBrowserComponent::canSelectFiles;
+    chooser->launchAsync(flags, [this, writing](const FileChooser &browser) {
+      auto file = browser.getResult();
+      if (file == File{})
+        return;
+      MemoryBlock data;
+      bool ok = false;
+      if (writing) {
+        proc.getStateInformation(data);
+        ok = file.replaceWithData(data.getData(), data.getSize());
+      } else if (file.getSize() > 0 && file.getSize() < 1024 * 1024 &&
+                 file.loadFileAsData(data)) {
+        auto xml = AudioProcessor::getXmlFromBinary(data.getData(),
+                                                    int(data.getSize()));
+        if (xml && xml->hasTagName("MatriarchV1")) {
+          proc.setStateInformation(data.getData(), int(data.getSize()));
+          ok = true;
+        }
+      }
+      hint.setText(ok ? file.getFileName() : String("Patch file error"),
+                   dontSendNotification);
+    });
+  }
+  Dial dial;
   Slider knobs[lab::count];
   using Link = AudioProcessorValueTreeState::SliderAttachment;
   std::unique_ptr<Link> links[lab::count];
@@ -79,7 +137,13 @@ public:
     hide.setBounds(590, 11, 96, 30);
     hide.setClickingTogglesState(true);
     addAndMakeVisible(hint);
-    hint.setBounds(724, 11, 530, 30);
+    hint.setBounds(880, 11, 390, 30);
+    addAndMakeVisible(open);
+    addAndMakeVisible(save);
+    open.setBounds(696, 11, 75, 30);
+    save.setBounds(778, 11, 89, 30);
+    open.onClick = [this] { filePreset(false); };
+    save.onClick = [this] { filePreset(true); };
     hint.setText("OUT to IN   /   Click input to unplug", dontSendNotification);
     for (int i = 0; i < lab::count; i++) {
       auto &s = knobs[i];
@@ -96,7 +160,26 @@ public:
       s.setColour(Slider::textBoxTextColourId, Colours::black);
       s.setColour(Slider::textBoxOutlineColourId, Colours::transparentBlack);
       links[i] = std::make_unique<Link>(proc.state, Processor::id(i), s);
-      s.setNumDecimalPlacesToDisplay(lab::specs[i].step ? 0 : 3);
+      s.setLookAndFeel(&dial);
+      s.textFromValueFunction = [i](double d) -> String {
+        int n = roundToInt(d);
+        if (i == lab::mode)
+          return StringArray{"Keys", "Arp", "Seq"}[n];
+        if (i == lab::voices)
+          return String(1 << n);
+        if (i == lab::topology)
+          return StringArray{"Series", "Parallel", "Stereo"}[n];
+        if (i == lab::quality)
+          return StringArray{"Eco", "Std", "High"}[n];
+        if (i == lab::ampMode)
+          return StringArray{"Env", "Split", "Drone"}[n];
+        if (i >= lab::wave1 && i <= lab::wave4 && (i - lab::wave1) % 4 == 0)
+          return StringArray{"Tri", "Saw", "Square", "Pulse"}[n];
+        if (i >= lab::step1 && n == -25)
+          return "Rest";
+        return String(d, lab::specs[i].step ? 0 : std::abs(d) >= 100 ? 1 : 3);
+      };
+      s.updateText();
     }
     keys.addListener(this);
     addAndMakeVisible(keyboard);
@@ -145,7 +228,7 @@ public:
       auto a = socket(src, true);
       Path path;
       path.startNewSubPath(a);
-      path.cubicTo(a.x, 148, to.x, 110, to.x, to.y);
+      path.cubicTo(a.x, 104, to.x, 92, to.x, to.y);
       g.setColour(Colour::fromHSV(float(src % 7) / 7, .77f, 1, .94f));
       g.strokePath(path, PathStrokeType(4));
     };

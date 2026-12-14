@@ -1,6 +1,6 @@
 #include "PluginProcessor.h"
 #include <iostream>
-int main() {
+int main(int argc, char **argv) {
   juce::ScopedJuceInitialiser_GUI juceRuntime;
   Processor synth;
   synth.load(11);
@@ -37,4 +37,14 @@ int main() {
   if (!(other.getMagnitude(0, 79) > .001f))
     return 5;
   synth.releaseResources();
+  if (argc > 1) {
+    std::unique_ptr<juce::AudioProcessorEditor> editor(synth.createEditor());
+    auto image = editor->createComponentSnapshot(editor->getLocalBounds());
+    juce::FileOutputStream file(
+        juce::File::getCurrentWorkingDirectory().getChildFile(argv[1]));
+    file.setPosition(0);
+    file.truncate();
+    if (!juce::PNGImageFormat().writeImageToStream(image, file))
+      return 6;
+  }
 }

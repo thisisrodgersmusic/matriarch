@@ -1,0 +1,50 @@
+software_id,direction,name,module,x,y,signal,scale,normal,on_patch,impedance,hardware_mapping
+out_Pitch,outputs,Pitch,keys,24.0,88,CV,1 V/oct,-,fan out,ideal,UNKNOWN
+out_Gate,outputs,Gate,keys,82.67,88,gate,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Velocity,outputs,Velocity,keys,141.33,88,CV,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Wheel,outputs,Wheel,keys,200.0,88,CV,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Pressure,outputs,Pressure,keys,258.67,88,CV,5 V nominal,-,fan out,ideal,UNKNOWN
+out_LFO,outputs,LFO,mod,317.33,88,CV,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Aux,outputs,Aux,mod,376.0,88,CV,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Noise,outputs,Noise,mixer,434.67,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_VCO1,outputs,VCO1,osc,493.33,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_VCO2,outputs,VCO2,osc,552.0,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_VCO3,outputs,VCO3,osc,610.67,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_VCO4,outputs,VCO4,osc,669.33,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Mixer,outputs,Mixer,mixer,728.0,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_FilterEG,outputs,FilterEG,env,786.67,88,CV,5 V nominal,-,fan out,ideal,UNKNOWN
+out_AmpEG,outputs,AmpEG,env,845.33,88,CV,5 V nominal,-,fan out,ideal,UNKNOWN
+out_FilterL,outputs,FilterL,vcf,904.0,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_FilterR,outputs,FilterR,vcf,962.67,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_DelayL,outputs,DelayL,bbd,1021.33,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_DelayR,outputs,DelayR,bbd,1080.0,88,audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Att1,outputs,Att1,utility,1138.67,88,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Att2,outputs,Att2,utility,1197.33,88,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN
+out_Att3,outputs,Att3,utility,1256.0,88,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN
+patch_Pitch1,inputs,Pitch1,osc,24.0,145,CV,1 V/oct,0,add,ideal,UNKNOWN
+patch_Pitch2,inputs,Pitch2,osc,71.38,145,CV,1 V/oct,0,add,ideal,UNKNOWN
+patch_Pitch3,inputs,Pitch3,osc,118.77,145,CV,1 V/oct,0,add,ideal,UNKNOWN
+patch_Pitch4,inputs,Pitch4,osc,166.15,145,CV,1 V/oct,0,add,ideal,UNKNOWN
+patch_PWM1,inputs,PWM1,osc,213.54,145,CV,5 V nominal,0,add,ideal,UNKNOWN
+patch_PWM2,inputs,PWM2,osc,260.92,145,CV,5 V nominal,0,add,ideal,UNKNOWN
+patch_PWM3,inputs,PWM3,osc,308.31,145,CV,5 V nominal,0,add,ideal,UNKNOWN
+patch_PWM4,inputs,PWM4,osc,355.69,145,CV,5 V nominal,0,add,ideal,UNKNOWN
+patch_Mix1,inputs,Mix1,mixer,403.08,145,audio,5 V nominal,VCO1,replace,ideal,UNKNOWN
+patch_Mix2,inputs,Mix2,mixer,450.46,145,audio,5 V nominal,VCO2,replace,ideal,UNKNOWN
+patch_Mix3,inputs,Mix3,mixer,497.85,145,audio,5 V nominal,VCO3,replace,ideal,UNKNOWN
+patch_Mix4,inputs,Mix4,mixer,545.23,145,audio,5 V nominal,VCO4,replace,ideal,UNKNOWN
+patch_FilterIn,inputs,FilterIn,vcf,592.62,145,audio,5 V nominal,Mixer,replace,ideal,UNKNOWN
+patch_Cut1,inputs,Cut1,vcf,640.0,145,CV,1 V/oct,0,add,ideal,UNKNOWN
+patch_Cut2,inputs,Cut2,vcf,687.38,145,CV,1 V/oct,0,add,ideal,UNKNOWN
+patch_Amp1,inputs,Amp1,vca,734.77,145,CV,5 V nominal,EG/Drone,replace,ideal,UNKNOWN
+patch_Amp2,inputs,Amp2,vca,782.15,145,CV,5 V nominal,EG/Drone,replace,ideal,UNKNOWN
+patch_Delay1,inputs,Delay1,bbd,829.54,145,audio,5 V nominal,VCA1,replace,ideal,UNKNOWN
+patch_Delay2,inputs,Delay2,bbd,876.92,145,audio,5 V nominal,VCA2,replace,ideal,UNKNOWN
+patch_AttIn1,inputs,AttIn1,utility,924.31,145,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN
+patch_AttIn2,inputs,AttIn2,utility,971.69,145,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN
+patch_AttIn3,inputs,AttIn3,utility,1019.08,145,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN
+patch_AttCV1,inputs,AttCV1,utility,1066.46,145,CV/audio,5 V nominal,0,add,ideal,UNKNOWN
+patch_AttCV2,inputs,AttCV2,utility,1113.85,145,CV/audio,5 V nominal,0,add,ideal,UNKNOWN
+patch_AttCV3,inputs,AttCV3,utility,1161.23,145,CV/audio,5 V nominal,0,add,ideal,UNKNOWN
+patch_FGate,inputs,FGate,env,1208.62,145,gate,5 V nominal,Gate,replace,ideal,UNKNOWN
+patch_AGate,inputs,AGate,env,1256.0,145,gate,5 V nominal,Gate,replace,ideal,UNKNOWN

@@ -1,0 +1,28 @@
+# Validación y calibración 0.1
+
+Linux x86_64, GCC 14.2, Release con -O1. Seis pruebas CTest pasaron en build y build-cloud. Cada resultado describe el modelo actual. Ningún valor es una medición de hardware.
+
+|Prueba|Resultado|
+|---|---|
+|components|RC de 10 kΩ y 100 nF tras 1 ms a 48 kHz, 0,632121 V. Diodo genérico a 550 mV, 1,44454 µA. Comparador, limitación, switch, par y VCA dentro de sus aserciones.|
+|modules|44,1 / 48 / 96 / 192 kHz. A 440 Hz el error acumulado de fase en un segundo fue inferior a 0,000001 ciclos. Delay fijado a 250 ms, umbral de 0,01 superado a las muestras 11027 / 12002 / 24005 / 48011, respectivamente. Se comprobó sustain, descarga y barrido resonante.|
+|render|Init y 12 presets con salida finita y RMS entre 0,0218 y 0,1086. Pruebas de prioridad, sustain, feedback y retirada de nota.|
+|host|Procesador JUCE instanciado directamente. Nota MIDI en la muestra 127. Máximo previo 4,51e−10, valor inicial 0,000149806 y pico posterior 0,199916 con mezcla de delay cero. Bloques de 512 y 79 muestras, double y float. Estado de parámetros, patrón y cableado recuperado.|
+|response|LP y HP a 96 kHz, seis frecuencias entre 125 y 8000 Hz, error inferior a 0,001 dB respecto a la función bilineal ideal de cuatro polos con entrada de amplitud 0,001. LP a 4 y 8 kHz, −49,39 y −73,30 dB. Autooscilación tras impulso a resonancia máxima, RMS 0,09759. Compresión del mixer comprobada a dos niveles.|
+|routing|Se conectó cada fuente a todas las entradas a la vez variando parámetros entre extremos en cuatro tasas. No se detectaron valores no finitos ni salida superior a escala completa. No demuestra equivalencia de rutas físicas.|
+
+## Referencias independientes
+
+Ejecutar `ngspice -b Simulation/SPICE/reference.cir`. Con ngspice 44.2 los resultados fueron 0,6321204 V y −1,444544 µA por la fuente. Temperatura nominal y de operación de 26,85 °C. El signo de SPICE refleja la orientación de la fuente. La herramienta local avisó que faltaba spinit y completó las medidas con los modelos del netlist. El test C++ compara con estos valores fijos.
+
+Ejecutar `python3 Tests/Regression/tones.py` con NumPy. En una señal de referencia de 440 Hz con segundo armónico al 10 % y una segunda señal a +5 cents se midieron +5,00035 cents y 10,00039 % de THD. Dos compilaciones locales generaron demos idénticas con cmp.
+
+## Comparación física pendiente
+
+Registrar número de revisión, calentamiento, estado global, posición de cada potenciómetro, cableado, nivel de interfaz y frecuencia de muestreo. Grabar sin normalización y sin efectos la misma nota sostenida en ambos sistemas. Recortar tramos estacionarios equivalentes sin ataque y exportar en PCM16. Ejecutar por canal, por ejemplo para A4:
+
+```sh
+python3 Simulation/Python/compare.py equipo.wav modelo.wav 440 --channel 0
+```
+
+La comparación aplica ventana Hann, interpolación parabólica del pico y proyección sobre diez armónicos. El THD considera H2 a H10. No usar para acordes o barridos. Medir también impulsos, PWM, hard sync, FM, envolventes y decaimiento de repeticiones. Los objetivos de 1 cent, 0,5 dB de respuesta, 1 dB en armónicos y 3 % de duración no se han contrastado con un Matriarch.

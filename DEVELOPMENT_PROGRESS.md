@@ -1,0 +1,9 @@
+# Registro de desarrollo
+
+1. Inventario y fuentes. Registradas nueve familias y dieciocho referencias reportadas. Faltan manual accesible, fotografías, identificación de revisión y tabla verificada de 90 puntos.
+2. Componentes. Banco RC y diodo reproducido en SPICE. Se corrigió el desajuste de temperatura nominal del banco. Faltan circuitos SPICE por módulo.
+3. Audio. Motor independiente en doble precisión con mixer, dos filtros y dos líneas de transferencia. Quedan pendientes identificación de parámetros, antialiasing de mayor rechazo y medición de carga en tiempo real.
+4. Control. MIDI por muestra y automatización leída por bloque. Se corrigió la prioridad tras soltar sustain. Hay 22 salidas, 27 entradas, tres atenuadores, arpegiador y un patrón de ocho pasos. Faltan las 12 memorias de 256 pasos, grabación, sincronización externa, ratchet, tie, modos de prioridad, sample and hold y formas adicionales del LFO.
+5. Panel vectorial, 64 parámetros de control, conexiones persistentes, 12 presets y teclado. Pendientes panel posterior, ruedas gráficas, deshacer y rehacer, ajustes globales y cotejo geométrico Classic.
+6. Análisis reproducible con tonos y banco sintético. No hay grabaciones del equipo. Ningún componente está clasificado como CALIBRATED.
+7. Binarios Linux y pruebas locales completados. Revisar BUILD_STATUS.md para los formatos Apple.

@@ -1,0 +1,26 @@
+name: Universal macOS
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - run: cmake --build build --parallel 3
+      - run: ctest --test-dir build --output-on-failure
+      - run: bash Scripts/Packaging/mac.sh
+      - name: Validate instrument with auval
+        run: |
+          dir="$HOME/Library/Audio/Plug-Ins/Components"
+          mkdir -p "$dir"
+          ditto "build/Matriarch_artefacts/Release/AU/Matriarch Lab.component" "$dir/Matriarch Lab.component"
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumu Mtrc Rdgs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: universal-lab
+          path: Matriarch-Lab-unsigned.pkg
+          if-no-files-found: error
