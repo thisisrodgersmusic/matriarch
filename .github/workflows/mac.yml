@@ -1,10 +1,21 @@
 name: Universal macOS
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mac_runner:
+        description: Mac runner for the universal build
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-15-intel
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac_runner || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
       - name: Configure
