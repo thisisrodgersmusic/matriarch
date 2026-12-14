@@ -1,3 +1,3 @@
-# Desarrollo
+# Development
 
-Usa el checkout existente. No crees worktrees salvo petición expresa. Mantén el DSP independiente de JUCE. Conserva IDs, orden de salidas y significado de los parámetros guardados o añade una migración. Evita memoria dinámica, bloqueos y E/S en audio. Documenta la evidencia y el modelo antes de cambiar un circuito. Actualiza las mediciones y el registro de avance con cada etapa. En Codex usa bash Scripts/Build/verify.sh tras preparar las dependencias indicadas en README.md.
+Use the existing checkout. Create worktrees only on explicit request. Keep the DSP independent of JUCE. Preserve IDs, output order and saved parameter semantics or provide a migration. Keep dynamic allocation, locks and I/O out of the audio thread. Document evidence and the model before changing a circuit. Update the measurements and development log at each stage. In Codex, prepare the dependencies described in README.md and then run bash Scripts/Build/verify.sh.

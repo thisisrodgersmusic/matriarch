@@ -1,55 +1,63 @@
-# Validación de 0.2.0
+# Validation report
 
-En Linux x86_64, `bash Scripts/Build/verify.sh` compiló VST3 y Standalone. CTest pasó 8 de 8 en 33,43 s con GCC y -O1. La versión anterior tenía seis pruebas y 25 programas contando Init. La prueba de tonos `python3 Tests/Regression/tones.py` pasó y produjo 5,00035 y 10,00039.
+## 0.2.1
 
-|Comprobación|Resultado|
+The English build passed all eight CTest checks in 33.42 seconds on Linux x86_64, plus the tone regression and pluginval 1.0.4 at level 10 with seed 7351 and GUI tests disabled. The separate host test exercised the editor. Review the [browser](Documentation/Browser.png) and [rear panel](Documentation/Rear.png) for the updated labels and cable instructions.
+
+The export test regenerated both 128-sound banks, the example bank and 11 individual files. All passed the JSON Schema 2020-12 checks. Removing the plugin version field before comparing to 4794d14 yielded identical JSON content for each file, both schemas and all five maps. The DSP and parameter definitions are unchanged.
+
+## 0.2.0
+
+On Linux x86_64, `bash Scripts/Build/verify.sh` built VST3 and Standalone. All eight CTest tests passed in 33.43 s with GCC and `-O1`. The previous version had six tests and 25 programs including Init. The tone regression `python3 Tests/Regression/tones.py` passed, reporting 5.00035 cents and 10.00039% THD.
+
+| Check | Result |
 |---|---|
-|components, modules, response y routing|Pasaron las regresiones de componentes, frecuencias de muestreo, respuesta del ladder y rutas.|
-|analog|Se comprobaron afinación, formas de onda, mixer, filtros, ADSR, VCA, BBD y reproducibilidad. [Resultados numéricos y rendimiento](Research/Analog.md).|
-|render|257 nombres y firmas de audio distintas, energía positiva y salida finita y acotada. [Rangos por banco](Research/Sources/BANKS.md).|
-|host|Estado anterior y actual, archivos, favoritos y aislamiento de la unidad. El límite inicial de semillas perdió precisión en JUCE. Se redujo el intervalo a 1–4 194 305 y se repitió la prueba con valores consecutivos.|
-|exchange|Once archivos y tres bancos pasaron la ida y vuelta. Se rechazaron archivos malformados. También se validaron con jsonschema Draft 2020-12 y se ejecutó el ejemplo de la guía.|
-|pluginval 1.0.4|VST3 Linux, nivel 5, semilla 7351, sin GUI. Resultado SUCCESS.|
-|Editor|El modo gráfico de host ejecutó gestos y produjo las capturas siguientes. Se revisaron las cuatro posiciones de los cuatro VCO y la separación de las ruedas respecto de las etiquetas.|
-|Mapas|El generador en modo --check confirmó 111 ajustes de sonido, 235 parámetros del host, 90 tomas, 23 posiciones de onda y 49 desviaciones.|
+| components, modules, response and routing | Component, sample rate, ladder response and routing regressions passed. |
+| analog | Tests covered tuning, waveforms, mixer, filters, ADSR, VCA, BBD and reproducibility. [Numerical results and performance](Research/Analog.md). |
+| render | 257 unique names and distinct audio signatures, positive energy and finite, bounded output. [Ranges by bank](Research/Sources/BANKS.md). |
+| host | Tests covered legacy and current state, files, favorites and unit isolation. The original upper seed limit caused precision loss in JUCE. The range was reduced to 1–4,194,305 and the test repeated with consecutive values. |
+| exchange | Eleven files and three banks passed round-trip tests. The reader rejected malformed files. The files also passed validation with jsonschema Draft 2020-12, and the example in the guide ran successfully. |
+| pluginval 1.0.4 | Linux VST3, strictness level 5, seed 7351, GUI disabled. Result SUCCESS. |
+| Editor | The graphical host test simulated gestures and produced the screenshots below. Review covered all four positions on each of the four VCOs and clearance between the wheels and labels. |
+| Maps | The generator in `--check` mode confirmed 111 sound settings, 235 host parameters, 90 jacks, 23 waveform positions and 49 deviations. |
 
-[50 %](Documentation/Panel856.png) · [100 %](Documentation/Panel.png) · [200 %](Documentation/Panel3424.png) · [Ondas](Documentation/Waveforms.png) · [Biblioteca](Documentation/Browser.png) · [Conexiones](Documentation/Rear.png) · [Ajustes](Documentation/Settings.png)
+[50%](Documentation/Panel856.png) · [100%](Documentation/Panel.png) · [200%](Documentation/Panel3424.png) · [Waveforms](Documentation/Waveforms.png) · [Library](Documentation/Browser.png) · [Connections](Documentation/Rear.png) · [Settings](Documentation/Settings.png)
 
-[Estado de la compilación universal](BUILD_STATUS.md). Las mediciones se refieren al software. Quedan pendientes la comparación con un aparato físico y la prueba interactiva en Logic Pro.
+See [universal build status](BUILD_STATUS.md). These measurements describe the software. Comparison with a physical instrument and interactive testing in Logic Pro remain pending.
 
-## Archivo histórico
+## Historical archive
 
-### Validación y calibración 0.1.2
+### 0.1.2 validation and calibration
 
-Linux x86_64, GCC 14.2, Release con -O1. Seis pruebas CTest pasaron en build-cloud. Cada resultado describe el modelo 0.1.2. Ningún valor es una medición de hardware.
+Linux x86_64, GCC 14.2, Release with `-O1`. All six CTest tests passed in `build-cloud`. Each result describes the 0.1.2 software model. No hardware measurements were taken.
 
-|Prueba|Resultado|
+| Test | Result |
 |---|---|
-|components|RC de 10 kΩ y 100 nF tras 1 ms a 48 kHz, 0,632121 V. Diodo genérico a 550 mV, 1,44454 µA. Comparador, limitación, switch, par y VCA dentro de sus aserciones.|
-|modules|44,1 / 48 / 96 / 192 kHz. A 440 Hz el error acumulado de fase en un segundo fue inferior a 0,000001 ciclos. Delay fijado a 250 ms, umbral de 0,01 superado a las muestras 11027 / 12002 / 24005 / 48011, respectivamente. Se comprobó sustain, descarga y barrido resonante.|
-|render|Init, 12 presets de fábrica y 12 clásicos con salida finita y RMS entre 0,00989 y 0,12978 a 48 kHz. Se probaron ida y vuelta, silencio, ligadura y repetición del cuarto patrón y arpegio con 60 notas. Pruebas de prioridad, sustain, feedback y retirada de nota.|
-|host|Procesador JUCE instanciado directamente. Nota MIDI en la muestra 127. Máximo previo 4,51e−10, valor inicial 0,000149806 y pico posterior 0,199916 con mezcla de delay cero. Bloques de 512 y 79 muestras, double y float. Estado de parámetros, patrón y cableado recuperado.|
-|response|LP y HP a 96 kHz, seis frecuencias entre 125 y 8000 Hz, error inferior a 0,001 dB respecto a la función bilineal ideal de cuatro polos con entrada de amplitud 0,001. LP a 4 y 8 kHz, −49,39 y −73,30 dB. Autooscilación tras impulso a resonancia máxima, RMS 0,09759. Compresión del mixer comprobada a dos niveles.|
-|routing|Se conectó cada fuente a todas las entradas a la vez variando parámetros entre extremos en cuatro tasas. No se detectaron valores no finitos ni salida superior a escala completa. No demuestra equivalencia de rutas físicas.|
+| components | A 10 kΩ, 100 nF RC circuit reached 0.632121 V after 1 ms at 48 kHz. The generic diode drew 1.44454 µA at 550 mV. Comparator, limiting, switch, differential pair and VCA assertions passed. |
+| modules | Tested at 44.1, 48, 96 and 192 kHz. At 440 Hz the accumulated phase error over one second stayed below 0.000001 cycles. With delay set to 250 ms, the signal crossed the 0.01 threshold at samples 11027, 12002, 24005 and 48011 respectively. Tests also covered sustain, discharge and a resonant sweep. |
+| render | Init, 12 Factory presets and 12 Classics presets produced finite output with RMS between 0.00989 and 0.12978 at 48 kHz. Tests covered round trips, a rest, a tie and a ratchet in the fourth pattern, a 60-note arpeggio, note priority, sustain, feedback and note release. |
+| host | The test instantiated the JUCE processor directly and sent a MIDI note at sample 127. With delay mix at zero, the preceding maximum was 4.51e−10, the initial value was 0.000149806 and the subsequent peak was 0.199916. Tests used blocks of 512 and 79 samples in double and float precision. Parameter, pattern and cable state were restored. |
+| response | LP and HP at 96 kHz across six frequencies from 125 to 8000 Hz. Error stayed below 0.001 dB relative to the ideal four-pole bilinear transfer function at an input amplitude of 0.001. LP response at 4 and 8 kHz was −49.39 and −73.30 dB respectively. An impulse at maximum resonance produced self-oscillation with RMS 0.09759. Mixer compression was checked at two levels. |
+| routing | Each source drove all inputs simultaneously while parameters varied between extremes at four sample rates. Output stayed finite and within full scale. Physical routing equivalence remains unverified. |
 
-## Referencias independientes
+### Independent references
 
-Ejecutar `ngspice -b Simulation/SPICE/reference.cir`. Con ngspice 44.2 los resultados fueron 0,6321204 V y −1,444544 µA por la fuente. Temperatura nominal y de operación de 26,85 °C. El signo de SPICE refleja la orientación de la fuente. La herramienta local avisó que faltaba spinit y completó las medidas con los modelos del netlist. El test C++ compara con estos valores fijos.
+Run `ngspice -b Simulation/SPICE/reference.cir`. With ngspice 44.2, the results were 0.6321204 V and −1.444544 µA through the source. Nominal and operating temperatures were both 26.85 °C. The SPICE sign reflects source orientation. The local tool reported a missing `spinit` file and completed the measurements using the netlist models. The C++ test compares against these fixed values.
 
-Ejecutar `python3 Tests/Regression/tones.py` con NumPy. En una señal de referencia de 440 Hz con segundo armónico al 10 % y una segunda señal a +5 cents se midieron +5,00035 cents y 10,00039 % de THD. Dos compilaciones locales generaron demos idénticas con cmp.
+Run `python3 Tests/Regression/tones.py` with NumPy. A 440 Hz reference signal with a 10% second harmonic and a second signal at +5 cents yielded +5.00035 cents and 10.00039% THD. Two local builds produced identical demos as verified by `cmp`.
 
-## Comparación física pendiente
+### Pending hardware comparison
 
-Registrar número de revisión, calentamiento, estado global, posición de cada potenciómetro, cableado, nivel de interfaz y frecuencia de muestreo. Grabar sin normalización y sin efectos la misma nota sostenida en ambos sistemas. Recortar tramos estacionarios equivalentes sin ataque y exportar en PCM16. Ejecutar por canal, por ejemplo para A4:
+Record the hardware revision, warm-up time, global settings, every knob position, patch connections, interface level and sample rate. Record the same sustained note on both systems without normalization or effects. Trim both recordings to equivalent steady-state segments excluding the attack and export in PCM16. Run the comparison separately for each channel. For A4 on channel 0, use the following command.
 
 ```sh
-python3 Simulation/Python/compare.py equipo.wav modelo.wav 440 --channel 0
+python3 Simulation/Python/compare.py hardware.wav model.wav 440 --channel 0
 ```
 
-La comparación aplica ventana Hann, interpolación parabólica del pico y proyección sobre diez armónicos. El THD considera H2 a H10. No usar para acordes o barridos. Medir también impulsos, PWM, hard sync, FM, envolventes y decaimiento de repeticiones. Los objetivos de 1 cent, 0,5 dB de respuesta, 1 dB en armónicos y 3 % de duración no se han contrastado con un Matriarch.
+The comparison uses a Hann window, parabolic peak interpolation and projection onto ten harmonics. THD includes H2 through H10. Avoid chords and sweeps for this test. Also measure impulses, PWM, hard sync, FM, envelopes and delay repeat decay. The targets of 1 cent for pitch, 0.5 dB for response, 1 dB for harmonics and 3% for duration remain unverified against a physical Matriarch.
 
-## Editor y archivos 0.1.2
+### 0.1.2 editor and files
 
-Se ejecutó `bash Scripts/Build/verify.sh` en Linux. La prueba host comprueba índices de parámetros antiguos, restauración de un estado anterior a 0.1.2, conservación del rango normalizado de los cables, bancos, categorías, estrella persistente, guardado, bloqueo de sobrescritura y recuperación en otra instancia de la biblioteca. El estado de prueba incorpora una conexión nueva y un paso del tercer patrón.
+The team ran `bash Scripts/Build/verify.sh` on Linux. The host test covers legacy parameter indices, restoration of state from before 0.1.2, preservation of normalized cable ranges, banks, categories, persistent favorites, saving, overwrite protection and recovery in another library instance. The test state includes a new connection and a step from the third pattern.
 
-Con `build-cloud/host Documentation/Panel.png` se simuló el paso de tecla blanca a negra, su liberación, la conexión y desconexión de un cable, una salida alternativa, un fader, Sync, cambio de banco, filtrado por categoría y edición de nombre con cancelación. Se comprobaron píxeles de los módulos y teclas a 856, 1284 y 1712 píxeles de ancho. Se revisó visualmente la captura a 1712 × 752. Estas pruebas se ejecutan directamente en el editor JUCE. Quedan pendientes pruebas manuales en Logic y cotejo con el instrumento físico.
+Running `build-cloud/host Documentation/Panel.png` simulated sliding from a white key to a black key, releasing it, connecting and disconnecting a cable, selecting an alternate output, moving a fader, toggling Sync, changing banks, filtering by category and canceling a name edit. The test checked module and key pixels at widths of 856, 1284 and 1712 pixels. The 1712 × 752 screenshot also underwent visual review. These tests run directly in the JUCE editor. Manual testing in Logic and comparison with the physical instrument remain pending.

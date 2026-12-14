@@ -1,36 +1,36 @@
-# Matriarch Lab 0.2.0
+# Matriarch Lab 0.2.1
 
-Sintetizador parafónico experimental en C++20 y JUCE 8.0.6. El panel se ha redibujado a partir de la fotografía frontal, sin logotipos ni marca de agua. El instrumento es independiente del fabricante. Quedan pendientes las mediciones contra una unidad física.
+Matriarch Lab is a paraphonic software synthesizer built with C++20 and JUCE 8.0.6. The unbranded front panel follows the supplied photograph. This independent project has no manufacturer affiliation. Measurements against a physical instrument are still pending.
 
-![Panel principal](Documentation/Panel.png)
+![Main panel](Documentation/Panel.png)
 
-## Tocar y editar
+## Play and edit
 
-El panel, los presets y las 49 teclas comparten una vista. Conecta un teclado MIDI o toca las teclas de la pantalla, de MIDI 36 a 84. Las ruedas controlan pitch bend y modulación. Empieza con el volumen bajo, especialmente al usar Drone, resonancia o realimentación altas. Dark Drone suena sin pulsar una tecla.
+Connect a MIDI keyboard or play the 49 on-screen keys from MIDI 36 to 84. The wheels control pitch bend and modulation. Start at low volume, especially with high resonance, feedback or Drone mode. **Dark Drone** produces sound as soon as you load it.
 
-- Arrastra un mando arriba o abajo. Mayús permite ajustar con precisión y el doble clic recupera el valor inicial. El extremo derecho de la franja azul muestra el valor. Usa ⌘Z y ⇧⌘Z para deshacer y rehacer la última edición.
-- Opción o Alt da acceso a un segundo ajuste. Rate/Div controla la duración de la puerta, Pitch Amt la sensibilidad a la velocidad, Octave 1 la afinación del primer VCO, Noise la saturación y Main Volume la calidad de sobremuestreo.
-- En **Modular FM** el VCO2 alimenta el primer atenuador, cuya salida modula el tono del VCO1. Arrastra entre una salida y una entrada para conectar. Pulsa una entrada para retirar el cable. En los dos múltiplos la entrada está arriba a la izquierda. **REAR** muestra las conexiones posteriores en el espacio del teclado. Arrastra una entrada ocupada hasta otra para mover el cable. Usa clic derecho para cambiar el color, **HIDE** para ocultarlos y **CLEAR** para desconectarlos.
-- **Paraphonic Chords** reparte las notas entre cuatro osciladores que comparten envolventes. Voice Mode selecciona uno, dos o cuatro grupos.
-- El selector Mode recorre teclado libre, arpegiador, secuenciador y grabación. La franja muestra KEYS, ARP, SEQ o REC al pulsarlo. En REC, toca ocho notas en pantalla, con el do central como referencia. Sequence elige uno de cuatro patrones. Rest introduce un silencio, Tie prolonga el gate y Ratchet repite el paso. Pulsa Mode para salir. Para escuchar **Acid Sequence** mantén una tecla o usa Play. Hold retiene las notas virtuales. Usa dos pulsaciones en Tap para el tempo o en Sync/Tap para el tiempo del delay.
+- Drag a knob vertically. Hold Shift for fine adjustment or double-click to reset it. The blue strip shows the current value. Use ⌘Z and ⇧⌘Z to undo and redo the last edit.
+- Hold Option or Alt while adjusting Rate/Div for gate length, Pitch Amt for velocity sensitivity, Octave 1 for oscillator 1 tuning, Noise for drive or Main Volume for oversampling quality.
+- Try **Modular FM**. VCO2 feeds the first attenuator, which modulates VCO1 pitch. Drag between an output and an input to connect them. Click an input to unplug it or drag the connected input to a different destination. The input on each multiple is at the top left. Click **REAR** to display the [rear connections](Documentation/Rear.png) in the keyboard area. Right-click a cable to change its color. **HIDE** keeps the routing active and **CLEAR** disconnects every cable.
+- **Paraphonic Chords** distributes notes across four oscillators that share envelopes. Voice Mode selects one, two or four groups.
+- Cycle Mode through KEYS, ARP, SEQ and REC. In REC, play eight notes on screen relative to middle C. Sequence selects one of four patterns. Rest inserts silence, Tie extends the gate and Ratchet repeats a step. Press Mode to exit. For **Acid Sequence**, hold a key or press Play. Hold sustains the virtual keys. Tap twice on Tap to set tempo or on Sync/Tap to set delay time.
 
-## Presets en la franja azul
+## Browse and save sounds
 
-**Fábrica** y **Clásicos** contienen 128 sonidos cada uno. **Init** queda aparte. Clásicos combina doce referencias musicales y didácticas con 116 estudios propios de síntesis. Consulta la [guía de escucha y fuentes](Research/Sources/BANKS.md).
+**Factory** and **Classics** each contain 128 sounds. **Init** is separate. Classics combines twelve musical and educational references with 116 original synthesis studies. See the [listening guide and sources](Research/Sources/BANKS.md).
 
-1. Pulsa el nombre para abrir la [biblioteca](Documentation/Browser.png). Filtra por banco o categoría, escribe en el buscador y usa las flechas e Intro. Escape cierra el desplegable.
-2. La estrella guarda el sonido en **Favoritos**. Un asterisco indica cambios. **Guardar** crea un archivo propio. Si el nombre existe, confirma con **Reemplazar**. El navegador permite duplicar, renombrar y borrar archivos individuales editables.
-3. **Importar** acepta .matriarch y .matriarchbank. **Exportar banco** usa la lista filtrada. Puedes [generar sonidos con Python](Documentation/PRESET_FORMAT.md) y partir de los [ejemplos incluidos](Documentation/Examples). Las dos colecciones ya vienen integradas.
-4. En macOS se guardan los archivos en `~/Library/Matriarch Lab/Presets/`. User contiene sonidos propios, Imported los individuales importados y Banks los bancos importados. Los .mlab antiguos permanecen en la raíz. Los favoritos se guardan en `~/Library/Matriarch Lab/Favorites`.
-5. [Settings](Documentation/Settings.png) permite cambiar la escala del 50 al 200 %, la tolerancia, la deriva, el ruido y la unidad. Al cambiar de preset se mantienen la unidad y su calibración. **Restore reference** recupera las del sonido. El proyecto guarda también la vista y el [panel trasero](Documentation/Rear.png). Las fases instantáneas y las colas del delay no se guardan.
+1. Click the preset name to open the [library](Documentation/Browser.png). Select a bank or category and search by name, author, tag or bank. Use the arrow keys to browse, Enter to load and Escape to close.
+2. Click the star to add a preset to **Favorites**. An asterisk indicates unsaved changes. Click **Save** to store a user preset. Choose **Replace** to confirm an overwrite. You can duplicate presets and rename or delete editable files in the browser.
+3. Click **Import** or drop a .matriarch or .matriarchbank file into the browser. **Export Bank** saves the filtered list. Both built-in banks are available immediately. To create sounds outside the plugin, follow the [Python example](Documentation/PRESET_FORMAT.md) and explore the [sample files](Documentation/Examples).
+4. On macOS, click **Open Folder** to find `~/Library/Matriarch Lab/Presets/`. The User folder holds your sounds, Imported holds individual imports and Banks holds imported banks. Legacy .mlab files remain at the root. Favorites are stored in `~/Library/Matriarch Lab/Favorites`.
+5. Open [Settings](Documentation/Settings.png) to select a scale from 50% to 200% and adjust component tolerance, drift, noise and unit identity. Changing presets preserves the current unit and calibration. **Restore reference** recalls the unit stored in the preset. Projects also save the editor view, including the rear panel. Presets omit instantaneous phases and delay tails.
 
-## Instalar en macOS
+## Install on macOS
 
-Abre la [compilación Universal macOS](https://github.com/thisisrodgersmusic/matriarch/actions/workflows/mac.yml) de la revisión deseada. Con la sesión de GitHub iniciada, descarga el artefacto **universal-lab**, descomprime el ZIP y abre **Matriarch-Lab-unsigned.pkg**. Incluye AU, VST3 y aplicación independiente para Apple Silicon e Intel, con objetivo macOS 11 o posterior. El paquete carece de firma de distribución y notarización. macOS puede bloquear su apertura.
+Sign in to GitHub and open the [Universal macOS build](https://github.com/thisisrodgersmusic/matriarch/actions/workflows/mac.yml) for your revision. Download **universal-lab**, unzip it and open **Matriarch-Lab-unsigned.pkg**. It contains the AU, VST3 and standalone app for Apple Silicon and Intel, targeting macOS 11 or later. The installer has no distribution signature or notarization. macOS may block it.
 
-## Compilar
+## Build from source
 
-CMake 3.22+, Git y un compilador C++20. La configuración inicial descarga JUCE a un commit fijo. Para usar un checkout local añade `-DFETCHCONTENT_SOURCE_DIR_JUCE=/ruta/JUCE`. El instrumento funciona sin red. En Linux se requieren ALSA, FreeType, Fontconfig, X11, Xrandr, Xinerama, Xcursor y OpenGL con sus cabeceras. En macOS usa Xcode y añade `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0` al configurar.
+Use CMake 3.22 or newer, Git and a C++20 compiler. The initial configuration downloads a pinned JUCE revision. To use a local checkout, add `-DFETCHCONTENT_SOURCE_DIR_JUCE=/path/to/JUCE`. The instrument runs offline. On Linux install development headers for ALSA, FreeType, Fontconfig, X11, Xrandr, Xinerama, Xcursor and OpenGL. On macOS use Xcode and add `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0` when configuring.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -39,10 +39,10 @@ ctest --test-dir build -C Release --output-on-failure
 build/demo build/demo.wav
 ```
 
-Con generadores multiconfiguración el ejecutable demo puede estar en build/Release. Elige un archivo de salida nuevo. La demo contiene Analog Bass, Acid Sequence, Paraphonic Chords, Modular FM y BBD Atmospheres, tres segundos por preset. Es una renderización directa del DSP.
+With a multi-configuration generator, look for demo in build/Release. Choose a new output file. The DSP renders three seconds each of Analog Bass, Acid Sequence, Paraphonic Chords, Modular FM and BBD Atmospheres.
 
-Para trabajar sin JUCE, configura otro directorio con `-DPLUGIN=OFF`. En la máquina Codex Debian 13, desde la raíz, ejecuta `bash Scripts/Build/cloud.sh` una vez y `bash Scripts/Build/verify.sh` para compilar y probar en build-cloud. Los artefactos están en Matriarch_artefacts/Release dentro del directorio de compilación.
+For DSP-only work configure a separate directory with `-DPLUGIN=OFF`. On the Debian 13 Codex machine run `bash Scripts/Build/cloud.sh` once and `bash Scripts/Build/verify.sh` to build and test in build-cloud. Find the binaries in Matriarch_artefacts/Release under the build directory.
 
-Consulta [el estado de compilación](BUILD_STATUS.md), [la validación](VALIDATION_REPORT.md), [las limitaciones](ASSUMPTIONS.md) y [el avance](DEVELOPMENT_PROGRESS.md).
+The standard build uses the bundled panel PNG and control map. To regenerate them, install Inkscape and Nimbus Sans Narrow and run `node Scripts/Build/panel.mjs` from the project root. Run `build-cloud/host Documentation/Panel.png` to test gestures and capture the editor.
 
-Para regenerar el panel desde la raíz, ejecuta `node Scripts/Build/panel.mjs` con Inkscape y Nimbus Sans Narrow instalados. La compilación habitual utiliza el PNG y el mapa de controles ya incluidos. Para probar gestos y exportar una captura, ejecuta `build-cloud/host Documentation/Panel.png`.
+See the [build status](BUILD_STATUS.md), [validation results](VALIDATION_REPORT.md), [model limitations](ASSUMPTIONS.md) and [development log](DEVELOPMENT_PROGRESS.md).

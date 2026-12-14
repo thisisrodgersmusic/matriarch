@@ -1,22 +1,22 @@
-# Crear y compartir sonidos con Matriarch Lab 0.2.0
+# Create and share sounds with Matriarch Lab 0.2.1
 
-El punto de partida es [Init](Examples/Init.matriarch). Descarga también [Fábrica](Examples/Factory.matriarchbank), [Clásicos](Examples/Classics.matriarchbank) o el [banco de once ejemplos](Examples/Example%20Bank.matriarchbank). Para transcribir un diagrama físico consulta la [guía de patchbooks](../Research/Hardware.md). El instrumento lee datos JSON y no ejecuta instrucciones de los archivos.
+Start with [Init](Examples/Init.matriarch). You can also download [Factory](Examples/Factory.matriarchbank), [Classics](Examples/Classics.matriarchbank) or the [bank of eleven examples](Examples/Example%20Bank.matriarchbank). To transcribe a hardware patch diagram, see the [patchbook guide](../Research/Hardware.md). The instrument reads JSON data and never executes instructions from a file.
 
-## Crear un sonido y un banco
+## Create a preset and a bank
 
-Guarda este código como un script de Python y ejecútalo desde la carpeta Documentation. Requiere Python 3 y el paquete jsonschema para las dos comprobaciones finales. El ejemplo abre el filtro con la presión MIDI por medio del primer atenuador. En un teclado sin presión se puede sustituir Pressure por Wheel para usar CC1.
+Save the following Python script and run it from the Documentation directory. It requires Python 3 and the `jsonschema` package for the two validation checks. This patch uses MIDI channel pressure to open the filter through the first attenuator. If your keyboard lacks aftertouch, replace `Pressure` with `Wheel` to use CC1.
 
 ```python
 from pathlib import Path
 import json
 from jsonschema import Draft202012Validator
 
-def leer(path):
+def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
-p = leer("Examples/Init.matriarch")
-p.update(name="Presión", category="Lead", author="Estudio",
-         description="Tocar con presión de canal", tags=["CV", "Lead"])
+p = read_json("Examples/Init.matriarch")
+p.update(pluginVersion="0.2.1", name="Pressure", category="Lead", author="Studio",
+         description="Play with channel pressure", tags=["CV", "Lead"])
 p["parameters"].update(wave1=2, cutoff=680, atten1=0.42)
 p["cables"] = [
     dict(id="to-AttIn1", source="Pressure", destination="AttIn1",
@@ -24,55 +24,55 @@ p["cables"] = [
     dict(id="to-Cut1", source="Att1", destination="Cut1",
          sourcePanel="front", destinationPanel="front", signal="CV/audio", color=6)
 ]
-b = dict(format="matriarchbank", formatVersion=1, pluginVersion="0.2.0",
-         name="Solistas", presets=[p])
-for path, schema, data in [("Presion.matriarch", "PRESET", p),
-                           ("Solistas.matriarchbank", "BANK", b)]:
-    Draft202012Validator(leer(schema + "_SCHEMA.json")).validate(data)
+b = dict(format="matriarchbank", formatVersion=1, pluginVersion="0.2.1",
+         name="Leads", presets=[p])
+for path, schema, data in [("Pressure.matriarch", "PRESET", p),
+                           ("Leads.matriarchbank", "BANK", b)]:
+    Draft202012Validator(read_json(schema + "_SCHEMA.json")).validate(data)
     Path(path).write_text(json.dumps(data, ensure_ascii=False, allow_nan=False,
                                     indent=2) + "\n", encoding="utf-8")
 ```
 
-Pulsa el nombre del sonido, elige **Importar** y selecciona el archivo. También puedes arrastrarlo al navegador. En **Importados** aparece la copia local. **Guardar como** crea una versión en **Propios**. **Exportar banco** toma la lista filtrada, así que limpia los filtros para exportar una colección completa. Los sonidos de un banco requieren nombres únicos.
+Click the preset name, choose **Import** and select the file, or drag it into the browser. The local copy appears under **Imported**. **Save As** creates a version under **User**. **Export Bank** exports the filtered list. Clear the filters first to export an entire collection. Each preset in a bank needs a unique name.
 
-## Contrato de intercambio
+## File format
 
-JSON en UTF-8 sin BOM, con claves únicas y todos los campos indicados. El lector distingue mayúsculas. Utiliza números finitos en decimal y punto para las fracciones. Para los selectores e interruptores usa enteros. Evita las claves desconocidas, los campos nulos y las extensiones de sintaxis. El código de referencia es [Format.h](../Source/Presets/Format.h).
+Use UTF-8 JSON without a byte order mark. Include every field listed below, with unique, case-sensitive keys. Write finite decimal numbers with a period as the decimal separator. Use integers for selectors and switches. Avoid unknown keys, null fields and syntax extensions. See the [reference implementation](../Source/Presets/Format.h).
 
-| Campo compartido | Tipo y significado |
+| Shared field | Type and meaning |
 |---|---|
-| format | Cadena `matriarch` para un preset de hasta 65 536 bytes o `matriarchbank` para un banco de hasta 32 MiB |
-| formatVersion | Entero 1 para este contrato |
-| pluginVersion | Cadena de 1 a 32 caracteres que identifica el editor de origen |
-| name | De 1 a 60 caracteres. Sin espacios exteriores, punto inicial, caracteres de control, barras ni dos puntos. Usa un nombre válido de archivo |
+| format | String `matriarch` for a preset up to 65,536 bytes or `matriarchbank` for a bank up to 32 MiB |
+| formatVersion | Integer 1. The format is unchanged in 0.2.1 |
+| pluginVersion | String of 1–32 characters identifying the originating editor version |
+| name | Valid filename of 1–60 characters without leading or trailing whitespace, a leading period, control characters, slashes, backslashes or colons |
 
-El banco añade solo `presets`, una lista ordenada de 1 a 512 objetos de preset completos. El lector rechaza nombres repetidos sin distinguir mayúsculas. El orden define la posición en el banco. Los bancos integrados tienen 128 entradas cada uno. Init se carga aparte.
+The only additional bank field is `presets`, an ordered list of 1–512 complete preset objects. The reader rejects duplicate names regardless of case. List order determines the position in the bank. Each built-in bank contains 128 entries. Init loads separately.
 
-| Campo adicional del preset | Tipo y significado |
+| Additional preset field | Type and meaning |
 |---|---|
-| category | Cadena de 1 a 64 caracteres. Las categorías visibles incluyen Bass, Lead, Brass, Keys, Pad, Sequence, FX, Other, Pluck, Paraphonic, Arpeggio, Drone y Experimental |
-| author, description | Cadenas de hasta 128 y 2048 caracteres respectivamente, admiten texto vacío |
-| tags | Lista de hasta 32 cadenas de 1 a 64 caracteres |
-| unitAlgorithm | Entero 1, versión de la generación de tolerancias |
-| parameters | Objeto con los 111 valores de sonido en unidades del motor |
-| cables | Lista de 0 a 51 conexiones. La lista vacía recupera las rutas internas |
+| category | String of 1–64 characters. Visible categories include Bass, Lead, Brass, Keys, Pad, Sequence, FX, Other, Pluck, Paraphonic, Arpeggio, Drone and Experimental |
+| author, description | Strings of up to 128 and 2,048 characters respectively. Either can be empty |
+| tags | List of up to 32 strings of 1–64 characters each |
+| unitAlgorithm | Integer 1, the version of the component tolerance algorithm |
+| parameters | Object containing all 111 sound settings in engine units |
+| cables | List of 0–51 connections. An empty list restores internal routing |
 
-## Parámetros, afinación y cables
+## Parameters, tuning and cables
 
-En [PARAMETER_MAP](PARAMETER_MAP.json) selecciona los registros cuyo campo `persistence` incluye `parameters`. Los demás parámetros del host representan rutas de automatización. Guarda Hz para cutoff y rate, segundos para envolventes y delay, cents para tune, BPM para tempo y fracciones de 0 a 1 para niveles normalizados. Respeta minimum, maximum, increment, unit y enum de cada ID. La curva de pantalla se aplica únicamente al convertir el recorrido de un control. [WAVEFORM_MAP](WAVEFORM_MAP.json) asocia cada índice con su ángulo y símbolo. En los VCO, 0 selecciona triángulo, 1 sierra, 2 cuadrada y 3 pulso. Los cuatro patrones incluyen ocho pasos cada uno, con desplazamientos en semitonos, silencio en −25 y máscaras de ocho bits para ligaduras y repeticiones.
+In [PARAMETER_MAP](PARAMETER_MAP.json), select entries whose `persistence` field includes `parameters`. The remaining host parameters automate routing. Store cutoff and rate in Hz, envelope times and delay in seconds, tuning in cents, tempo in BPM and normalized levels as fractions from 0 to 1. Follow each ID’s `minimum`, `maximum`, `increment`, `unit` and `enum`. The display curve applies only when converting control travel. [WAVEFORM_MAP](WAVEFORM_MAP.json) associates each index with its angle and symbol. For VCOs, 0 selects triangle, 1 sawtooth, 2 square and 3 pulse. Each of the four patterns has eight steps with semitone offsets, −25 for a rest and eight-bit masks for ties and ratchets.
 
-Busca los extremos por su ID lógico en [PATCH_POINTS](PATCH_POINTS.json). Cada cable contiene siete propiedades obligatorias tal como se muestran en el ejemplo. El ID se forma concatenando `to-` y el destino. Los paneles son `front` o `rear`. El tipo signal corresponde a la fuente y admite CV, audio, CV/audio o gate. El índice de color es un entero de 0 a 8. Una salida admite varios destinos y una entrada solo admite una fuente. Las réplicas de los múltiplos comparten señal. Las coordenadas pertenecen al editor. Cada salto añade una muestra de retardo, incluso al cerrar un lazo. Consulta [HARDWARE_CONTROL_MAP](HARDWARE_CONTROL_MAP.json) para situar los controles y revisar las aproximaciones.
+Look up each endpoint by its logical ID in [PATCH_POINTS](PATCH_POINTS.json). Each cable requires the seven properties shown in the example. Form the ID by appending the destination to `to-`. Panel values are `front` and `rear`. The `signal` field describes the source and accepts `CV`, `audio`, `CV/audio` or `gate`. The color index is an integer from 0 to 8. An output can feed multiple destinations. Each input accepts one source. The output jacks of each multiple share the same signal. The editor manages coordinates. Each cable adds one sample of delay, including in feedback loops. See [HARDWARE_CONTROL_MAP](HARDWARE_CONTROL_MAP.json) for control positions and approximations.
 
-## Identidad del instrumento y proyecto
+## Instrument identity and project state
 
-Los valores iniciales de analogAmount, tolerance, pitchDrift, pitchVariance y circuitNoise son 0,45, 0,5, 0,35, 0,3 y 0,18. Tienen recorrido de 0 a 1. El ruido musical se controla por separado. El [mapa del motor](ANALOG_ENGINE_MAP.json) documenta las desviaciones individuales. Las dos semillas son enteros entre 1 y 4 194 305. El intervalo permite conservar valores adyacentes con la representación de JUCE.
+The defaults for `analogAmount`, `tolerance`, `pitchDrift`, `pitchVariance` and `circuitNoise` are 0.45, 0.5, 0.35, 0.3 and 0.18 respectively. Each ranges from 0 to 1. Musical noise has a separate control. The [engine map](ANALOG_ENGINE_MAP.json) documents individual deviations. Both seeds are integers from 1 to 4,194,305. This range keeps adjacent values distinct in JUCE.
 
-- unitSeed determina la fabricación virtual y recalibrate vale 0 o 1. Al cambiar de preset se conservan ambos ajustes de la unidad activa. **Restaurar unidad** aplica la referencia almacenada dentro del sonido. **Randomize Unit** solicita otra unidad.
-- dynamicSeed controla la secuencia dinámica con deterministic en 1. Con 0, el procesador usa una semilla de interpretación. Para comparar resultados empieza con el motor reiniciado, el mismo ejecutable, la misma unidad, frecuencia de muestreo y eventos en las mismas muestras.
-- El estado del proyecto conserva los parámetros, la unidad, la referencia, la selección y la vista. Los favoritos y las rutas de la biblioteca son locales. La fase instantánea, la carga del filtro y la cola del BBD no forman parte del preset.
+- `unitSeed` sets the virtual component variations. `recalibrate` takes 0 or 1. Changing presets preserves both settings for the active unit. **Restore Unit** applies the reference stored in the preset. **Randomize Unit** requests a new unit.
+- With `deterministic` set to 1, `dynamicSeed` controls the sequence of random variations. With 0, the processor uses a performance seed. To compare results, reset the engine and use the same executable, unit, sample rate and events at the same sample positions.
+- Project state preserves the parameters, unit, reference, selection and view. **Favorites** and library paths remain local. Presets omit instantaneous phase, filter charge and the BBD tail.
 
-## Migraciones y validación
+## Migration and validation
 
-La versión JSON inicial es 1. El lector rechaza versiones y algoritmos desconocidos. Los [esquemas del preset](PRESET_SCHEMA.json) y [del banco](BANK_SCHEMA.json) usan JSON Schema 2020-12. El lector comprueba además los tamaños, la sintaxis, la identidad de puertos y las colisiones antes de aplicar los datos. Para regenerar ejemplos y esquemas ejecuta `build-cloud/export_presets Documentation/Examples` desde la raíz y verifica los mapas con `python3 Scripts/Build/maps.py --check`.
+The initial JSON format version is 1. The reader rejects unknown versions and algorithms. The [preset schema](PRESET_SCHEMA.json) and [bank schema](BANK_SCHEMA.json) use JSON Schema 2020-12. The reader also checks file sizes, syntax, port identities and conflicts before applying data. To regenerate the examples and schemas, run `build-cloud/export_presets Documentation/Examples` from the repository root. Verify the maps with `python3 Scripts/Build/maps.py --check`.
 
-El formato de proyecto JUCE es independiente. Al leer estados anteriores a la versión 3 se trasladan los antiguos índices de Clásicos 13–24 a 129–140. Los selectores adicionales de cable preservan los rangos anteriores. Los archivos binarios .mlab de la raíz de Presets se leen desde **Propios**. Usa **Guardar como** para crear el JSON. Si se conserva el nombre, la copia nueva tiene prioridad y se mantiene el original.
+JUCE project state has its own format. When reading states older than version 3, the loader maps legacy Classics indices 13–24 to 129–140. Additional cable selectors preserve earlier ranges. The browser lists binary `.mlab` files from the root of the Presets folder under **User**. Use **Save As** to create JSON. If you keep the same name, the new copy takes precedence and the original remains intact.

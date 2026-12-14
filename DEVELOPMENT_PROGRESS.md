@@ -1,27 +1,33 @@
-# Registro de desarrollo
+# Development log
 
-1. Inventario y fuentes. Registradas nueve familias y dieciocho referencias reportadas. Faltan manual accesible, fotografías, identificación de revisión y tabla verificada de 90 puntos.
-2. Componentes. Banco RC y diodo reproducido en SPICE. Se corrigió el desajuste de temperatura nominal del banco. Faltan circuitos SPICE por módulo.
-3. Audio. Motor independiente en doble precisión con mixer, dos filtros y dos líneas de transferencia. Quedan pendientes identificación de parámetros, antialiasing de mayor rechazo y medición de carga en tiempo real.
-4. Control. MIDI por muestra y automatización leída por bloque. Se corrigió la prioridad tras soltar sustain. Hay 22 salidas, 27 entradas, tres atenuadores, arpegiador y un patrón de ocho pasos. Faltan las 12 memorias de 256 pasos, grabación, sincronización externa, ratchet, tie, modos de prioridad, sample and hold y formas adicionales del LFO.
-5. Panel vectorial, 64 parámetros de control, conexiones persistentes, 12 presets y teclado. Pendientes panel posterior, ruedas gráficas, deshacer y rehacer, ajustes globales y cotejo geométrico Classic.
-6. Análisis reproducible con tonos y banco sintético. No hay grabaciones del equipo. Ningún componente está clasificado como CALIBRATED.
-7. Binarios Linux y pruebas locales completados. Revisar BUILD_STATUS.md para los formatos Apple.
+## Initial prototype
 
-## Panel suministrado
+1. The inventory listed nine families and eighteen reported references. An accessible manual, photographs, board revision and a verified map of the 90 sockets were missing.
+2. The SPICE test bench reproduced the RC and diode circuits. We corrected a nominal temperature mismatch in the bench. Module-level SPICE circuits remained outstanding.
+3. The independent double-precision audio engine included a mixer, two filters and two transfer lines. Parameter identification, stronger antialiasing and real-time performance measurements remained open.
+4. Control processing used sample-accurate MIDI and block-rate automation. We corrected priority after sustain release. The first version had 22 outputs, 27 inputs, three attenuators, an arpeggiator and an eight-step pattern. It lacked twelve 256-step memories, recording, external sync, ratchets, ties, priority modes, sample and hold, and additional LFO shapes.
+5. The vector panel had 64 controls, persistent patches, 12 presets and an on-screen keyboard. The rear panel, wheel graphics, undo and redo, global settings and Classic geometry checks were pending.
+6. Reference tones and a synthetic test bench made the analysis reproducible. There were no hardware recordings or components classified as CALIBRATED.
+7. Linux binaries and local tests passed. See [build status](BUILD_STATUS.md) for Apple formats.
 
-Se conservaron las coordenadas originales de 1648 × 928 en Assets/Graphics/Panel.svg. Solo se retiraron los dos textos de marca. La imagen incrustada de 3296 × 1856 se genera con Inkscape para conservar tipografías y degradados entre plataformas. El editor anterior permanece como vista avanzada. El motor y los identificadores de estado no cambian.
+## Supplied panel
 
-## Versión 0.1.2
+The original 1648 × 928 coordinates in Assets/Graphics/Panel.svg were preserved. We removed the two brand labels. Inkscape rendered the 3296 × 1856 image to keep fonts and gradients consistent across platforms. At that stage the previous editor remained available as an advanced view. The engine and state identifiers stayed unchanged.
 
-Se reemplazó la interfaz de dos vistas por un único frontal con 49 teclas, ruedas, 74 conectores, 2 faders y controles de interpretación. El SVG sin marcas se conserva como referencia histórica. El generador de la ilustración frontal también produce las coordenadas del editor.
+## 0.1.2
 
-Se ampliaron el motor a 28 fuentes y 46 destinos, la sincronización de los VCO y las opciones de modulación. Hay cuatro patrones de ocho pasos con grabación desde la pantalla, silencio, ligadura y repetición. El estado mantiene el orden de los parámetros originales y el rango de automatización de los cables mediante selectores auxiliares para las fuentes nuevas.
+One front panel replaced the two views. It included 49 keys, wheels, 74 sockets, two faders and performance controls. The unbranded SVG remains as a historical reference. The artwork generator also produces the editor coordinates.
 
-La franja permite cambiar de banco y categoría, marcar favoritos y guardar sin abrir ventanas. Se añadieron doce sonidos independientes de los doce de fábrica y de Init. [Validación y medidas](VALIDATION_REPORT.md) recoge las pruebas ejecutadas, incluidas las de compatibilidad y gestos.
+The engine expanded to 28 sources and 46 destinations with VCO sync and more modulation options. Four eight-step patterns support on-screen recording, rests, ties and ratchets. Additional selectors for new sources preserve original parameter order and cable automation ranges.
+
+The strip added bank selection, category filtering, favorites and inline saving. Twelve sounds joined the original twelve factory sounds and Init. The [validation report](VALIDATION_REPORT.md) covers compatibility and gesture tests.
 
 ## 0.2.0
 
-Se documentó el punto de partida en [la auditoría](Documentation/AUDIT.md). Se añadieron tolerancias por unidad, fluctuaciones independientes, nuevas rutas de ambos paneles y las mediciones del motor. Los dos bancos suman 256 sonidos y se exportan desde el mismo código que los reproduce. Los esquemas JSON se generan desde el codec y los mapas desde las definiciones del instrumento.
+The [audit](Documentation/AUDIT.md) records the starting point. The engine added per-unit tolerances, independent fluctuations and routing across both panels. Both banks together contain 256 sounds. The same code generates their exports and renders them. The codec generates the JSON schemas and instrument definitions supply the maps.
 
-Se integraron el navegador, las ruedas dinámicas, el ajuste de ángulos, el escalado y los controles de unidad. Se conservan los identificadores del host y se migran las selecciones anteriores. [Validación](VALIDATION_REPORT.md) recoge el fallo inicial de precisión, su corrección y las pruebas de cierre.
+This version introduced the browser, dynamic wheels, corrected selector angles, scaling and unit controls. It retains host IDs and migrates older selections. [Validation](VALIDATION_REPORT.md) records the initial seed precision issue, the fix and final tests.
+
+## 0.2.1
+
+The preset browser, file dialogs, validation errors, patching instructions and project documentation now use English. Browser categories share the preset library's names. DSP, patch settings, parameter identifiers, preset schema and user files are unchanged. The 0.2.0 measurements still describe this engine.

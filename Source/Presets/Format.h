@@ -40,7 +40,8 @@ inline bool preflight(std::string_view s, int &keys) {
   int fields[10]{}, separators[10]{};
   // Maximum valid bank: each sound has one value per control and
   // at most seven properties per cable plus metadata.
-  constexpr int maxFields = 5 + bankLimit * (11 + lab::count + 7 * lab::targets);
+  constexpr int maxFields =
+      5 + bankLimit * (11 + lab::count + 7 * lab::targets);
   auto digit = [](char c) { return c >= '0' && c <= '9'; };
   for (size_t i = 0; i < s.size();) {
     char c = s[i++];
@@ -80,7 +81,8 @@ inline bool preflight(std::string_view s, int &keys) {
     } else if (c == ':') {
       if (++fields[depth] > lab::count + 32)
         return false;
-      if (++keys > maxFields) return false;
+      if (++keys > maxFields)
+        return false;
     } else if (c == '-' || digit(c)) {
       if (c == '-' && (i == s.size() || !digit(s[i++])))
         return false;
@@ -110,7 +112,7 @@ inline bool preflight(std::string_view s, int &keys) {
       }
       if (i - first > 48)
         return false;
-    } else if (c != ',' || ++separators[depth]>=bankLimit)
+    } else if (c != ',' || ++separators[depth] >= bankLimit)
       return false;
     previous = c;
   }
@@ -130,7 +132,7 @@ constexpr int formatVersion = 1, unitAlgorithm = 1;
 #ifdef JucePlugin_VersionString
 constexpr auto pluginVersion = JucePlugin_VersionString;
 #else
-constexpr auto pluginVersion = "0.2.0";
+constexpr auto pluginVersion = "0.2.1";
 #endif
 
 inline bool objectSize(const var &v, int n) {
@@ -249,10 +251,10 @@ inline var encode(const Preset &s) {
 inline Result decode(const var &obj, Preset &out) {
   if (!validHeader(obj, "matriarch", 11) ||
       !constant(obj["unitAlgorithm"], unitAlgorithm))
-    return Result::fail("Nombre, formato o algoritmo de unidad incompatible");
+    return Result::fail("Invalid name, format or unit algorithm");
   if (!text(obj["category"], 64) || !text(obj["author"], 128, false) ||
       !text(obj["description"], 2048, false))
-    return Result::fail("Metadatos del preset no admitidos");
+    return Result::fail("Invalid preset metadata");
   Preset s{obj["name"].toString(),
            obj["category"].toString(),
            obj["author"].toString(),
@@ -261,34 +263,34 @@ inline Result decode(const var &obj, Preset &out) {
            {}};
   auto *tags = obj["tags"].getArray();
   if (!tags || tags->size() > 32)
-    return Result::fail("Lista de etiquetas no admitida");
+    return Result::fail("Invalid tag list");
   for (auto &t : *tags) {
     if (!text(t, 64))
-      return Result::fail("Etiqueta no admitida");
+      return Result::fail("Invalid tag");
     s.tags.add(t.toString());
   }
   const auto &params = obj["parameters"];
   if (!objectSize(params, lab::count))
-    return Result::fail("Mapa de controles incompleto o desconocido");
+    return Result::fail("Missing or unknown parameters");
   for (int i = 0; i < lab::count; i++) {
     auto spec = lab::specs[i];
     const auto &v = params[spec.id];
     if (!number(v) || !std::isfinite(double(v)) || double(v) < spec.low ||
         double(v) > spec.high ||
         (spec.step && std::round(double(v)) != double(v)))
-      return Result::fail(String("Valor no admitido en ") + spec.id);
+      return Result::fail(String("Invalid value for ") + spec.id);
     s.patch.value[i] = double(v);
   }
   auto *edges = obj["cables"].getArray();
   if (!edges || edges->size() > lab::targets)
-    return Result::fail("Lista de cables no admitida");
+    return Result::fail("Invalid cable list");
   for (const auto &edge : *edges) {
     if (!objectSize(edge, 7))
-      return Result::fail("Cable incompleto o desconocido");
+      return Result::fail("Incomplete or unknown cable");
     int src = findPort(lab::outputs, edge["source"]),
         d = findPort(lab::inputs, edge["destination"]);
     if (src < 0 || d < 0 || s.patch.wires[d])
-      return Result::fail("Puerto desconocido o entrada ocupada");
+      return Result::fail("Unknown port or input already in use");
     const auto &color = edge["color"];
     if (!stringIs(edge["id"], cableID(d)) ||
         !stringIs(edge["sourcePanel"], sourcePanel(src)) ||
@@ -296,8 +298,7 @@ inline Result decode(const var &obj, Preset &out) {
         !stringIs(edge["signal"], signal(src)) || !number(color) ||
         !(double(color) >= 0 && double(color) <= 8 &&
           std::round(double(color)) == double(color)))
-      return Result::fail(String("Datos de cable incompatibles en ") +
-                          lab::inputs[d]);
+      return Result::fail(String("Invalid cable data for ") + lab::inputs[d]);
     s.patch.wires[d] = src + 1;
     s.patch.colors[d] = int(color);
   }
@@ -316,10 +317,10 @@ inline var encode(const Bank &b) {
 }
 inline Result decode(const var &obj, Bank &out) {
   if (!validHeader(obj, "matriarchbank", 5))
-    return Result::fail("Formato o nombre del banco no admitido");
+    return Result::fail("Invalid bank format or name");
   auto *presets = obj["presets"].getArray();
   if (!presets || presets->isEmpty() || presets->size() > bankLimit)
-    return Result::fail("Se requieren de 1 a 512 presets");
+    return Result::fail("A bank must contain 1 to 512 presets");
   Bank b{obj["name"].toString(), {}};
   StringArray names;
   for (const auto &item : *presets) {
@@ -329,7 +330,7 @@ inline Result decode(const var &obj, Bank &out) {
       return Result::fail("Preset " + String(int(b.presets.size())) + " - " +
                           r.getErrorMessage());
     if (names.contains(s.name, true))
-      return Result::fail("Nombre repetido en el banco");
+      return Result::fail("Duplicate preset name in bank");
     names.add(s.name);
   }
   out = std::move(b);
@@ -339,19 +340,19 @@ template <class T> Result load(const File &f, T &out, int limit) {
   juce::FileInputStream file(f);
   auto n = file.getTotalLength();
   if (file.failedToOpen() || n <= 0 || n > limit)
-    return Result::fail("Archivo ausente, demasiado grande o ilegible");
+    return Result::fail("File missing, too large or unreadable");
   juce::MemoryBlock block;
   if (file.readIntoMemoryBlock(block, n) != size_t(n) || !file.isExhausted())
-    return Result::fail("Lectura incompleta");
+    return Result::fail("Could not read the entire file");
   auto *s = static_cast<const char *>(block.getData());
   int keys = 0;
   if (!juce::CharPointer_UTF8::isValidString(s, int(n)) ||
       !preflight({s, size_t(n)}, keys))
-    return Result::fail("Se requiere JSON UTF-8 compatible");
+    return Result::fail("Expected valid UTF-8 JSON");
   var obj;
   if (JSON::parse(String::fromUTF8(s, int(n)), obj).failed() ||
       keys != fieldCount(obj))
-    return Result::fail("JSON incorrecto o claves duplicadas");
+    return Result::fail("Invalid JSON or duplicate keys");
   return decode(obj, out);
 }
 template <class T> Result save(const File &f, const T &in, int limit) {
@@ -362,18 +363,18 @@ template <class T> Result save(const File &f, const T &in, int limit) {
   auto data = JSON::toString(obj, false, 15).removeCharacters("\r") + "\n";
   auto n = data.getNumBytesAsUTF8();
   if (n > size_t(limit))
-    return Result::fail("Archivo demasiado grande");
+    return Result::fail("File too large");
   juce::TemporaryFile temp(f, juce::TemporaryFile::useHiddenFile);
   {
     juce::FileOutputStream file(temp.getFile());
     if (file.failedToOpen() || !file.write(data.toRawUTF8(), n))
-      return Result::fail("No se pudo escribir");
+      return Result::fail("Could not write the file");
     file.flush();
     if (file.getStatus().failed() || file.getPosition() != juce::int64(n))
-      return Result::fail("Escritura incompleta");
+      return Result::fail("Could not write the entire file");
   }
   if (!temp.overwriteTargetFileWithTemporary())
-    return Result::fail("No se pudo reemplazar el archivo");
+    return Result::fail("Could not replace the file");
   return Result::ok();
 }
 } // namespace detail

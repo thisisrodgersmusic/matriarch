@@ -35,23 +35,9 @@ class Browser final : public Component, private ScrollBar::Listener {
   Action action = SaveAs;
   const Colour ink{0xff102731}, paper{0xffb9f2ff}, cyan{0xff49c7de},
       dim{0xff93abb3};
-  const StringArray tabs{String::fromUTF8("Fábrica"),
-                         String::fromUTF8("Clásicos"), "Propios", "Favoritos",
-                         "Importados"};
-  const StringArray labels{"Todos",
-                           "Bajos",
-                           "Solistas",
-                           "Metales",
-                           "Teclas",
-                           "Pads",
-                           "Secuencias",
-                           "Efectos",
-                           "Otros",
-                           "Pluck",
-                           String::fromUTF8("Parafonía"),
-                           "Arpegio",
-                           "Drone",
-                           "Experimental"};
+  const StringArray tabs{"Factory", "Classics", "User", "Favorites",
+                         "Imported"};
+  const StringArray &labels = Library::categories;
   String group() const {
     return groupIndex > 0 && groupIndex <= lib.groups.size()
                ? lib.groups[groupIndex - 1]
@@ -186,7 +172,7 @@ class Browser final : public Component, private ScrollBar::Listener {
       if (auto i = Library::categories.indexOf(e->category); i > 0)
         category = i;
     title.setVisible(true);
-    title.setText(a == Duplicate ? s.name.substring(0, 52) + " copia" : s.name,
+    title.setText(a == Duplicate ? s.name.substring(0, 52) + " Copy" : s.name,
                   false);
     title.selectAll();
     if (isShowing())
@@ -197,25 +183,25 @@ class Browser final : public Component, private ScrollBar::Listener {
     auto name = title.getText().trim();
     auto file = lib.destination(name);
     if (file == File{})
-      return notice(String::fromUTF8("Nombre no válido"));
+      return notice("Invalid preset name");
     if (action == Rename) {
       auto *e = active();
       if (!e || !lib.rename(proc, *e, name))
-        return notice("Elige un nombre nuevo");
+        return notice("Choose a different name");
     } else if (file.exists() && name != confirm) {
       confirm = name;
-      return notice("Pulsa Reemplazar para confirmar");
+      return notice("Click Replace to confirm");
     } else if (!lib.save(proc, name, category, name == confirm))
-      return notice("Error al guardar");
+      return notice("Could not save the preset");
     cancel();
     sync();
-    notice("Guardado en Propios");
+    notice("Saved to User");
   }
   void favorite(int i) {
     if (!isPositiveAndBelow(i, int(list.size())))
       return;
     if (!lib.toggle(lib.entries[list[i]]))
-      return notice("Error al guardar favorito");
+      return notice("Could not update favorites");
     int old = first;
     filter();
     first = jmin(old, jmax(0, int(list.size()) - rows));
@@ -229,13 +215,13 @@ class Browser final : public Component, private ScrollBar::Listener {
       return;
     if (deleting != e->key) {
       deleting = e->key;
-      return notice("Pulsa otra vez para borrar");
+      return notice("Click again to delete");
     }
     if (!lib.remove(*e))
-      return notice("No se pudo mover a la papelera");
+      return notice("Could not move the file to Trash");
     lib.refresh();
     filter();
-    notice("Archivo enviado a la papelera");
+    notice("Moved to Trash");
   }
   void importFile(const File &file) {
     File dest;
@@ -250,10 +236,10 @@ class Browser final : public Component, private ScrollBar::Listener {
     for (int i = 0; i < int(list.size()); ++i)
       if (lib.entries[list[i]].file == dest) {
         if (choose(i))
-          notice("Importado");
+          notice("Imported");
         return;
       }
-    notice("Error al abrir la copia");
+    notice("Could not open the imported file");
   }
   void transfer(Transfer op) {
     bool importing = op == Import;
@@ -284,7 +270,7 @@ class Browser final : public Component, private ScrollBar::Listener {
             ? parent
             : parent.getChildFile(File::createLegalFileName(name) + extension);
     chooser = std::make_unique<FileChooser>(
-        importing ? "Importar preset o banco" : "Exportar", initial,
+        importing ? "Import Preset or Bank" : "Export", initial,
         importing ? String("*.matriarch;*.matriarchbank") : "*" + extension);
     int flags = FileBrowserComponent::canSelectFiles |
                 (importing ? FileBrowserComponent::openMode
@@ -304,11 +290,11 @@ class Browser final : public Component, private ScrollBar::Listener {
           if (!f.hasFileExtension(extension)) {
             f = f.withFileExtension(extension);
             if (f.exists())
-              return self->notice("Incluye la extension para reemplazar");
+              return self->notice("Include the extension to replace this file");
           }
           auto r = op == ExportBank ? native::write(f, out)
                                     : native::write(f, preset);
-          self->notice(r.wasOk() ? "Exportado" : r.getErrorMessage());
+          self->notice(r.wasOk() ? "Exported" : r.getErrorMessage());
         });
   }
   bool navigate(const KeyPress &k) {
@@ -375,8 +361,7 @@ public:
       repaint();
     };
     search.setBounds(20, 56, 428, 30);
-    search.setTextToShowWhenEmpty("Buscar nombre, autor, etiqueta o banco",
-                                  dim);
+    search.setTextToShowWhenEmpty("Search by name, author, tag or bank", dim);
     search.onTextChange = [this] {
       if (open)
         filter();
@@ -395,7 +380,7 @@ public:
   }
   void filesDropped(const StringArray &files, int, int) {
     if (!isInterestedInFileDrag(files))
-      return notice("Arrastra un preset o un banco");
+      return notice("Drop one preset or bank here");
     if (saving)
       cancel();
     importFile(File(files[0]));
@@ -443,9 +428,9 @@ public:
       g.fillRoundedRectangle(x, 7, w, 28, 4);
     };
     if (saving)
-      label(action == Rename      ? "RENOMBRAR PRESET"
-            : action == Duplicate ? "DUPLICAR PRESET"
-                                  : "GUARDAR COMO",
+      label(action == Rename      ? "RENAME PRESET"
+            : action == Duplicate ? "DUPLICATE PRESET"
+                                  : "SAVE AS",
             15, 389, 15);
     else
       for (int i = 0; i < tabs.size(); i++) {
@@ -477,19 +462,19 @@ public:
       star(g, 1058, 21, pos >= 0 && lib.entries[list[pos]].favorite);
       g.setOpacity(1);
     } else
-      label("Cancelar", 960, 114, 16);
+      label("Cancel", 960, 114, 16);
     box(1086, 125);
-    label(saving ? (confirm.isEmpty() ? "Confirmar" : "Reemplazar") : "Guardar",
-          1086, 125, 16, true);
+    label(saving ? (confirm.isEmpty() ? "Confirm" : "Replace") : "Save", 1086,
+          125, 16, true);
     String info = message.isEmpty() ? readout : message;
     if (info.isEmpty()) {
       if (saving)
-        info = action == Rename ? "Escribe otro nombre"
-                                : String::fromUTF8("Categoría con las flechas");
+        info = action == Rename ? "Enter a new name"
+                                : "Use the arrows to select a category";
       else if (list.empty())
-        info = bank == Library::Favorites  ? "Marca una estrella en otro banco"
-               : bank == Library::Imported ? "Arrastra un preset o banco"
-                                           : "Sin resultados";
+        info = bank == Library::Favorites  ? "Star a preset in another bank"
+               : bank == Library::Imported ? "Drop a preset or bank here"
+                                           : "No results";
       else if (s.factory >= lab::factoryCount && s.factory < lab::bankSize)
         info =
             "Ref.  " + String::fromUTF8(
@@ -524,13 +509,13 @@ public:
       g.setColour(cyan);
       arrow(g, 480, false, 71);
       arrow(g, 879, true, 71);
-      text(groupIndex ? group() : "Todas las importaciones", 499, 56, 362, 30,
-           paper);
+      text(groupIndex ? group() : "All imports", 499, 56, 362, 30, paper);
     } else
       text(tabs[bank], 462, 56, 435, 30, paper);
-    text(String(int(list.size())) + " sonidos", 920, 56, 158, 30, dim, 15);
+    text(String(int(list.size())) + (list.size() == 1 ? " sound" : " sounds"),
+         920, 56, 158, 30, dim, 15);
     block(1086, 56, 124, 30, grey);
-    text("Cerrar", 1086, 56, 124, 30, paper);
+    text("Close", 1086, 56, 124, 30, paper);
     for (int i = 0; i < labels.size(); ++i) {
       int x = 20 + i % 7 * 171, y = 92 + i / 7 * 25;
       block(x, y, 166, 23, i == category ? cyan : grey);
@@ -563,7 +548,7 @@ public:
            secondary, 15, true);
     }
     if (list.empty())
-      text("Sin resultados", 20, rowY, 1170, rows * rowH, dim, 19);
+      text("No results", 20, rowY, 1170, rows * rowH, dim, 19);
     auto *e = active();
     bool editable = e && e->editable();
     bool pending = editable && deleting == e->key;
@@ -574,20 +559,20 @@ public:
            enabled ? (i == 3 ? Colour(0xffffa590) : paper) : dim.withAlpha(.6f),
            15);
     };
-    text("BIBLIOTECA", 1230, 56, 362, 30, cyan, 16);
-    btn(0, "Guardar como");
-    btn(1, "Duplicar");
-    btn(2, "Renombrar", editable);
-    btn(3, pending ? "Confirmar borrado" : "Borrar", editable);
-    btn(4, "Importar");
-    btn(5, "Exportar preset");
-    btn(6, "Exportar banco", !list.empty());
-    btn(7, "Abrir carpeta");
+    text("LIBRARY", 1230, 56, 362, 30, cyan, 16);
+    btn(0, "Save As");
+    btn(1, "Duplicate");
+    btn(2, "Rename", editable);
+    btn(3, pending ? "Confirm Delete" : "Delete", editable);
+    btn(4, "Import");
+    btn(5, "Export Preset");
+    btn(6, "Export Bank", !list.empty());
+    btn(7, "Open Folder");
     btn(8, "Init");
-    btn(9, "Restaurar unidad");
+    btn(9, "Restore Unit");
     text(message.isNotEmpty()
              ? message
-             : String::fromUTF8("↑ ↓  Navegar    Intro  Cargar    Esc  Cerrar"),
+             : String::fromUTF8("↑ ↓  Browse    Enter  Load    Esc  Close"),
          1225, 304, 368, 39, dim, 15);
   }
   void listClick(int x, int y) {
@@ -642,7 +627,7 @@ public:
       if (lib.ensureFolders())
         lib.directory.revealToUser();
       else
-        notice("Error al abrir carpeta");
+        notice("Could not open the folder");
       break;
     case 8:
       if (remember)
@@ -654,8 +639,8 @@ public:
     case 9:
       if (remember)
         remember();
-      notice(proc.restoreReferenceUnit() ? "Unidad restaurada"
-                                         : "Sin unidad de referencia");
+      notice(proc.restoreReferenceUnit() ? "Unit restored"
+                                         : "No reference unit");
       break;
     }
   }

@@ -1,28 +1,28 @@
 reference,part_or_value,function,evidence,source,package,revision
-TL074,Amplificador operacional JFET cuádruple,"CV, FM y conversión exponencial",REPORTED,brief §4,UNKNOWN,UNKNOWN
-LM393,Comparador dual,Generación de pulsos y ondas cuadradas,REPORTED,brief §4,UNKNOWN,UNKNOWN
-1N4148,Diodo de silicio,Protección y limitación PWM,REPORTED,brief §4,UNKNOWN,UNKNOWN
-SSI2164,VCA cuádruple,Control de amplitud y volumen principal,REPORTED,brief §4,UNKNOWN,UNKNOWN
-CD4066,Interruptor analógico CMOS,Núcleo del VCO,REPORTED,brief §4,UNKNOWN,UNKNOWN
-Xvive MN3005,BBD de 4096 etapas,Delay analógico,REPORTED,brief §4,UNKNOWN,UNKNOWN
-TMS320F2837x,Microcontrolador C2000,Control digital,REPORTED,brief §4,UNKNOWN,UNKNOWN
-BJT NPN,Transistor bipolar,"Filtros, mixer y etapas de corriente",REPORTED,brief §4,UNKNOWN,UNKNOWN
-Capacitores C0G,Capacitores cerámicos,Filtrado y realimentación,REPORTED,brief §4,UNKNOWN,UNKNOWN
-C348,1.2 nF,Realimentación de salida principal,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C355,1.2 nF,Realimentación de salida principal,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C347,270 pF,Circuito Dry/Wet,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C354,270 pF,Circuito Dry/Wet,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C301,470 pF,Etapa de filtrado,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C302,470 pF,Etapa de filtrado,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C15,470 pF,Salida Eurorack,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C18,470 pF,Salida Eurorack,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C19,470 pF,Salida Eurorack,REPORTED,brief §5,UNKNOWN,UNKNOWN
-C24,470 pF,Salida Eurorack,REPORTED,brief §5,UNKNOWN,UNKNOWN
-U5,TL074,Sumador CV y circuito exponencial,REPORTED,brief §5,UNKNOWN,UNKNOWN
-U13,TL074,Circuito asociado a FM,REPORTED,brief §5,UNKNOWN,UNKNOWN
-U39A/U39B,"Operacionales, modelo pendiente",Etapa de salida,REPORTED,brief §5,UNKNOWN,UNKNOWN
-U40,"Operacional, modelo pendiente",Mezcla Dry/Wet,REPORTED,brief §5,UNKNOWN,UNKNOWN
-D4,1N4148,Protección PWM,REPORTED,brief §5,UNKNOWN,UNKNOWN
-D8,Por verificar,Protección PWM,UNKNOWN,brief §5,UNKNOWN,UNKNOWN
-D12,Por verificar,Protección PWM,UNKNOWN,brief §5,UNKNOWN,UNKNOWN
-D16,Por verificar,Protección PWM,UNKNOWN,brief §5,UNKNOWN,UNKNOWN
+TL074,Quad JFET operational amplifier,"CV, FM and exponential conversion",REPORTED,brief §4,UNKNOWN,UNKNOWN
+LM393,Dual comparator,Pulse and square wave generation,REPORTED,brief §4,UNKNOWN,UNKNOWN
+1N4148,Silicon diode,PWM protection and limiting,REPORTED,brief §4,UNKNOWN,UNKNOWN
+SSI2164,Quad VCA,Amplitude control and master volume,REPORTED,brief §4,UNKNOWN,UNKNOWN
+CD4066,CMOS analog switch,VCO core,REPORTED,brief §4,UNKNOWN,UNKNOWN
+Xvive MN3005,4096-stage BBD,Analog delay,REPORTED,brief §4,UNKNOWN,UNKNOWN
+TMS320F2837x,C2000 microcontroller,Digital control,REPORTED,brief §4,UNKNOWN,UNKNOWN
+BJT NPN,Bipolar transistor,"Filters, mixer and current stages",REPORTED,brief §4,UNKNOWN,UNKNOWN
+C0G capacitors,Ceramic capacitors,Filtering and feedback,REPORTED,brief §4,UNKNOWN,UNKNOWN
+C348,1.2 nF,Main output feedback,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C355,1.2 nF,Main output feedback,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C347,270 pF,Dry/wet circuit,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C354,270 pF,Dry/wet circuit,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C301,470 pF,Filter stage,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C302,470 pF,Filter stage,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C15,470 pF,Eurorack output,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C18,470 pF,Eurorack output,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C19,470 pF,Eurorack output,REPORTED,brief §5,UNKNOWN,UNKNOWN
+C24,470 pF,Eurorack output,REPORTED,brief §5,UNKNOWN,UNKNOWN
+U5,TL074,CV summer and exponential circuit,REPORTED,brief §5,UNKNOWN,UNKNOWN
+U13,TL074,FM circuitry,REPORTED,brief §5,UNKNOWN,UNKNOWN
+U39A/U39B,"Operational amplifiers, model unconfirmed",Output stage,REPORTED,brief §5,UNKNOWN,UNKNOWN
+U40,"Operational amplifier, model unconfirmed",Dry/wet mix,REPORTED,brief §5,UNKNOWN,UNKNOWN
+D4,1N4148,PWM protection,REPORTED,brief §5,UNKNOWN,UNKNOWN
+D8,Unverified,PWM protection,UNKNOWN,brief §5,UNKNOWN,UNKNOWN
+D12,Unverified,PWM protection,UNKNOWN,brief §5,UNKNOWN,UNKNOWN
+D16,Unverified,PWM protection,UNKNOWN,brief §5,UNKNOWN,UNKNOWN

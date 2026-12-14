@@ -1,12 +1,12 @@
-# Auditoría previa de 0.1.2
+# Baseline audit of 0.1.2
 
-Revisión de partida 9c5b817. El procesador JUCE expone un instrumento sin entrada y una salida estéreo. CMake produce VST3 y aplicación, además de AU en macOS. El flujo universal comprueba lipo, payload y auval. Se conservan los identificadores de producto y parámetros.
+The starting revision was 9c5b817. The JUCE processor exposes an instrument with no audio input and one stereo output. CMake builds VST3 and Standalone, plus AU on macOS. The universal build workflow checks both architectures with lipo, inspects the installer payload and runs auval. Product and parameter IDs are preserved.
 
-|Área|Estado observado|Trabajo necesario|
+| Area | Observed behavior | Work identified |
 |---|---|---|
-|Fuente y control|Cuatro integradores VCO libres, PolyBLEP en sierra y pulsos, sync abrupto. Una cola de prioridad MIDI, asignación 1/2/4, envolventes compartidas. Sin perfiles de fabricación.|Mantener la parafonía y separar fluctuación continua, evento de nota y tolerancia.|
-|Cadena|Par diferencial y acoplo RC antes de dos ladders trapezoidales. Retorno no lineal implícito. ADSR por carga y descarga, VCA con transferencia estática. Dos BBD reducidos y filtros de salida. Valores provisionales del BOM, sin cotejo físico.|Conservar modelos, distinguir canales, contrastar sensibilidad y estabilidad.|
-|Routing|28 fuentes, 46 destinos. Una muestra por cable, 74 tomas frontales contando múltiplos. Cuatro fuentes mediante Alt. No hay vista trasera. Los selectores auxiliares conservan el rango de v1.|Ampliar el mismo grafo preservando los índices y rangos normalizados de v1 y v2.|
-|Estado|APVTS MatriarchV1 y XML binario .mlab. 12 sonidos por banco más Init. Nombres de favoritos por índice o hash. Carpeta JUCE de usuario Matriarch Lab/Presets. Sin bancos de intercambio ni ajustes de unidad.|Versionar JSON, migrar índices antiguos y conservar el acceso a los originales.|
-|Editor|PNG 2x y geometría JSON, rango continuo del 50 al 200 %, mandos con barrido uniforme, ruedas blancas. Barra sin lista, búsqueda ni Settings.|Usar centros de símbolos, ruedas según el recorte aportado, lista y ajustes integrados.|
-|Pruebas|Seis pruebas y captura opcional. MIDI por muestra, parámetros por bloque. El DAW no entrega las curvas de automatización al motor por muestra.|Probar semillas, cambios de bloque, 256 sonidos y round trips. Logic, mediciones de la unidad física y pluginval siguen siendo comprobaciones independientes.|
+| Sound generation and control | Four free-running VCO integrators, PolyBLEP on sawtooth and pulse waves, abrupt sync. One MIDI priority queue, 1/2/4-note allocation and shared envelopes. No manufacturing profiles. | Preserve paraphony and separate continuous drift, note-triggered variation and component tolerance. |
+| Signal chain | Differential pair and RC coupling ahead of two trapezoidal ladder filters. Implicit nonlinear feedback. ADSR based on charging and discharging, static VCA transfer curve. Two reduced BBD models and output filters. Provisional bill of materials with no physical verification. | Retain the models, distinguish the channels and test sensitivity and stability. |
+| Routing | 28 sources, 46 destinations. One sample per cable, 74 front jacks including multiples. Alt provides access to four sources. No rear view. Auxiliary selectors preserve the v1 range. | Extend the existing graph while preserving v1 and v2 indices and normalized ranges. |
+| State | MatriarchV1 APVTS and binary XML in `.mlab` files. Two banks of 12 presets each, plus Init. Favorites keyed by index or hash. JUCE user directory at `Matriarch Lab/Presets`. No bank exchange format or unit settings. | Version the JSON format, migrate legacy indices and keep the originals accessible. |
+| Editor | 2× PNG and JSON geometry, continuous scaling from 50% to 200%, uniform knob travel and white wheels. The bar lacks a list, search and Settings. | Align pointers with symbol centers, follow the supplied wheel crop and integrate the list and settings. |
+| Tests | Six tests and an optional screenshot. Sample-accurate MIDI and block-level parameter changes. The DAW does not deliver automation curves to the engine at sample resolution. | Test seeds, block size changes, 256 sounds and round trips. Logic, physical measurements and pluginval require separate checks. |

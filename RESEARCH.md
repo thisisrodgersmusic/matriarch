@@ -1,25 +1,25 @@
-# Investigación para 0.2.0
+# Research for 0.2.0
 
-El [estudio analógico](Research/Analog.md) describe modelos, comparativas y pruebas de rendimiento. El [inventario de hardware](Research/Hardware.md) enlaza las fuentes consultadas y separa las convenciones de software de las mediciones físicas pendientes. La [investigación musical](Research/Sources/BANKS.md) identifica las referencias de los dos bancos.
+The [analog engine study](Research/Analog.md) covers the models, comparisons and performance tests. The [hardware inventory](Research/Hardware.md) links to the sources and distinguishes software conventions from hardware measurements still needed. The [sound design research](Research/Sources/BANKS.md) identifies the references for both banks.
 
-# Cuaderno de diseño previo al prototipo 0.1
+## Design notes before prototype 0.1
 
-Fuente de partida única para atribuciones al aparato: especificación aportada, §§4–17. El manual de enero de 2023 y la ficha TL074 devolvieron 403. Research/Sources/links.txt es una lista de consultas pendientes. No se han inspeccionado placas, esquemas de servicio ni capturas físicas. Clasificamos incluso los identificados por terceros como REPORTED. Las referencias históricas orientan hipótesis.
+Sections 4–17 of the supplied specification were the only initial source for claims about the hardware. Requests for the January 2023 manual and TL074 data sheet returned HTTP 403. Research/Sources/links.txt lists sources to check. The investigation did not include circuit boards, service schematics or physical signal captures. Parts identified by third parties are classified as REPORTED. Historical references inform the following hypotheses.
 
-|Bloque|Hipótesis de circuito y reducción propuesta|Prueba discriminante pendiente|
+|Block|Circuit hypothesis and proposed simplification|Test still needed|
 |---|---|---|
-|VCO|Suma de CV (U5/U13), convertidor exponencial, corriente que carga C hasta umbral, reset por interruptor, comparador y clamp PWM. Integrar carga normalizada, corregir discontinuidades con PolyBLEP.|Medir pendiente, tiempo de reset y ancho según CV y temperatura.|
-|Mixer|Suma resistiva de cuatro osciladores y ruido hacia etapa bipolar con sesgo. Aproximar el par diferencial por tanh desplazada y eliminar DC mediante acoplamiento RC.|Barrido de nivel y THD par/impar con una y dos entradas.|
-|VCF|Cuatro celdas de transconductancia con C y retorno negativo global. Integrador trapezoidal por polo, solución implícita de la realimentación con no linealidad de entrada. HP por suma binomial de estados.|Respuesta compleja por modo, caída de graves y umbral de oscilación.|
-|EG y VCA|Carga hacia tensión superior al umbral de ataque y descarga RC hacia sustain o cero. Ganancia controlada exponencial para celda tipo 2164, asignación exacta desconocida.|Medir constantes de tiempo y dB/V.|
-|BBD|Cadena equivalente de 4096 transferencias a doble reloj, conservar carga de cada muestra hasta su salida con pérdida acumulada. Filtrar entrada y reconstrucción según reloj.|Contar chips y medir ruido, sangrado y respuesta por tiempo.|
-|Salida|U40 y U39, mezcla lineal y polo RC de salida. No se conoce dónde aplicar los capacitores reportados.|Medir impedancia, ganancia y frecuencia de corte con carga.|
-|CV|Fuentes ideales, tensiones virtuales, entrada desconecta su normalización. Una muestra de retardo por conexión.|Confirmar inventario, niveles, sumadores y cargas de los 90 puntos.|
+|VCO|CV summing (U5/U13), exponential converter, current charging a capacitor to threshold, reset switch, comparator and PWM clamp. Integrate normalized charge and correct discontinuities with PolyBLEP.|Measure slope, reset time and pulse width against CV and record the test temperature.|
+|Mixer|Resistive sum of four oscillators and noise into a biased bipolar stage. Approximate the differential pair with a shifted tanh and remove DC through RC coupling.|Sweep the level and measure even and odd harmonic distortion with one and two inputs.|
+|VCF|Four transconductance cells with capacitors and global negative feedback. Use one trapezoidal integrator per pole, solve the feedback implicitly with an input nonlinearity and derive the high-pass output from a binomial sum of states.|Measure complex response in each mode, bass loss and oscillation threshold.|
+|EG and VCA|Charge toward a voltage above the attack threshold, then discharge through an RC network toward sustain or zero. Use exponential gain control for a 2164-type cell. Its exact assignment is unknown.|Measure time constants and dB/V.|
+|BBD|Equivalent chain of 4096 transfers at twice the clock rate. Hold each sample's charge until readout, then apply cumulative loss. Scale input and reconstruction filters with the clock.|Count chips and measure noise, clock bleed and response at different delay times.|
+|Output|U40 and U39, linear mix and an output RC pole. The positions of the reported capacitors in the signal path remain unclear.|Measure impedance, gain and cutoff under load.|
+|CV|Ideal sources and virtual voltages. Patching an input breaks its normal connection. Each cable adds one sample of delay.|Confirm the inventory, levels, summing behavior and loads of all 90 points.|
 
-## Controles de la fotografía frontal
+## Controls in the front-panel photograph
 
-La lectura del panel permite identificar destinos, pero no las leyes de voltaje ni la lógica de firmware. La revisión 0.1.2 propone resets de fase al desbordar el maestro, FM lineal normalizada, modulación de reloj exponencial y múltiplos ideales con una muestra por ruta. Los finales de envolvente se aproximan con un pulso de 5 ms al terminar la descarga. El S&H captura ruido al inicio de cada ciclo. Los controles de secuencia operan sobre cuatro patrones de ocho pasos. Estas decisiones se deben cotejar con barridos de CV, resets y capturas de gate de una unidad real.
+The panel identifies destinations. Voltage laws and firmware behavior need separate verification. Revision 0.1.2 proposed phase resets when the master wraps, normalized linear FM, exponential clock modulation and ideal multiples with one sample per route. A 5 ms pulse marks the end of envelope discharge. Sample and hold captures noise at the start of each cycle. Sequence controls operate on four eight-step patterns. These choices need comparison with CV sweeps, resets and gate captures from a physical unit.
 
-## Referencias de presets
+## Preset references
 
-El [registro de Clásicos](Research/Sources/CLASSICS.md) separa la información histórica consultada de los ajustes propios de síntesis.
+The [Classics notes](Research/Sources/CLASSICS.md) distinguish the historical information consulted from the project's own synthesis settings.

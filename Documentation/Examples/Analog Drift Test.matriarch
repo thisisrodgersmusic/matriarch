@@ -1,7 +1,7 @@
 {
   "format": "matriarch",
   "formatVersion": 1,
-  "pluginVersion": "0.2.0",
+  "pluginVersion": "0.2.1",
   "name": "Analog Drift Test",
   "category": "Init",
   "author": "Matriarch Lab",

@@ -332,8 +332,8 @@ class Face final : public Component,
     }
     if (c->type == "action")
       name = c->name == "rear"   ? "Front / Rear"
-             : c->name == "hide" ? "Mostrar / ocultar cables"
-                                 : "Quitar todos los cables";
+             : c->name == "hide" ? "Show or hide cables"
+                                 : "Disconnect all cables";
     if (c->type == "jack") {
       name = (c->output ? "OUT   " : "IN   ") + c->name.substring(1);
       if (c->alternate >= 0) {
@@ -592,10 +592,9 @@ class Face final : public Component,
     g.setColour(Colour(0xffcce0e7));
     g.setFont(FontOptions(16.f, Font::bold));
     g.drawText(
-        String::fromUTF8("Arrastra entre OUT e IN.   Mueve un extremo IN para "
-                         "cambiar destino.   Clic para desconectar.   Clic "
-                         "derecho para cambiar color."),
-        248, 665, 1393, 30, Justification::centred);
+        "Drag between OUT and IN.   Drag an input to reroute.   Click to "
+        "disconnect.   Right-click to change color.",
+        248, 687, 1393, 30, Justification::centred);
   }
   void action(Graphics &g, const Control &c) {
     const bool adj = c.name == "rear", hide = c.name == "hide";

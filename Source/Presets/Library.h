@@ -162,7 +162,7 @@ public:
       return Result::ok();
     }
     if (e.legacy())
-      return Result::fail("Guarda el preset .mlab en el formato actual");
+      return Result::fail("Save the .mlab preset in the current format");
     if (e.bankSlot < 0)
       return native::read(e.file, p);
     native::Bank b;
@@ -171,7 +171,7 @@ public:
       return result;
     if (!juce::isPositiveAndBelow(e.bankSlot, int(b.presets.size())) ||
         b.presets[e.bankSlot].name != e.name)
-      return Result::fail("El banco ha cambiado");
+      return Result::fail("The bank has changed");
     p = b.presets[e.bankSlot];
     return Result::ok();
   }
@@ -180,7 +180,7 @@ public:
       proc.load(e.id);
     else if (e.legacy()) {
       if (!proc.readPreset(e.file))
-        return Result::fail("Error al leer .mlab");
+        return Result::fail("Could not read the .mlab preset");
     } else {
       native::Preset p;
       auto result = materialize(e, p);
@@ -201,19 +201,19 @@ public:
       if (r.failed())
         return r;
       if (!ensureFolders())
-        return Result::fail("No se pudo crear la carpeta");
+        return Result::fail("Could not create the folder");
       dest = banks.getNonexistentChildFile(File::createLegalFileName(b.name),
                                            ".matriarchbank", true);
       return native::write(dest, b);
     }
     if (!f.hasFileExtension(".matriarch"))
-      return Result::fail("Formato incompatible");
+      return Result::fail("Unsupported file format");
     native::Preset p;
     auto r = native::read(f, p);
     if (r.failed())
       return r;
     if (!ensureFolders())
-      return Result::fail("No se pudo crear la carpeta");
+      return Result::fail("Could not create the folder");
     dest = imported.getNonexistentChildFile(File::createLegalFileName(p.name),
                                             ".matriarch", true);
     return native::write(dest, p);
@@ -221,7 +221,7 @@ public:
   Result exportList(const std::vector<int> &list, const String &name,
                     native::Bank &out) const {
     if (list.empty() || list.size() > 512)
-      return Result::fail("Elige entre 1 y 512 sonidos");
+      return Result::fail("Select 1 to 512 presets");
     out.name = name;
     juce::StringArray used;
     native::Bank source;
@@ -238,7 +238,7 @@ public:
         }
         if (!juce::isPositiveAndBelow(e.bankSlot, int(source.presets.size())) ||
             source.presets[e.bankSlot].name != e.name)
-          return Result::fail("El banco ha cambiado");
+          return Result::fail("The bank has changed");
         p = source.presets[e.bankSlot];
       } else {
         auto r = materialize(e, p);

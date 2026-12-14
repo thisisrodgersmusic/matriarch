@@ -1,7 +1,7 @@
 {
   "format": "matriarch",
   "formatVersion": 1,
-  "pluginVersion": "0.2.0",
+  "pluginVersion": "0.2.1",
   "name": "Rear Patched Example",
   "category": "FX",
   "author": "Matriarch Lab",
