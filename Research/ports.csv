@@ -1,75 +1,91 @@
-software_id,direction,name,module,x,y,signal,scale,normal,on_patch,impedance,hardware_mapping,access
-out_Pitch,outputs,Pitch,keys,155,58,CV,1 V/oct,-,fan out,ideal,UNKNOWN,direct
-out_Gate,outputs,Gate,keys,130,92,gate,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Velocity,outputs,Velocity,keys,96,92,CV,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Wheel,outputs,Wheel,keys,155,58,CV,5 V nominal,-,fan out,ideal,UNKNOWN,Alt
-out_Pressure,outputs,Pressure,keys,96,92,CV,5 V nominal,-,fan out,ideal,UNKNOWN,Alt
-out_LFO,outputs,LFO,mod,309,92,CV,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Aux,outputs,Aux,mod,1120,324,CV,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Noise,outputs,Noise,mixer,281,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_VCO1,outputs,VCO1,osc,468,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_VCO2,outputs,VCO2,osc,541.5,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_VCO3,outputs,VCO3,osc,615,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_VCO4,outputs,VCO4,osc,688.5,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Mixer,outputs,Mixer,mixer,833,76,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_FilterEG,outputs,FilterEG,env,1251,58,CV,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_AmpEG,outputs,AmpEG,env,1395,58,CV,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_FilterL,outputs,FilterL,vcf,986,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_FilterR,outputs,FilterR,vcf,1039,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_DelayL,outputs,DelayL,bbd,986,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,Alt
-out_DelayR,outputs,DelayR,bbd,1039,58,audio,5 V nominal,-,fan out,ideal,UNKNOWN,Alt
-out_Att1,outputs,Att1,utility,388,190,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Att2,outputs,Att2,utility,388,326,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Att3,outputs,Att3,utility,1120,190,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-patch_Pitch1,inputs,Pitch1,osc,434,58,CV,1 V/oct,0,add,ideal,UNKNOWN,direct
-patch_Pitch2,inputs,Pitch2,osc,507.5,58,CV,1 V/oct,0,add,ideal,UNKNOWN,direct
-patch_Pitch3,inputs,Pitch3,osc,581,58,CV,1 V/oct,0,add,ideal,UNKNOWN,direct
-patch_Pitch4,inputs,Pitch4,osc,654.5,58,CV,1 V/oct,0,add,ideal,UNKNOWN,direct
-patch_PWM1,inputs,PWM1,osc,434,92,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_PWM2,inputs,PWM2,osc,507.5,92,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_PWM3,inputs,PWM3,osc,581,92,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_PWM4,inputs,PWM4,osc,654.5,92,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_Mix1,inputs,Mix1,mixer,766,58,audio,5 V nominal,VCO1,replace,ideal,UNKNOWN,direct
-patch_Mix2,inputs,Mix2,mixer,800,58,audio,5 V nominal,VCO2,replace,ideal,UNKNOWN,direct
-patch_Mix3,inputs,Mix3,mixer,766,92,audio,5 V nominal,VCO3,replace,ideal,UNKNOWN,direct
-patch_Mix4,inputs,Mix4,mixer,800,92,audio,5 V nominal,VCO4,replace,ideal,UNKNOWN,direct
-patch_FilterIn,inputs,FilterIn,vcf,880,58,audio,5 V nominal,Mixer,replace,ideal,UNKNOWN,direct
-patch_Cut1,inputs,Cut1,vcf,906,92,CV,1 V/oct,0,add,ideal,UNKNOWN,direct
-patch_Cut2,inputs,Cut2,vcf,959,92,CV,1 V/oct,0,add,ideal,UNKNOWN,direct
-patch_Amp1,inputs,Amp1,vca,1608,89,CV,5 V nominal,EG/Drone,replace,ideal,UNKNOWN,direct
-patch_Amp2,inputs,Amp2,vca,1642,89,CV,5 V nominal,EG/Drone,replace,ideal,UNKNOWN,direct
-patch_Delay1,inputs,Delay1,bbd,1492,55,audio,5 V nominal,VCA1,replace,ideal,UNKNOWN,direct
-patch_Delay2,inputs,Delay2,bbd,1527,55,audio,5 V nominal,VCA2,replace,ideal,UNKNOWN,direct
-patch_AttIn1,inputs,AttIn1,utility,354,190,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN,direct
-patch_AttIn2,inputs,AttIn2,utility,354,326,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN,direct
-patch_AttIn3,inputs,AttIn3,utility,1086,190,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN,direct
-patch_AttCV1,inputs,AttCV1,utility,371,221,CV/audio,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_AttCV2,inputs,AttCV2,utility,371,357,CV/audio,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_AttCV3,inputs,AttCV3,utility,1103,221,CV/audio,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_FGate,inputs,FGate,env,1179,58,gate,5 V nominal,Gate,replace,ideal,UNKNOWN,direct
-patch_AGate,inputs,AGate,env,1323,58,gate,5 V nominal,Gate,replace,ideal,UNKNOWN,direct
-out_Hold,outputs,Hold,mod,255,92,CV,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_AuxSquare,outputs,AuxSquare,mod,1103,355,CV,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_End1,outputs,End1,env,1215,92,gate,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_End2,outputs,End2,env,1359,92,gate,5 V nominal,-,fan out,ideal,UNKNOWN,direct
-out_Mult1,outputs,Mult1,utility,354,92,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN,MULT x3
-out_Mult2,outputs,Mult2,utility,1086,92,CV/audio,5 V nominal,-,fan out,ideal,UNKNOWN,MULT x3
-patch_Clock,inputs,Clock,clock,68,58,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_Rate,inputs,Rate,mod,227,58,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_Sync,inputs,Sync,mod,202,92,gate,5 V nominal,0,reset,ideal,UNKNOWN,direct
-patch_FM1,inputs,FM1,osc,468,92,CV/audio,5 V nominal,0,linear FM,ideal,UNKNOWN,direct
-patch_FM2,inputs,FM2,osc,541.5,92,CV/audio,5 V nominal,0,linear FM,ideal,UNKNOWN,direct
-patch_FM3,inputs,FM3,osc,615,92,CV/audio,5 V nominal,0,linear FM,ideal,UNKNOWN,direct
-patch_FM4,inputs,FM4,osc,688.5,92,CV/audio,5 V nominal,0,linear FM,ideal,UNKNOWN,direct
-patch_Noise,inputs,Noise,mixer,735,76,audio,5 V nominal,noise,replace,ideal,UNKNOWN,direct
-patch_Filter2,inputs,Filter2,vcf,933,58,audio,5 V nominal,mixer/VCF1,replace,ideal,UNKNOWN,direct
-patch_EnvAmt,inputs,EnvAmt,vcf,1013,92,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_AuxRate,inputs,AuxRate,mod,1086,324,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_DelayFB,inputs,DelayFB,bbd,1459,73,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_DelayMix,inputs,DelayMix,bbd,1560,73,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_Time1,inputs,Time1,bbd,1492,90,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_Time2,inputs,Time2,bbd,1527,90,CV,5 V nominal,0,add,ideal,UNKNOWN,direct
-patch_Vca1,inputs,Vca1,vca,1608,55,audio,5 V nominal,filter,replace,ideal,UNKNOWN,direct
-patch_Vca2,inputs,Vca2,vca,1642,55,audio,5 V nominal,filter,replace,ideal,UNKNOWN,direct
-patch_Mult1,inputs,Mult1,utility,354,58,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN,direct
-patch_Mult2,inputs,Mult2,utility,1086,58,CV/audio,5 V nominal,0,replace,ideal,UNKNOWN,direct
+socket_id,software_id,name,panel,direction,module,x,y,signal,scale,normal,on_patch,impedance,reference_id
+-Clock,patch_Clock,Clock,front,input,clock,68,58,CV,1 V/oct,0,add,ideal,ratediv-in
++Pitch,out_Pitch,Pitch,front,output,keys,155,58,CV,1 V/oct,-,fan out,ideal,cv-out
++Velocity,out_Velocity,Velocity,front,output,keys,96,92,CV,5 V nominal,-,fan out,ideal,vel-out
++Gate,out_Gate,Gate,front,output,keys,130,92,gate,5 V nominal,-,fan out,ideal,gate-out
+-Rate,patch_Rate,Rate,front,input,mod,227,58,CV,1 V/oct,0,add,ideal,rate-in
++Noise,out_Noise,Noise,front,output,mixer,281,58,audio,5 V nominal,-,fan out,ideal,noise-out
+-Sync,patch_Sync,Sync,front,input,mod,202,92,gate,threshold > 1 V,0,reset,ideal,sync-in
++Hold,out_Hold,Hold,front,output,mod,255,92,CV,5 V nominal,-,fan out,ideal,sh-out
++LFO,out_LFO,LFO,front,output,mod,309,92,CV,5 V nominal,-,fan out,ideal,wave-out
+-Mult1,patch_Mult1,Mult1,front,input,utility,354,58,CV/audio,5 V nominal,0,replace,ideal,mult1
++Mult1,out_Mult1,Mult1,front,output,utility,354,92,CV/audio,5 V nominal,-,fan out,ideal,mult3
++Mult1_2,out_Mult1,Mult1,front,output,utility,388,58,CV/audio,5 V nominal,-,fan out,ideal,mult2
++Mult1_3,out_Mult1,Mult1,front,output,utility,388,92,CV/audio,5 V nominal,-,fan out,ideal,mult4
+-AttIn1,patch_AttIn1,AttIn1,front,input,utility,354,190,CV/audio,5 V nominal,0,replace,ideal,att1-in
++Att1,out_Att1,Att1,front,output,utility,388,190,CV/audio,5 V nominal,-,fan out,ideal,att1-out
+-AttCV1,patch_AttCV1,AttCV1,front,input,utility,371,221,CV/audio,0.2/V,0,add,ideal,att1cv-in
+-AttIn2,patch_AttIn2,AttIn2,front,input,utility,354,326,CV/audio,5 V nominal,0,replace,ideal,att2-in
++Att2,out_Att2,Att2,front,output,utility,388,326,CV/audio,5 V nominal,-,fan out,ideal,att2-out
+-AttCV2,patch_AttCV2,AttCV2,front,input,utility,371,357,CV/audio,0.2/V,0,add,ideal,att2cv-in
+-Pitch1,patch_Pitch1,Pitch1,front,input,osc,434,58,CV,1 V/oct,0,add,ideal,pitch1-in
++VCO1,out_VCO1,VCO1,front,output,osc,468,58,audio,5 V nominal,-,fan out,ideal,wave1-out
+-PWM1,patch_PWM1,PWM1,front,input,osc,434,92,CV,0.1 duty/V,0,add,ideal,pwm1-in
+-FM1,patch_FM1,FM1,front,input,osc,468,92,CV/audio,0.2 ratio/V,0,linear FM,ideal,linfm1-in
+-Pitch2,patch_Pitch2,Pitch2,front,input,osc,507.5,58,CV,1 V/oct,0,add,ideal,pitch2-in
++VCO2,out_VCO2,VCO2,front,output,osc,541.5,58,audio,5 V nominal,-,fan out,ideal,wave2-out2
+-PWM2,patch_PWM2,PWM2,front,input,osc,507.5,92,CV,0.1 duty/V,0,add,ideal,pwm2-in
+-FM2,patch_FM2,FM2,front,input,osc,541.5,92,CV/audio,0.2 ratio/V,0,linear FM,ideal,linfm2-in
+-Pitch3,patch_Pitch3,Pitch3,front,input,osc,581,58,CV,1 V/oct,0,add,ideal,pitch3-in
++VCO3,out_VCO3,VCO3,front,output,osc,615,58,audio,5 V nominal,-,fan out,ideal,wave3-out
+-PWM3,patch_PWM3,PWM3,front,input,osc,581,92,CV,0.1 duty/V,0,add,ideal,pwm3-in
+-FM3,patch_FM3,FM3,front,input,osc,615,92,CV/audio,0.2 ratio/V,0,linear FM,ideal,linfm3-in
+-Pitch4,patch_Pitch4,Pitch4,front,input,osc,654.5,58,CV,1 V/oct,0,add,ideal,pitch4-in
++VCO4,out_VCO4,VCO4,front,output,osc,688.5,58,audio,5 V nominal,-,fan out,ideal,wave4-out
+-PWM4,patch_PWM4,PWM4,front,input,osc,654.5,92,CV,0.1 duty/V,0,add,ideal,pwm4-in
+-FM4,patch_FM4,FM4,front,input,osc,688.5,92,CV/audio,0.2 ratio/V,0,linear FM,ideal,linfm4-in
+-Noise,patch_Noise,Noise,front,input,mixer,735,76,audio,5 V nominal,noise,replace,ideal,noise-in
++Mixer,out_Mixer,Mixer,front,output,mixer,833,76,audio,5 V nominal,-,fan out,ideal,mix-out
+-Mix1,patch_Mix1,Mix1,front,input,mixer,766,58,audio,5 V nominal,VCO1,replace,ideal,osc1-in
+-Mix2,patch_Mix2,Mix2,front,input,mixer,800,58,audio,5 V nominal,VCO2,replace,ideal,osc2-in
+-Mix3,patch_Mix3,Mix3,front,input,mixer,766,92,audio,5 V nominal,VCO3,replace,ideal,osc3-in
+-Mix4,patch_Mix4,Mix4,front,input,mixer,800,92,audio,5 V nominal,VCO4,replace,ideal,osc4-in
+-FilterIn,patch_FilterIn,FilterIn,front,input,vcf,880,58,audio,5 V nominal,Mixer,replace,ideal,vcf1-in
+-Filter2,patch_Filter2,Filter2,front,input,vcf,933,58,audio,5 V nominal,VCF1 in series or FilterIn signal otherwise,replace,ideal,vcf2-in
++FilterL,out_FilterL,FilterL,front,output,vcf,986,58,audio,5 V nominal,-,fan out,ideal,vcf1-out
++FilterR,out_FilterR,FilterR,front,output,vcf,1039,58,audio,5 V nominal,-,fan out,ideal,vcf2-out
+-Cut1,patch_Cut1,Cut1,front,input,vcf,906,92,CV,1 V/oct,0,add,ideal,cutoff1-in
+-Cut2,patch_Cut2,Cut2,front,input,vcf,959,92,CV,1 V/oct,0,add,ideal,cutoff2-in
+-EnvAmt,patch_EnvAmt,EnvAmt,front,input,vcf,1013,92,CV,1 V/oct,0,add,ideal,envamt-in
+-Mult2,patch_Mult2,Mult2,front,input,utility,1086,58,CV/audio,5 V nominal,0,replace,ideal,mult5
++Mult2,out_Mult2,Mult2,front,output,utility,1086,92,CV/audio,5 V nominal,-,fan out,ideal,mult7
++Mult2_2,out_Mult2,Mult2,front,output,utility,1120,58,CV/audio,5 V nominal,-,fan out,ideal,mult6
++Mult2_3,out_Mult2,Mult2,front,output,utility,1120,92,CV/audio,5 V nominal,-,fan out,ideal,mult8
+-AttIn3,patch_AttIn3,AttIn3,front,input,utility,1086,190,CV/audio,5 V nominal,0,replace,ideal,att3-in
++Att3,out_Att3,Att3,front,output,utility,1120,190,CV/audio,5 V nominal,-,fan out,ideal,att3-out
+-AttCV3,patch_AttCV3,AttCV3,front,input,utility,1103,221,CV/audio,0.2/V,0,add,ideal,att3cv-in
+-AuxRate,patch_AuxRate,AuxRate,front,input,mod,1086,324,CV,1 V/oct,0,add,ideal,lforate-in
++Aux,out_Aux,Aux,front,output,mod,1120,324,CV,5 V nominal,-,fan out,ideal,tri-out
++AuxSquare,out_AuxSquare,AuxSquare,front,output,mod,1103,355,CV,5 V nominal,-,fan out,ideal,square-out
+-FGate,patch_FGate,FGate,front,input,env,1179,58,gate,threshold > 1 V,Gate,replace,ideal,fil-trig-in
++FilterEG,out_FilterEG,FilterEG,front,output,env,1251,58,CV,5 V nominal,-,fan out,ideal,fil-env-out
++End1,out_End1,End1,front,output,env,1215,92,gate,5 V nominal,-,fan out,ideal,filend-out
+-AGate,patch_AGate,AGate,front,input,env,1323,58,gate,threshold > 1 V,Gate,replace,ideal,amp-trig-in
++AmpEG,out_AmpEG,AmpEG,front,output,env,1395,58,CV,5 V nominal,-,fan out,ideal,amp-env-out
++End2,out_End2,End2,front,output,env,1359,92,gate,5 V nominal,-,fan out,ideal,ampend-out
+-DelayFB,patch_DelayFB,DelayFB,front,input,bbd,1459,73,CV,0.2/V,0,add,ideal,fbcv-in
+-Delay1,patch_Delay1,Delay1,front,input,bbd,1492,55,audio,5 V nominal,VCA1,replace,ideal,dly1-in
+-Delay2,patch_Delay2,Delay2,front,input,bbd,1527,55,audio,5 V nominal,VCA2,replace,ideal,dly2-in
+-DelayMix,patch_DelayMix,DelayMix,front,input,bbd,1560,73,CV,0.2/V,0,add,ideal,mix-in
+-Time1,patch_Time1,Time1,front,input,bbd,1492,90,CV,1 V/oct,0,add,ideal,time1-in
+-Time2,patch_Time2,Time2,front,input,bbd,1527,90,CV,1 V/oct,0,add,ideal,time2-in
+-Vca1,patch_Vca1,Vca1,front,input,vca,1608,55,audio,5 V nominal,filter,replace,ideal,vca1-in
+-Vca2,patch_Vca2,Vca2,front,input,vca,1642,55,audio,5 V nominal,filter,replace,ideal,vca2-in
+-Amp1,patch_Amp1,Amp1,front,input,vca,1608,89,CV,5 V nominal,EG/Drone,replace,ideal,vca1cv-in
+-Amp2,patch_Amp2,Amp2,front,input,vca,1642,89,CV,5 V nominal,EG/Drone,replace,ideal,vca2cv-in
+rear_+ClockOut,out_ClockOut,ClockOut,rear,output,clock,294,563,gate,5 V nominal,-,fan out,ideal,clock-out
+rear_-Reset,patch_Reset,Reset,rear,input,clock,375,563,gate,threshold > 1 V,0,reset on rising edge,ideal,reset-in
+rear_-Run,patch_Run,Run,rear,input,clock,456,563,gate,threshold > 1 V,enabled,enable while high,ideal,onoff-in
+rear_-ClockIn,patch_ClockIn,ClockIn,rear,input,clock,537,563,gate,threshold > 1 V,internal clock,advance on rising edge,ideal,clock-in
+rear_+KBGate,out_KBGate,KBGate,rear,output,keys,642,563,gate,5 V nominal,-,fan out,ideal,kbgate-out
+rear_+Pressure,out_Pressure,Pressure,rear,output,keys,723,563,CV,5 V nominal,-,fan out,ideal,kbat-out
+rear_+KBVelocity,out_KBVelocity,KBVelocity,rear,output,keys,804,563,CV,5 V nominal,-,fan out,ideal,kbvel-out
+rear_+KBCV,out_KBCV,KBCV,rear,output,keys,885,563,CV,1 V/oct,-,fan out,ideal,kbcv-out
+rear_+Wheel,out_Wheel,Wheel,rear,output,keys,966,563,CV,5 V nominal,-,fan out,ideal,modwhl-out
+rear_+Expression,out_Expression,Expression,rear,output,keys,1047,563,CV,5 V nominal,-,fan out,ideal,expcv-out
+rear_-Feedback2,patch_Feedback2,Feedback2,rear,input,bbd,1152,563,CV,0.2/V,DelayFB,"replace common CV, add to feedback R",ideal,fb2cv-in
+rear_-DelaySync,patch_DelaySync,DelaySync,rear,input,bbd,1233,563,gate,threshold > 1 V,time,measure period between rising edges,ideal,dlysync-in
+rear_+DelayR,out_DelayR,DelayR,rear,output,bbd,1314,563,audio,5 V nominal,-,fan out,ideal,dlyr-out
+rear_+DelayL,out_DelayL,DelayL,rear,output,bbd,1395,563,audio,5 V nominal,-,fan out,ideal,dlyl-out
+rear_+EuroR,out_EuroR,EuroR,rear,output,output,1500,563,audio,5 V nominal,-,fan out,ideal,eu-out-r
+rear_+EuroL,out_EuroL,EuroL,rear,output,output,1581,563,audio,5 V nominal,-,fan out,ideal,eu-out-l

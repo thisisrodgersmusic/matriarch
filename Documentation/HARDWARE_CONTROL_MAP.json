@@ -1,0 +1,7320 @@
+{
+  "pluginVersion": "0.2.0",
+  "generatedBy": "Scripts/Build/maps.py",
+  "canvas": {
+    "width": 1712,
+    "height": 752,
+    "origin": "top left",
+    "units": "logical pixels"
+  },
+  "orientation": "Clockwise from 12 o’clock in degrees. Read the centre of the printed symbol, not the edge.",
+  "controls": [
+    {
+      "id": "-Clock",
+      "panel": "front",
+      "x": 68,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "RATE / DIV IN",
+      "port": "Clock",
+      "direction": "input"
+    },
+    {
+      "id": "+Pitch",
+      "panel": "front",
+      "x": 155,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "CV OUT",
+      "port": "Pitch",
+      "direction": "output"
+    },
+    {
+      "id": "+Velocity",
+      "panel": "front",
+      "x": 96,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VEL OUT",
+      "port": "Velocity",
+      "direction": "output"
+    },
+    {
+      "id": "+Gate",
+      "panel": "front",
+      "x": 130,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "GATE OUT",
+      "port": "Gate",
+      "direction": "output"
+    },
+    {
+      "id": "tempo",
+      "panel": "front",
+      "x": 106,
+      "y": 143,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "RATE / DIV",
+      "parameter": "tempo",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 30.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 45.0
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 60.0
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 75.0
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 90.0
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 105.0
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 120.0
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 135.0
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 150.0
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 165.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 180.0
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 195.0
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 210.0
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 225.0
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 240.0
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 255.0
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 270.0
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 285.0
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 300.0
+          }
+        ]
+      },
+      "altParameter": "gate"
+    },
+    {
+      "id": "mode",
+      "panel": "front",
+      "x": 76,
+      "y": 194,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
+      "type": "toggle",
+      "label": "MODE",
+      "parameter": "mode",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "positions": {
+          "left": 1,
+          "centre": 2,
+          "right": null
+        },
+        "labels": {
+          "0": "KEYS",
+          "1": "ARP",
+          "2": "SEQ"
+        },
+        "exception": "KEYS (0) shares the left position with ARP. REC is a transient arm state over SEQ (2)."
+      }
+    },
+    {
+      "id": "direction",
+      "panel": "front",
+      "x": 76,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
+      "type": "toggle",
+      "label": "DIRECTION",
+      "parameter": "direction",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "positions": {
+          "left": 0,
+          "centre": 1,
+          "right": 2
+        },
+        "labels": {
+          "0": "FWD",
+          "1": "FW/BW",
+          "2": "RND"
+        }
+      }
+    },
+    {
+      "id": "arpOct",
+      "panel": "front",
+      "x": 76,
+      "y": 281,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
+      "type": "toggle",
+      "label": "OCT / BANK",
+      "parameter": "arpOct",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "positions": {
+          "left": 1,
+          "centre": 2,
+          "right": 3
+        },
+        "labels": {
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        }
+      }
+    },
+    {
+      "id": "sequencer",
+      "panel": "front",
+      "x": 149,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "SEQUENCE",
+      "parameter": "sequencer",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": 1,
+            "index": 0,
+            "name": "1",
+            "normalized": 0.0,
+            "angleDegrees": -50.440332031005504,
+            "clock": "10:19",
+            "symbol": "1",
+            "symbolX": 126,
+            "symbolY": 218
+          },
+          {
+            "enumValue": 2,
+            "index": 1,
+            "name": "2",
+            "normalized": 0.3333333333333333,
+            "angleDegrees": -15.672115255441426,
+            "clock": "11:29",
+            "symbol": "2",
+            "symbolX": 141,
+            "symbolY": 208.48583008251833
+          },
+          {
+            "enumValue": 3,
+            "index": 2,
+            "name": "3",
+            "normalized": 0.6666666666666666,
+            "angleDegrees": 13.77607236772803,
+            "clock": "12:28",
+            "symbol": "3",
+            "symbolX": 156,
+            "symbolY": 208.44963958209826
+          },
+          {
+            "enumValue": 4,
+            "index": 3,
+            "name": "4",
+            "normalized": 1.0,
+            "angleDegrees": 49.076914496909325,
+            "clock": "1:38",
+            "symbol": "4",
+            "symbolX": 171,
+            "symbolY": 217.92748133582904
+          }
+        ]
+      }
+    },
+    {
+      "id": "rest",
+      "panel": "front",
+      "x": 80,
+      "y": 340,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "REST",
+      "action": "Rest at current step"
+    },
+    {
+      "id": "tie",
+      "panel": "front",
+      "x": 117,
+      "y": 340,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "TIE",
+      "action": "Toggle tie bit"
+    },
+    {
+      "id": "ratchet",
+      "panel": "front",
+      "x": 154,
+      "y": 340,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "RATCHET",
+      "action": "Toggle ratchet bit"
+    },
+    {
+      "id": "-Rate",
+      "panel": "front",
+      "x": 227,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "RATE IN",
+      "port": "Rate",
+      "direction": "input"
+    },
+    {
+      "id": "+Noise",
+      "panel": "front",
+      "x": 281,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "NOISE OUT",
+      "port": "Noise",
+      "direction": "output"
+    },
+    {
+      "id": "-Sync",
+      "panel": "front",
+      "x": 202,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "SYNC IN",
+      "port": "Sync",
+      "direction": "input"
+    },
+    {
+      "id": "+Hold",
+      "panel": "front",
+      "x": 255,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "S / H OUT",
+      "port": "Hold",
+      "direction": "output"
+    },
+    {
+      "id": "+LFO",
+      "panel": "front",
+      "x": 309,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "WAVE OUT",
+      "port": "LFO",
+      "direction": "output"
+    },
+    {
+      "id": "rate",
+      "panel": "front",
+      "x": 253,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "RATE",
+      "parameter": "rate",
+      "scale": "power",
+      "exponent": 0.21403483662885978,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.05
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.050040888
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.051042427
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.056930553
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.076576557
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.125383368
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.226693729
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.413082807
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.727566591
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 1.224744871
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 1.971891232
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 3.049998834
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 4.554788497
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 6.597684055
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 9.306758921
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 12.827657027
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 17.324490737
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 22.980717921
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "lfoShape",
+      "panel": "front",
+      "x": 218,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "WAVEFORM",
+      "parameter": "lfoShape",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": 0,
+            "index": 0,
+            "name": "Sine",
+            "normalized": 0.0,
+            "angleDegrees": -82.14668669802178,
+            "clock": "9:16",
+            "symbol": "sine",
+            "symbolX": 189,
+            "symbolY": 233
+          },
+          {
+            "enumValue": 1,
+            "index": 1,
+            "name": "Triangle",
+            "normalized": 0.16666666666666666,
+            "angleDegrees": -52.76516601842534,
+            "clock": "10:14",
+            "symbol": "triangle",
+            "symbolX": 193,
+            "symbolY": 218
+          },
+          {
+            "enumValue": 2,
+            "index": 2,
+            "name": "Rising Saw",
+            "normalized": 0.3333333333333333,
+            "angleDegrees": -26.56505117707799,
+            "clock": "11:07",
+            "symbol": "rising",
+            "symbolX": 203,
+            "symbolY": 207
+          },
+          {
+            "enumValue": 3,
+            "index": 3,
+            "name": "Falling Saw",
+            "normalized": 0.5,
+            "angleDegrees": 0,
+            "clock": "12:00",
+            "symbol": "falling",
+            "symbolX": 218,
+            "symbolY": 203
+          },
+          {
+            "enumValue": 4,
+            "index": 4,
+            "name": "Square",
+            "normalized": 0.6666666666666666,
+            "angleDegrees": 26.56505117707799,
+            "clock": "12:53",
+            "symbol": "square",
+            "symbolX": 233,
+            "symbolY": 207
+          },
+          {
+            "enumValue": 5,
+            "index": 5,
+            "name": "Stairs",
+            "normalized": 0.8333333333333334,
+            "angleDegrees": 52.76516601842534,
+            "clock": "1:46",
+            "symbol": "steps",
+            "symbolX": 243,
+            "symbolY": 218
+          },
+          {
+            "enumValue": 6,
+            "index": 6,
+            "name": "Sample & Hold",
+            "normalized": 1.0,
+            "angleDegrees": 82.14668669802178,
+            "clock": "2:44",
+            "symbol": "sample",
+            "symbolX": 247,
+            "symbolY": 233
+          }
+        ]
+      }
+    },
+    {
+      "id": "vibrato",
+      "panel": "front",
+      "x": 290,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "PITCH AMT",
+      "parameter": "vibrato",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.111111111
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.222222222
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.333333333
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.444444444
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.555555556
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.666666667
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.777777778
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.888888889
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 1.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 1.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 1.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 1.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 1.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 1.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 1.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 1.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 2.0
+          }
+        ]
+      },
+      "altParameter": "velocity"
+    },
+    {
+      "id": "pitchAssign",
+      "panel": "front",
+      "x": 257,
+      "y": 282,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
+      "type": "toggle",
+      "label": "PITCH MOD ASSIGN",
+      "parameter": "pitchAssign",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "positions": {
+          "left": 0,
+          "centre": 1,
+          "right": 2
+        },
+        "labels": {
+          "0": "1 & 3",
+          "1": "ALL",
+          "2": "2 & 4"
+        }
+      }
+    },
+    {
+      "id": "modDepth",
+      "panel": "front",
+      "x": 218,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "CUTOFF AMT",
+      "parameter": "modDepth",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.277777778
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.555555556
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.833333333
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 1.111111111
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 1.388888889
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 1.666666667
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 1.944444444
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 2.222222222
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 2.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 2.777777778
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 3.055555556
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 3.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 3.611111111
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 3.888888889
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 4.166666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 4.444444444
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 4.722222222
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "pwm",
+      "panel": "front",
+      "x": 290,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "PULSE WIDTH AMT",
+      "parameter": "pwm",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.025
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.05
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.075
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.1
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.125
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.15
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.175
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.2
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.225
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.25
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.275
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.3
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.325
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.35
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.375
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.4
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.425
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Mult1",
+      "panel": "front",
+      "x": 354,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "-MULT1",
+      "port": "Mult1",
+      "direction": "input"
+    },
+    {
+      "id": "+Mult1",
+      "panel": "front",
+      "x": 354,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "+MULT1",
+      "port": "Mult1",
+      "direction": "output"
+    },
+    {
+      "id": "+Mult1_2",
+      "panel": "front",
+      "x": 388,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "+MULT1",
+      "port": "Mult1",
+      "direction": "output"
+    },
+    {
+      "id": "+Mult1_3",
+      "panel": "front",
+      "x": 388,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "+MULT1",
+      "port": "Mult1",
+      "direction": "output"
+    },
+    {
+      "id": "atten1",
+      "panel": "front",
+      "x": 371,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "ATTENUATOR",
+      "parameter": "atten1",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -1.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -0.888888889
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -0.777777778
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -0.666666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -0.555555556
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -0.444444444
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -0.222222222
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -0.111111111
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-AttIn1",
+      "panel": "front",
+      "x": 354,
+      "y": 190,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "INPUT",
+      "port": "AttIn1",
+      "direction": "input"
+    },
+    {
+      "id": "+Att1",
+      "panel": "front",
+      "x": 388,
+      "y": 190,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OUTPUT",
+      "port": "Att1",
+      "direction": "output"
+    },
+    {
+      "id": "-AttCV1",
+      "panel": "front",
+      "x": 371,
+      "y": 221,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "CV IN",
+      "port": "AttCV1",
+      "direction": "input"
+    },
+    {
+      "id": "atten2",
+      "panel": "front",
+      "x": 371,
+      "y": 280,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "ATTENUATOR",
+      "parameter": "atten2",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -1.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -0.888888889
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -0.777777778
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -0.666666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -0.555555556
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -0.444444444
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -0.222222222
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -0.111111111
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-AttIn2",
+      "panel": "front",
+      "x": 354,
+      "y": 326,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "INPUT",
+      "port": "AttIn2",
+      "direction": "input"
+    },
+    {
+      "id": "+Att2",
+      "panel": "front",
+      "x": 388,
+      "y": 326,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OUTPUT",
+      "port": "Att2",
+      "direction": "output"
+    },
+    {
+      "id": "-AttCV2",
+      "panel": "front",
+      "x": 371,
+      "y": 357,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "CV IN",
+      "port": "AttCV2",
+      "direction": "input"
+    },
+    {
+      "id": "-Pitch1",
+      "panel": "front",
+      "x": 434,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PITCH IN",
+      "port": "Pitch1",
+      "direction": "input"
+    },
+    {
+      "id": "+VCO1",
+      "panel": "front",
+      "x": 468,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "WAVE OUT",
+      "port": "VCO1",
+      "direction": "output"
+    },
+    {
+      "id": "-PWM1",
+      "panel": "front",
+      "x": 434,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PWM IN",
+      "port": "PWM1",
+      "direction": "input"
+    },
+    {
+      "id": "-FM1",
+      "panel": "front",
+      "x": 468,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "LIN FM IN",
+      "port": "FM1",
+      "direction": "input"
+    },
+    {
+      "id": "oct1",
+      "panel": "front",
+      "x": 451,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OCTAVE",
+      "parameter": "oct1",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": -2,
+            "index": 0,
+            "name": "32'",
+            "normalized": 0.0,
+            "angleDegrees": -71.45553220916847,
+            "clock": "9:37",
+            "symbol": "32'",
+            "symbolX": 421.93854699645203,
+            "symbolY": 134.25108735373357
+          },
+          {
+            "enumValue": -1,
+            "index": 1,
+            "name": "16'",
+            "normalized": 0.25,
+            "angleDegrees": -36.43135340870482,
+            "clock": "10:47",
+            "symbol": "16'",
+            "symbolX": 432.606494440797,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 0,
+            "index": 2,
+            "name": "8'",
+            "normalized": 0.5,
+            "angleDegrees": 0,
+            "clock": "12:00",
+            "symbol": "8'",
+            "symbolX": 451,
+            "symbolY": 113.2
+          },
+          {
+            "enumValue": 1,
+            "index": 3,
+            "name": "4'",
+            "normalized": 0.75,
+            "angleDegrees": 36.43135340870482,
+            "clock": "1:13",
+            "symbol": "4'",
+            "symbolX": 469.393505559203,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 2,
+            "index": 4,
+            "name": "2'",
+            "normalized": 1.0,
+            "angleDegrees": 71.45553220916847,
+            "clock": "2:23",
+            "symbol": "2'",
+            "symbolX": 480.06145300354797,
+            "symbolY": 134.25108735373357
+          }
+        ]
+      },
+      "altParameter": "tune1"
+    },
+    {
+      "id": "sync",
+      "panel": "front",
+      "x": 451,
+      "y": 237,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "SYNC ENABLE",
+      "parameter": "sync",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "states": {
+          "0": "Off",
+          "1": "On"
+        }
+      }
+    },
+    {
+      "id": "wave1",
+      "panel": "front",
+      "x": 451,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "WAVEFORM",
+      "parameter": "wave1",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": 0,
+            "index": 0,
+            "name": "Triangle",
+            "normalized": 0.0,
+            "angleDegrees": -38.19868517601843,
+            "clock": "10:44",
+            "symbol": "triangle",
+            "symbolX": 427,
+            "symbolY": 308.5
+          },
+          {
+            "enumValue": 1,
+            "index": 1,
+            "name": "Sawtooth",
+            "normalized": 0.3333333333333333,
+            "angleDegrees": -13.055247223796604,
+            "clock": "11:34",
+            "symbol": "rising",
+            "symbolX": 443,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 2,
+            "index": 2,
+            "name": "Square",
+            "normalized": 0.6666666666666666,
+            "angleDegrees": 13.055247223796604,
+            "clock": "12:26",
+            "symbol": "square",
+            "symbolX": 459,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 3,
+            "index": 3,
+            "name": "Narrow Pulse",
+            "normalized": 1.0,
+            "angleDegrees": 38.19868517601843,
+            "clock": "1:16",
+            "symbol": "pulse",
+            "symbolX": 475,
+            "symbolY": 308.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Pitch2",
+      "panel": "front",
+      "x": 507.5,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PITCH IN",
+      "port": "Pitch2",
+      "direction": "input"
+    },
+    {
+      "id": "+VCO2",
+      "panel": "front",
+      "x": 541.5,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "WAVE OUT",
+      "port": "VCO2",
+      "direction": "output"
+    },
+    {
+      "id": "-PWM2",
+      "panel": "front",
+      "x": 507.5,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PWM IN",
+      "port": "PWM2",
+      "direction": "input"
+    },
+    {
+      "id": "-FM2",
+      "panel": "front",
+      "x": 541.5,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "LIN FM IN",
+      "port": "FM2",
+      "direction": "input"
+    },
+    {
+      "id": "oct2",
+      "panel": "front",
+      "x": 524.5,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OCTAVE",
+      "parameter": "oct2",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": -2,
+            "index": 0,
+            "name": "32'",
+            "normalized": 0.0,
+            "angleDegrees": -71.45553220916847,
+            "clock": "9:37",
+            "symbol": "32'",
+            "symbolX": 495.43854699645203,
+            "symbolY": 134.25108735373357
+          },
+          {
+            "enumValue": -1,
+            "index": 1,
+            "name": "16'",
+            "normalized": 0.25,
+            "angleDegrees": -36.43135340870482,
+            "clock": "10:47",
+            "symbol": "16'",
+            "symbolX": 506.106494440797,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 0,
+            "index": 2,
+            "name": "8'",
+            "normalized": 0.5,
+            "angleDegrees": 0,
+            "clock": "12:00",
+            "symbol": "8'",
+            "symbolX": 524.5,
+            "symbolY": 113.2
+          },
+          {
+            "enumValue": 1,
+            "index": 3,
+            "name": "4'",
+            "normalized": 0.75,
+            "angleDegrees": 36.43135340870482,
+            "clock": "1:13",
+            "symbol": "4'",
+            "symbolX": 542.893505559203,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 2,
+            "index": 4,
+            "name": "2'",
+            "normalized": 1.0,
+            "angleDegrees": 71.45553220916847,
+            "clock": "2:23",
+            "symbol": "2'",
+            "symbolX": 553.561453003548,
+            "symbolY": 134.25108735373357
+          }
+        ]
+      }
+    },
+    {
+      "id": "tune2",
+      "panel": "front",
+      "x": 524.5,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "FREQUENCY",
+      "parameter": "tune2",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -100.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -88.888888889
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -77.777777778
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -66.666666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -55.555555556
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -44.444444444
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -33.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -22.222222222
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -11.111111111
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 11.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 22.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 33.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 44.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 55.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 66.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 77.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 88.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wave2",
+      "panel": "front",
+      "x": 524.5,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "WAVEFORM",
+      "parameter": "wave2",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": 0,
+            "index": 0,
+            "name": "Triangle",
+            "normalized": 0.0,
+            "angleDegrees": -38.19868517601843,
+            "clock": "10:44",
+            "symbol": "triangle",
+            "symbolX": 500.5,
+            "symbolY": 308.5
+          },
+          {
+            "enumValue": 1,
+            "index": 1,
+            "name": "Sawtooth",
+            "normalized": 0.3333333333333333,
+            "angleDegrees": -13.055247223796604,
+            "clock": "11:34",
+            "symbol": "rising",
+            "symbolX": 516.5,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 2,
+            "index": 2,
+            "name": "Square",
+            "normalized": 0.6666666666666666,
+            "angleDegrees": 13.055247223796604,
+            "clock": "12:26",
+            "symbol": "square",
+            "symbolX": 532.5,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 3,
+            "index": 3,
+            "name": "Narrow Pulse",
+            "normalized": 1.0,
+            "angleDegrees": 38.19868517601843,
+            "clock": "1:16",
+            "symbol": "pulse",
+            "symbolX": 548.5,
+            "symbolY": 308.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Pitch3",
+      "panel": "front",
+      "x": 581,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PITCH IN",
+      "port": "Pitch3",
+      "direction": "input"
+    },
+    {
+      "id": "+VCO3",
+      "panel": "front",
+      "x": 615,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "WAVE OUT",
+      "port": "VCO3",
+      "direction": "output"
+    },
+    {
+      "id": "-PWM3",
+      "panel": "front",
+      "x": 581,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PWM IN",
+      "port": "PWM3",
+      "direction": "input"
+    },
+    {
+      "id": "-FM3",
+      "panel": "front",
+      "x": 615,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "LIN FM IN",
+      "port": "FM3",
+      "direction": "input"
+    },
+    {
+      "id": "oct3",
+      "panel": "front",
+      "x": 598,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OCTAVE",
+      "parameter": "oct3",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": -2,
+            "index": 0,
+            "name": "32'",
+            "normalized": 0.0,
+            "angleDegrees": -71.45553220916847,
+            "clock": "9:37",
+            "symbol": "32'",
+            "symbolX": 568.938546996452,
+            "symbolY": 134.25108735373357
+          },
+          {
+            "enumValue": -1,
+            "index": 1,
+            "name": "16'",
+            "normalized": 0.25,
+            "angleDegrees": -36.43135340870482,
+            "clock": "10:47",
+            "symbol": "16'",
+            "symbolX": 579.606494440797,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 0,
+            "index": 2,
+            "name": "8'",
+            "normalized": 0.5,
+            "angleDegrees": 0,
+            "clock": "12:00",
+            "symbol": "8'",
+            "symbolX": 598,
+            "symbolY": 113.2
+          },
+          {
+            "enumValue": 1,
+            "index": 3,
+            "name": "4'",
+            "normalized": 0.75,
+            "angleDegrees": 36.43135340870482,
+            "clock": "1:13",
+            "symbol": "4'",
+            "symbolX": 616.393505559203,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 2,
+            "index": 4,
+            "name": "2'",
+            "normalized": 1.0,
+            "angleDegrees": 71.45553220916847,
+            "clock": "2:23",
+            "symbol": "2'",
+            "symbolX": 627.061453003548,
+            "symbolY": 134.25108735373357
+          }
+        ]
+      }
+    },
+    {
+      "id": "tune3",
+      "panel": "front",
+      "x": 598,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "FREQUENCY",
+      "parameter": "tune3",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -100.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -88.888888889
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -77.777777778
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -66.666666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -55.555555556
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -44.444444444
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -33.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -22.222222222
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -11.111111111
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 11.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 22.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 33.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 44.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 55.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 66.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 77.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 88.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wave3",
+      "panel": "front",
+      "x": 598,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "WAVEFORM",
+      "parameter": "wave3",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": 0,
+            "index": 0,
+            "name": "Triangle",
+            "normalized": 0.0,
+            "angleDegrees": -38.19868517601843,
+            "clock": "10:44",
+            "symbol": "triangle",
+            "symbolX": 574,
+            "symbolY": 308.5
+          },
+          {
+            "enumValue": 1,
+            "index": 1,
+            "name": "Sawtooth",
+            "normalized": 0.3333333333333333,
+            "angleDegrees": -13.055247223796604,
+            "clock": "11:34",
+            "symbol": "rising",
+            "symbolX": 590,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 2,
+            "index": 2,
+            "name": "Square",
+            "normalized": 0.6666666666666666,
+            "angleDegrees": 13.055247223796604,
+            "clock": "12:26",
+            "symbol": "square",
+            "symbolX": 606,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 3,
+            "index": 3,
+            "name": "Narrow Pulse",
+            "normalized": 1.0,
+            "angleDegrees": 38.19868517601843,
+            "clock": "1:16",
+            "symbol": "pulse",
+            "symbolX": 622,
+            "symbolY": 308.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Pitch4",
+      "panel": "front",
+      "x": 654.5,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PITCH IN",
+      "port": "Pitch4",
+      "direction": "input"
+    },
+    {
+      "id": "+VCO4",
+      "panel": "front",
+      "x": 688.5,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "WAVE OUT",
+      "port": "VCO4",
+      "direction": "output"
+    },
+    {
+      "id": "-PWM4",
+      "panel": "front",
+      "x": 654.5,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "PWM IN",
+      "port": "PWM4",
+      "direction": "input"
+    },
+    {
+      "id": "-FM4",
+      "panel": "front",
+      "x": 688.5,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "LIN FM IN",
+      "port": "FM4",
+      "direction": "input"
+    },
+    {
+      "id": "oct4",
+      "panel": "front",
+      "x": 671.5,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OCTAVE",
+      "parameter": "oct4",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": -2,
+            "index": 0,
+            "name": "32'",
+            "normalized": 0.0,
+            "angleDegrees": -71.45553220916847,
+            "clock": "9:37",
+            "symbol": "32'",
+            "symbolX": 642.438546996452,
+            "symbolY": 134.25108735373357
+          },
+          {
+            "enumValue": -1,
+            "index": 1,
+            "name": "16'",
+            "normalized": 0.25,
+            "angleDegrees": -36.43135340870482,
+            "clock": "10:47",
+            "symbol": "16'",
+            "symbolX": 653.106494440797,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 0,
+            "index": 2,
+            "name": "8'",
+            "normalized": 0.5,
+            "angleDegrees": 0,
+            "clock": "12:00",
+            "symbol": "8'",
+            "symbolX": 671.5,
+            "symbolY": 113.2
+          },
+          {
+            "enumValue": 1,
+            "index": 3,
+            "name": "4'",
+            "normalized": 0.75,
+            "angleDegrees": 36.43135340870482,
+            "clock": "1:13",
+            "symbol": "4'",
+            "symbolX": 689.893505559203,
+            "symbolY": 119.08021751807378
+          },
+          {
+            "enumValue": 2,
+            "index": 4,
+            "name": "2'",
+            "normalized": 1.0,
+            "angleDegrees": 71.45553220916847,
+            "clock": "2:23",
+            "symbol": "2'",
+            "symbolX": 700.561453003548,
+            "symbolY": 134.25108735373357
+          }
+        ]
+      }
+    },
+    {
+      "id": "tune4",
+      "panel": "front",
+      "x": 671.5,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "FREQUENCY",
+      "parameter": "tune4",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -100.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -88.888888889
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -77.777777778
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -66.666666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -55.555555556
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -44.444444444
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -33.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -22.222222222
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -11.111111111
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 11.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 22.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 33.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 44.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 55.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 66.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 77.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 88.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wave4",
+      "panel": "front",
+      "x": 671.5,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "WAVEFORM",
+      "parameter": "wave4",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "detents": [
+          {
+            "enumValue": 0,
+            "index": 0,
+            "name": "Triangle",
+            "normalized": 0.0,
+            "angleDegrees": -38.19868517601843,
+            "clock": "10:44",
+            "symbol": "triangle",
+            "symbolX": 647.5,
+            "symbolY": 308.5
+          },
+          {
+            "enumValue": 1,
+            "index": 1,
+            "name": "Sawtooth",
+            "normalized": 0.3333333333333333,
+            "angleDegrees": -13.055247223796604,
+            "clock": "11:34",
+            "symbol": "rising",
+            "symbolX": 663.5,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 2,
+            "index": 2,
+            "name": "Square",
+            "normalized": 0.6666666666666666,
+            "angleDegrees": 13.055247223796604,
+            "clock": "12:26",
+            "symbol": "square",
+            "symbolX": 679.5,
+            "symbolY": 304.5
+          },
+          {
+            "enumValue": 3,
+            "index": 3,
+            "name": "Narrow Pulse",
+            "normalized": 1.0,
+            "angleDegrees": 38.19868517601843,
+            "clock": "1:16",
+            "symbol": "pulse",
+            "symbolX": 695.5,
+            "symbolY": 308.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Noise",
+      "panel": "front",
+      "x": 735,
+      "y": 76,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "NOISE IN",
+      "port": "Noise",
+      "direction": "input"
+    },
+    {
+      "id": "+Mixer",
+      "panel": "front",
+      "x": 833,
+      "y": 76,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OUTPUT",
+      "port": "Mixer",
+      "direction": "output"
+    },
+    {
+      "id": "noise",
+      "panel": "front",
+      "x": 783,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "NOISE",
+      "parameter": "noise",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      },
+      "altParameter": "drive"
+    },
+    {
+      "id": "-Mix1",
+      "panel": "front",
+      "x": 766,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OSC 1 IN",
+      "port": "Mix1",
+      "direction": "input"
+    },
+    {
+      "id": "level1",
+      "panel": "front",
+      "x": 747,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OSCILLATOR 1",
+      "parameter": "level1",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Mix2",
+      "panel": "front",
+      "x": 800,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OSC 2 IN",
+      "port": "Mix2",
+      "direction": "input"
+    },
+    {
+      "id": "level2",
+      "panel": "front",
+      "x": 819,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OSCILLATOR 2",
+      "parameter": "level2",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Mix3",
+      "panel": "front",
+      "x": 766,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OSC 3 IN",
+      "port": "Mix3",
+      "direction": "input"
+    },
+    {
+      "id": "level3",
+      "panel": "front",
+      "x": 747,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OSCILLATOR 3",
+      "parameter": "level3",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Mix4",
+      "panel": "front",
+      "x": 800,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OSC 4 IN",
+      "port": "Mix4",
+      "direction": "input"
+    },
+    {
+      "id": "level4",
+      "panel": "front",
+      "x": 819,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "OSCILLATOR 4",
+      "parameter": "level4",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-FilterIn",
+      "panel": "front",
+      "x": 880,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCF 1 IN",
+      "port": "FilterIn",
+      "direction": "input"
+    },
+    {
+      "id": "-Filter2",
+      "panel": "front",
+      "x": 933,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCF 2 IN",
+      "port": "Filter2",
+      "direction": "input"
+    },
+    {
+      "id": "+FilterL",
+      "panel": "front",
+      "x": 986,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCF 1 OUT",
+      "port": "FilterL",
+      "direction": "output"
+    },
+    {
+      "id": "+FilterR",
+      "panel": "front",
+      "x": 1039,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCF 2 OUT",
+      "port": "FilterR",
+      "direction": "output"
+    },
+    {
+      "id": "-Cut1",
+      "panel": "front",
+      "x": 906,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "CUTOFF 1 IN",
+      "port": "Cut1",
+      "direction": "input"
+    },
+    {
+      "id": "-Cut2",
+      "panel": "front",
+      "x": 959,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "CUTOFF 2 IN",
+      "port": "Cut2",
+      "direction": "input"
+    },
+    {
+      "id": "-EnvAmt",
+      "panel": "front",
+      "x": 1013,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "ENV AMT IN",
+      "port": "EnvAmt",
+      "direction": "input"
+    },
+    {
+      "id": "cutoff",
+      "panel": "front",
+      "x": 959,
+      "y": 152,
+      "hitbox": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64
+      },
+      "type": "knob",
+      "label": "CUTOFF",
+      "parameter": "cutoff",
+      "scale": "power",
+      "exponent": 0.1988938449854432,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 20.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 20.009757235
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 20.318308087
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 22.444559747
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 30.384093617
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 51.886988256
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 99.748326506
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 193.108008813
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 358.757966262
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 632.455532034
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 1060.242094392
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 1699.76637711
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 2621.611839979
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 3910.627793976
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 5667.263899485
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 8008.90777116
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 11071.225455409
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 15009.504579766
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 20000.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "res1",
+      "panel": "front",
+      "x": 893,
+      "y": 194,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "RESONANCE 1",
+      "parameter": "res1",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "res2",
+      "panel": "front",
+      "x": 1025,
+      "y": 194,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "RESONANCE 2",
+      "parameter": "res2",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "topology",
+      "panel": "front",
+      "x": 959,
+      "y": 237,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
+      "type": "toggle",
+      "label": "FILTER MODE",
+      "parameter": "topology",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "positions": {
+          "left": 0,
+          "centre": 2,
+          "right": 1
+        },
+        "labels": {
+          "0": "SERIES HP/LP",
+          "1": "PARALLEL HP/LP",
+          "2": "STEREO LP/LP"
+        }
+      }
+    },
+    {
+      "id": "spacing",
+      "panel": "front",
+      "x": 893,
+      "y": 280,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "SPACING",
+      "parameter": "spacing",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -3.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -2.666666667
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -2.333333333
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -2.0
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -1.666666667
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -1.333333333
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -1.0
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -0.666666667
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -0.333333333
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.333333333
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.666666667
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 1.0
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 1.333333333
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.666666667
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 2.0
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 2.333333333
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 2.666666667
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "contour",
+      "panel": "front",
+      "x": 1025,
+      "y": 280,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "ENVELOPE AMT",
+      "parameter": "contour",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -6.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -5.333333333
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -4.666666667
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -4.0
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -3.333333333
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -2.666666667
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -2.0
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -1.333333333
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -0.666666667
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.666666667
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 1.333333333
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 2.0
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 2.666666667
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 3.333333333
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 4.0
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 4.666666667
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 5.333333333
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tracking",
+      "panel": "front",
+      "x": 959,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "KB TRACKING",
+      "parameter": "tracking",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-Mult2",
+      "panel": "front",
+      "x": 1086,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "-MULT2",
+      "port": "Mult2",
+      "direction": "input"
+    },
+    {
+      "id": "+Mult2",
+      "panel": "front",
+      "x": 1086,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "+MULT2",
+      "port": "Mult2",
+      "direction": "output"
+    },
+    {
+      "id": "+Mult2_2",
+      "panel": "front",
+      "x": 1120,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "+MULT2",
+      "port": "Mult2",
+      "direction": "output"
+    },
+    {
+      "id": "+Mult2_3",
+      "panel": "front",
+      "x": 1120,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "+MULT2",
+      "port": "Mult2",
+      "direction": "output"
+    },
+    {
+      "id": "atten3",
+      "panel": "front",
+      "x": 1103,
+      "y": 144,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "ATTENUATOR",
+      "parameter": "atten3",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -1.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -0.888888889
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -0.777777778
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -0.666666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -0.555555556
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -0.444444444
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -0.222222222
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -0.111111111
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-AttIn3",
+      "panel": "front",
+      "x": 1086,
+      "y": 190,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "INPUT",
+      "port": "AttIn3",
+      "direction": "input"
+    },
+    {
+      "id": "+Att3",
+      "panel": "front",
+      "x": 1120,
+      "y": 190,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "OUTPUT",
+      "port": "Att3",
+      "direction": "output"
+    },
+    {
+      "id": "-AttCV3",
+      "panel": "front",
+      "x": 1103,
+      "y": 221,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "CV IN",
+      "port": "AttCV3",
+      "direction": "input"
+    },
+    {
+      "id": "auxRate",
+      "panel": "front",
+      "x": 1103,
+      "y": 280,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "LFO RATE",
+      "parameter": "auxRate",
+      "scale": "power",
+      "exponent": 0.20525223694340175,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.05
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.050030603
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.050896181
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.056461328
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.076244003
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.127836072
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.239215289
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.450981748
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.818536515
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 1.414213562
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 2.329372644
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 3.676458673
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 5.591031833
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 8.233771729
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 11.792458264
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 16.483931415
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 22.556031769
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 30.289523334
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "-AuxRate",
+      "panel": "front",
+      "x": 1086,
+      "y": 324,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "RATE IN",
+      "port": "AuxRate",
+      "direction": "input"
+    },
+    {
+      "id": "+Aux",
+      "panel": "front",
+      "x": 1120,
+      "y": 324,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "TRI OUT",
+      "port": "Aux",
+      "direction": "output"
+    },
+    {
+      "id": "+AuxSquare",
+      "panel": "front",
+      "x": 1103,
+      "y": 355,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "SQUARE OUT",
+      "port": "AuxSquare",
+      "direction": "output"
+    },
+    {
+      "id": "-FGate",
+      "panel": "front",
+      "x": 1179,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "TRIGGER IN",
+      "port": "FGate",
+      "direction": "input"
+    },
+    {
+      "id": "+FilterEG",
+      "panel": "front",
+      "x": 1251,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "ENV OUT",
+      "port": "FilterEG",
+      "direction": "output"
+    },
+    {
+      "id": "+End1",
+      "panel": "front",
+      "x": 1215,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "END ENV OUT",
+      "port": "End1",
+      "direction": "output"
+    },
+    {
+      "id": "fAttack",
+      "panel": "front",
+      "x": 1179,
+      "y": 143,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "ATTACK",
+      "parameter": "fAttack",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.001
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.001000056
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.001005029
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.001070127
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.001454833
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.002939382
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.007342448
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.018271878
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.042136307
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.089442719
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.176402964
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.326870609
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.574628205
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.966043918
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.563115571
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 2.446919315
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 3.721479434
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 5.518075189
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fDecay",
+      "panel": "front",
+      "x": 1179,
+      "y": 242,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "DECAY",
+      "parameter": "fDecay",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.001
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.001000056
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.001005029
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.001070127
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.001454833
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.002939382
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.007342448
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.018271878
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.042136307
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.089442719
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.176402964
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.326870609
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.574628205
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.966043918
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.563115571
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 2.446919315
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 3.721479434
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 5.518075189
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fRelease",
+      "panel": "front",
+      "x": 1179,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "RELEASE",
+      "parameter": "fRelease",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.001
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.001000056
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.001005029
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.001070127
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.001454833
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.002939382
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.007342448
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.018271878
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.042136307
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.089442719
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.176402964
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.326870609
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.574628205
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.966043918
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.563115571
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 2.446919315
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 3.721479434
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 5.518075189
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fSustain",
+      "panel": "front",
+      "x": 1251,
+      "y": 229,
+      "hitbox": {
+        "shape": "rect",
+        "width": 58,
+        "height": 152
+      },
+      "type": "slider",
+      "label": "SUSTAIN",
+      "parameter": "fSustain",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "topY": 164,
+        "bottomY": 294,
+        "value": "(bottomY-y)/130"
+      }
+    },
+    {
+      "id": "-AGate",
+      "panel": "front",
+      "x": 1323,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "TRIGGER IN",
+      "port": "AGate",
+      "direction": "input"
+    },
+    {
+      "id": "+AmpEG",
+      "panel": "front",
+      "x": 1395,
+      "y": 58,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "ENV OUT",
+      "port": "AmpEG",
+      "direction": "output"
+    },
+    {
+      "id": "+End2",
+      "panel": "front",
+      "x": 1359,
+      "y": 92,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "END ENV OUT",
+      "port": "End2",
+      "direction": "output"
+    },
+    {
+      "id": "aAttack",
+      "panel": "front",
+      "x": 1323,
+      "y": 143,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "ATTACK",
+      "parameter": "aAttack",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.001
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.001000056
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.001005029
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.001070127
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.001454833
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.002939382
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.007342448
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.018271878
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.042136307
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.089442719
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.176402964
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.326870609
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.574628205
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.966043918
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.563115571
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 2.446919315
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 3.721479434
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 5.518075189
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "aDecay",
+      "panel": "front",
+      "x": 1323,
+      "y": 242,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "DECAY",
+      "parameter": "aDecay",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.001
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.001000056
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.001005029
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.001070127
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.001454833
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.002939382
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.007342448
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.018271878
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.042136307
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.089442719
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.176402964
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.326870609
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.574628205
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.966043918
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.563115571
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 2.446919315
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 3.721479434
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 5.518075189
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "aRelease",
+      "panel": "front",
+      "x": 1323,
+      "y": 339,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "RELEASE",
+      "parameter": "aRelease",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.001
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.001000056
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.001005029
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.001070127
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.001454833
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.002939382
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.007342448
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.018271878
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.042136307
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.089442719
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.176402964
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.326870609
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.574628205
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.966043918
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.563115571
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 2.446919315
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 3.721479434
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 5.518075189
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "aSustain",
+      "panel": "front",
+      "x": 1395,
+      "y": 229,
+      "hitbox": {
+        "shape": "rect",
+        "width": 58,
+        "height": 152
+      },
+      "type": "slider",
+      "label": "SUSTAIN",
+      "parameter": "aSustain",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "topY": 164,
+        "bottomY": 294,
+        "value": "(bottomY-y)/130"
+      }
+    },
+    {
+      "id": "-DelayFB",
+      "panel": "front",
+      "x": 1459,
+      "y": 73,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "FB CV",
+      "port": "DelayFB",
+      "direction": "input"
+    },
+    {
+      "id": "-Delay1",
+      "panel": "front",
+      "x": 1492,
+      "y": 55,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "DELAY 1 IN",
+      "port": "Delay1",
+      "direction": "input"
+    },
+    {
+      "id": "-Delay2",
+      "panel": "front",
+      "x": 1527,
+      "y": 55,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "DELAY 2 IN",
+      "port": "Delay2",
+      "direction": "input"
+    },
+    {
+      "id": "-DelayMix",
+      "panel": "front",
+      "x": 1560,
+      "y": 73,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "MIX IN",
+      "port": "DelayMix",
+      "direction": "input"
+    },
+    {
+      "id": "-Time1",
+      "panel": "front",
+      "x": 1492,
+      "y": 90,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "TIME 1 IN",
+      "port": "Time1",
+      "direction": "input"
+    },
+    {
+      "id": "-Time2",
+      "panel": "front",
+      "x": 1527,
+      "y": 90,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "TIME 2 IN",
+      "port": "Time2",
+      "direction": "input"
+    },
+    {
+      "id": "time",
+      "panel": "front",
+      "x": 1509,
+      "y": 143,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "TIME",
+      "parameter": "time",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.02
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.102222222
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.184444444
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.266666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.348888889
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.431111111
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.513333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.595555556
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.677777778
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.76
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.842222222
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.924444444
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 1.006666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 1.088888889
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.171111111
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 1.253333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 1.335555556
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 1.417777778
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "spread",
+      "panel": "front",
+      "x": 1472,
+      "y": 210,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "SPACING",
+      "parameter": "spread",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": -0.8
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": -0.711111111
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": -0.622222222
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": -0.533333333
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": -0.444444444
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": -0.355555556
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": -0.266666667
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": -0.177777778
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": -0.088888889
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.088888889
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.177777778
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.266666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.355555556
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.444444444
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.533333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.622222222
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.711111111
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback",
+      "panel": "front",
+      "x": 1545,
+      "y": 210,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "FEEDBACK",
+      "parameter": "feedback",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.063888889
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.127777778
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.191666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.255555556
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.319444444
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.383333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.447222222
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.511111111
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.575
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.638888889
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.702777778
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.766666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.830555556
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.894444444
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.958333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 1.022222222
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 1.086111111
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.15
+          }
+        ]
+      }
+    },
+    {
+      "id": "mix",
+      "panel": "front",
+      "x": 1509,
+      "y": 280,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
+      "type": "knob",
+      "label": "MIX",
+      "parameter": "mix",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "delayTap",
+      "panel": "front",
+      "x": 1488,
+      "y": 339,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "SYNC / TAP",
+      "action": "Tap delay time"
+    },
+    {
+      "id": "ping",
+      "panel": "front",
+      "x": 1526,
+      "y": 339,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "PING PONG",
+      "parameter": "ping",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "states": {
+          "0": "Off",
+          "1": "On"
+        }
+      }
+    },
+    {
+      "id": "-Vca1",
+      "panel": "front",
+      "x": 1608,
+      "y": 55,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCA 1 IN",
+      "port": "Vca1",
+      "direction": "input"
+    },
+    {
+      "id": "-Vca2",
+      "panel": "front",
+      "x": 1642,
+      "y": 55,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCA 2 IN",
+      "port": "Vca2",
+      "direction": "input"
+    },
+    {
+      "id": "-Amp1",
+      "panel": "front",
+      "x": 1608,
+      "y": 89,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCA 1 CV IN",
+      "port": "Amp1",
+      "direction": "input"
+    },
+    {
+      "id": "-Amp2",
+      "panel": "front",
+      "x": 1642,
+      "y": 89,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
+      "type": "jack",
+      "label": "VCA 2 CV IN",
+      "port": "Amp2",
+      "direction": "input"
+    },
+    {
+      "id": "volume",
+      "panel": "front",
+      "x": 1624,
+      "y": 143,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
+      "type": "knob",
+      "label": "MAIN VOLUME",
+      "parameter": "volume",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.055555556
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.111111111
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.166666667
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.222222222
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.277777778
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.333333333
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.388888889
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.444444444
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 0.5
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 0.555555556
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 0.611111111
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 0.666666667
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 0.722222222
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 0.777777778
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 0.833333333
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 0.888888889
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 0.944444444
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 1.0
+          }
+        ]
+      },
+      "altParameter": "quality"
+    },
+    {
+      "id": "ampMode",
+      "panel": "front",
+      "x": 1624,
+      "y": 211,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
+      "type": "toggle",
+      "label": "VCA MODE",
+      "parameter": "ampMode",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "positions": {
+          "left": 0,
+          "centre": 1,
+          "right": 2
+        },
+        "labels": {
+          "0": "AMP ENV",
+          "1": "SPLIT",
+          "2": "DRONE"
+        }
+      }
+    },
+    {
+      "id": "voices",
+      "panel": "front",
+      "x": 1624,
+      "y": 279,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
+      "type": "toggle",
+      "label": "VOICE MODE",
+      "parameter": "voices",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "positions": {
+          "left": 0,
+          "centre": 1,
+          "right": 2
+        },
+        "labels": {
+          "0": "1",
+          "1": "2",
+          "2": "4"
+        }
+      }
+    },
+    {
+      "id": "retrig",
+      "panel": "front",
+      "x": 1624,
+      "y": 339,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "MULTI TRIG",
+      "parameter": "retrig",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "states": {
+          "0": "Off",
+          "1": "On"
+        }
+      }
+    },
+    {
+      "id": "glide",
+      "panel": "keyboard",
+      "x": 79,
+      "y": 487,
+      "hitbox": {
+        "shape": "circle",
+        "width": 52,
+        "height": 52
+      },
+      "type": "knob",
+      "label": "GLIDE",
+      "parameter": "glide",
+      "scale": "linear",
+      "exponent": 1,
+      "conversion": {
+        "travelDegrees": 270,
+        "normalized": "0.5+angleDegrees/travelDegrees",
+        "samples": [
+          {
+            "clock": "7:30",
+            "angleDegrees": -135.0,
+            "normalized": 0.0,
+            "value": 0.0
+          },
+          {
+            "clock": "8:00",
+            "angleDegrees": -120,
+            "normalized": 0.05555556,
+            "value": 0.111111111
+          },
+          {
+            "clock": "8:30",
+            "angleDegrees": -105,
+            "normalized": 0.11111111,
+            "value": 0.222222222
+          },
+          {
+            "clock": "9:00",
+            "angleDegrees": -90,
+            "normalized": 0.16666667,
+            "value": 0.333333333
+          },
+          {
+            "clock": "9:30",
+            "angleDegrees": -75,
+            "normalized": 0.22222222,
+            "value": 0.444444444
+          },
+          {
+            "clock": "10:00",
+            "angleDegrees": -60,
+            "normalized": 0.27777778,
+            "value": 0.555555556
+          },
+          {
+            "clock": "10:30",
+            "angleDegrees": -45,
+            "normalized": 0.33333333,
+            "value": 0.666666667
+          },
+          {
+            "clock": "11:00",
+            "angleDegrees": -30,
+            "normalized": 0.38888889,
+            "value": 0.777777778
+          },
+          {
+            "clock": "11:30",
+            "angleDegrees": -15,
+            "normalized": 0.44444444,
+            "value": 0.888888889
+          },
+          {
+            "clock": "12:00",
+            "angleDegrees": 0,
+            "normalized": 0.5,
+            "value": 1.0
+          },
+          {
+            "clock": "12:30",
+            "angleDegrees": 15,
+            "normalized": 0.55555556,
+            "value": 1.111111111
+          },
+          {
+            "clock": "1:00",
+            "angleDegrees": 30,
+            "normalized": 0.61111111,
+            "value": 1.222222222
+          },
+          {
+            "clock": "1:30",
+            "angleDegrees": 45,
+            "normalized": 0.66666667,
+            "value": 1.333333333
+          },
+          {
+            "clock": "2:00",
+            "angleDegrees": 60,
+            "normalized": 0.72222222,
+            "value": 1.444444444
+          },
+          {
+            "clock": "2:30",
+            "angleDegrees": 75,
+            "normalized": 0.77777778,
+            "value": 1.555555556
+          },
+          {
+            "clock": "3:00",
+            "angleDegrees": 90,
+            "normalized": 0.83333333,
+            "value": 1.666666667
+          },
+          {
+            "clock": "3:30",
+            "angleDegrees": 105,
+            "normalized": 0.88888889,
+            "value": 1.777777778
+          },
+          {
+            "clock": "4:00",
+            "angleDegrees": 120,
+            "normalized": 0.94444444,
+            "value": 1.888888889
+          },
+          {
+            "clock": "4:30",
+            "angleDegrees": 135.0,
+            "normalized": 1.0,
+            "value": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "play",
+      "panel": "keyboard",
+      "x": 132,
+      "y": 490,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "PLAY",
+      "action": "Toggle audition"
+    },
+    {
+      "id": "hold",
+      "panel": "keyboard",
+      "x": 168,
+      "y": 490,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "HOLD",
+      "action": "Latch on-screen keys"
+    },
+    {
+      "id": "tap",
+      "panel": "keyboard",
+      "x": 204,
+      "y": 490,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
+      "type": "pad",
+      "label": "TAP",
+      "action": "Tap tempo"
+    },
+    {
+      "id": "pitch",
+      "panel": "keyboard",
+      "x": 112,
+      "y": 605,
+      "hitbox": {
+        "width": 40,
+        "height": 136,
+        "shape": "rect"
+      },
+      "type": "wheel",
+      "label": "PITCH",
+      "action": "MIDI pitch bend"
+    },
+    {
+      "id": "mod",
+      "panel": "keyboard",
+      "x": 163.8,
+      "y": 605,
+      "hitbox": {
+        "width": 40,
+        "height": 136,
+        "shape": "rect"
+      },
+      "type": "wheel",
+      "label": "MOD",
+      "action": "MIDI CC1"
+    },
+    {
+      "id": "rear",
+      "panel": "keyboard",
+      "x": 79,
+      "y": 713,
+      "hitbox": {
+        "width": 55,
+        "height": 30,
+        "shape": "rect"
+      },
+      "type": "action",
+      "label": "REAR",
+      "action": "Toggle rear panel"
+    },
+    {
+      "id": "hide",
+      "panel": "keyboard",
+      "x": 137,
+      "y": 713,
+      "hitbox": {
+        "width": 55,
+        "height": 30,
+        "shape": "rect"
+      },
+      "type": "action",
+      "label": "HIDE",
+      "action": "Hide cables"
+    },
+    {
+      "id": "clear",
+      "panel": "keyboard",
+      "x": 195,
+      "y": 713,
+      "hitbox": {
+        "width": 55,
+        "height": 30,
+        "shape": "rect"
+      },
+      "type": "action",
+      "label": "CLEAR",
+      "action": "Clear cables"
+    },
+    {
+      "id": "rear_+ClockOut",
+      "panel": "rear",
+      "x": 294,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "CLOCK",
+      "port": "ClockOut",
+      "direction": "output"
+    },
+    {
+      "id": "rear_-Reset",
+      "panel": "rear",
+      "x": 375,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "RESET",
+      "port": "Reset",
+      "direction": "input"
+    },
+    {
+      "id": "rear_-Run",
+      "panel": "rear",
+      "x": 456,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "ON/OFF",
+      "port": "Run",
+      "direction": "input"
+    },
+    {
+      "id": "rear_-ClockIn",
+      "panel": "rear",
+      "x": 537,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "CLOCK",
+      "port": "ClockIn",
+      "direction": "input"
+    },
+    {
+      "id": "rear_+KBGate",
+      "panel": "rear",
+      "x": 642,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "GATE",
+      "port": "KBGate",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+Pressure",
+      "panel": "rear",
+      "x": 723,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "AFTERTOUCH",
+      "port": "Pressure",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+KBVelocity",
+      "panel": "rear",
+      "x": 804,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "VELOCITY",
+      "port": "KBVelocity",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+KBCV",
+      "panel": "rear",
+      "x": 885,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "KB CV",
+      "port": "KBCV",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+Wheel",
+      "panel": "rear",
+      "x": 966,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "MOD WHL",
+      "port": "Wheel",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+Expression",
+      "panel": "rear",
+      "x": 1047,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "EXP CV",
+      "port": "Expression",
+      "direction": "output"
+    },
+    {
+      "id": "rear_-Feedback2",
+      "panel": "rear",
+      "x": 1152,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "FB 2 CV",
+      "port": "Feedback2",
+      "direction": "input"
+    },
+    {
+      "id": "rear_-DelaySync",
+      "panel": "rear",
+      "x": 1233,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "SYNC",
+      "port": "DelaySync",
+      "direction": "input"
+    },
+    {
+      "id": "rear_+DelayR",
+      "panel": "rear",
+      "x": 1314,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "RIGHT",
+      "port": "DelayR",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+DelayL",
+      "panel": "rear",
+      "x": 1395,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "LEFT",
+      "port": "DelayL",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+EuroR",
+      "panel": "rear",
+      "x": 1500,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "RIGHT",
+      "port": "EuroR",
+      "direction": "output"
+    },
+    {
+      "id": "rear_+EuroL",
+      "panel": "rear",
+      "x": 1581,
+      "y": 563,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "type": "jack",
+      "label": "LEFT",
+      "port": "EuroL",
+      "direction": "output"
+    }
+  ],
+  "evidence": "Layout of the plugin based on front photo and jack inventory. Clock readings approximate physical knob positions. Electrical tapers and calibration unverified.",
+  "otherControls": "Alt functions, MIDI mappings and unit settings are software features. See PARAMETER_MAP.json and Research/Hardware.md."
+}

@@ -1,0 +1,742 @@
+{
+  "pluginVersion": "0.2.0",
+  "generatedBy": "Scripts/Build/maps.py",
+  "algorithmVersion": 1,
+  "implementation": "Source/DSP/AnalogEngine/Unit.h and Engine.h",
+  "controls": [
+    {
+      "id": "analogAmount",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.45,
+      "step": 0,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "tolerance",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "step": 0,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "pitchDrift",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.35,
+      "step": 0,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "pitchVariance",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.3,
+      "step": 0,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "circuitNoise",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.18,
+      "step": 0,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "deterministic",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1,
+      "step": 1,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "unitSeed",
+      "minimum": 1,
+      "maximum": 4194305,
+      "default": 1,
+      "step": 1,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "dynamicSeed",
+      "minimum": 1,
+      "maximum": 4194305,
+      "default": 7351,
+      "step": 1,
+      "evidence": "plugin setting"
+    },
+    {
+      "id": "recalibrate",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 1,
+      "evidence": "plugin setting"
+    }
+  ],
+  "manufacturing": {
+    "seed": "unitSeed",
+    "slots": [
+      {
+        "address": 1,
+        "module": "VCO",
+        "instance": 1,
+        "component": "offset",
+        "fullScaleDeviation": [
+          -3,
+          3
+        ],
+        "units": "cents",
+        "evidence": "provisional"
+      },
+      {
+        "address": 2,
+        "module": "VCO",
+        "instance": 1,
+        "component": "tracking",
+        "fullScaleDeviation": [
+          -0.7,
+          0.7
+        ],
+        "units": "cents/octave",
+        "evidence": "provisional"
+      },
+      {
+        "address": 3,
+        "module": "VCO",
+        "instance": 1,
+        "component": "duty",
+        "fullScaleDeviation": [
+          -0.014,
+          0.014
+        ],
+        "units": "duty offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 4,
+        "module": "VCO",
+        "instance": 1,
+        "component": "amplitude",
+        "fullScaleDeviation": [
+          -0.025,
+          0.025
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 5,
+        "module": "VCO",
+        "instance": 1,
+        "component": "symmetry",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "triangle pivot offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 6,
+        "module": "VCO",
+        "instance": 2,
+        "component": "offset",
+        "fullScaleDeviation": [
+          -3,
+          3
+        ],
+        "units": "cents",
+        "evidence": "provisional"
+      },
+      {
+        "address": 7,
+        "module": "VCO",
+        "instance": 2,
+        "component": "tracking",
+        "fullScaleDeviation": [
+          -0.7,
+          0.7
+        ],
+        "units": "cents/octave",
+        "evidence": "provisional"
+      },
+      {
+        "address": 8,
+        "module": "VCO",
+        "instance": 2,
+        "component": "duty",
+        "fullScaleDeviation": [
+          -0.014,
+          0.014
+        ],
+        "units": "duty offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 9,
+        "module": "VCO",
+        "instance": 2,
+        "component": "amplitude",
+        "fullScaleDeviation": [
+          -0.025,
+          0.025
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 10,
+        "module": "VCO",
+        "instance": 2,
+        "component": "symmetry",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "triangle pivot offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 11,
+        "module": "VCO",
+        "instance": 3,
+        "component": "offset",
+        "fullScaleDeviation": [
+          -3,
+          3
+        ],
+        "units": "cents",
+        "evidence": "provisional"
+      },
+      {
+        "address": 12,
+        "module": "VCO",
+        "instance": 3,
+        "component": "tracking",
+        "fullScaleDeviation": [
+          -0.7,
+          0.7
+        ],
+        "units": "cents/octave",
+        "evidence": "provisional"
+      },
+      {
+        "address": 13,
+        "module": "VCO",
+        "instance": 3,
+        "component": "duty",
+        "fullScaleDeviation": [
+          -0.014,
+          0.014
+        ],
+        "units": "duty offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 14,
+        "module": "VCO",
+        "instance": 3,
+        "component": "amplitude",
+        "fullScaleDeviation": [
+          -0.025,
+          0.025
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 15,
+        "module": "VCO",
+        "instance": 3,
+        "component": "symmetry",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "triangle pivot offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 16,
+        "module": "VCO",
+        "instance": 4,
+        "component": "offset",
+        "fullScaleDeviation": [
+          -3,
+          3
+        ],
+        "units": "cents",
+        "evidence": "provisional"
+      },
+      {
+        "address": 17,
+        "module": "VCO",
+        "instance": 4,
+        "component": "tracking",
+        "fullScaleDeviation": [
+          -0.7,
+          0.7
+        ],
+        "units": "cents/octave",
+        "evidence": "provisional"
+      },
+      {
+        "address": 18,
+        "module": "VCO",
+        "instance": 4,
+        "component": "duty",
+        "fullScaleDeviation": [
+          -0.014,
+          0.014
+        ],
+        "units": "duty offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 19,
+        "module": "VCO",
+        "instance": 4,
+        "component": "amplitude",
+        "fullScaleDeviation": [
+          -0.025,
+          0.025
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 20,
+        "module": "VCO",
+        "instance": 4,
+        "component": "symmetry",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "triangle pivot offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 21,
+        "module": "Mixer",
+        "instance": 1,
+        "component": "mixerBias",
+        "fullScaleDeviation": [
+          -0.024,
+          0.024
+        ],
+        "units": "bias offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 22,
+        "module": "Mixer",
+        "instance": 1,
+        "component": "mixerGain",
+        "fullScaleDeviation": [
+          -0.035,
+          0.035
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 23,
+        "module": "Mixer",
+        "instance": 1,
+        "component": "coupling",
+        "fullScaleDeviation": [
+          -0.05,
+          0.05
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 24,
+        "module": "EG",
+        "instance": 1,
+        "component": "envRC",
+        "fullScaleDeviation": [
+          -0.035,
+          0.035
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 25,
+        "module": "EG",
+        "instance": 1,
+        "component": "envScale",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 26,
+        "module": "EG",
+        "instance": 1,
+        "component": "envCurve",
+        "fullScaleDeviation": [
+          -0.006,
+          0.006
+        ],
+        "units": "attack headroom offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 27,
+        "module": "EG",
+        "instance": 2,
+        "component": "envRC",
+        "fullScaleDeviation": [
+          -0.035,
+          0.035
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 28,
+        "module": "EG",
+        "instance": 2,
+        "component": "envScale",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 29,
+        "module": "EG",
+        "instance": 2,
+        "component": "envCurve",
+        "fullScaleDeviation": [
+          -0.006,
+          0.006
+        ],
+        "units": "attack headroom offset",
+        "evidence": "provisional"
+      },
+      {
+        "address": 30,
+        "module": "Ladder",
+        "instance": 1,
+        "component": "ladderCut",
+        "fullScaleDeviation": [
+          -0.024,
+          0.024
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 31,
+        "module": "Ladder",
+        "instance": 1,
+        "component": "ladderLoop",
+        "fullScaleDeviation": [
+          -0.018,
+          0.018
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 32,
+        "module": "Ladder",
+        "instance": 1,
+        "component": "ladderPair",
+        "fullScaleDeviation": [
+          -0.04,
+          0.04
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 33,
+        "module": "Ladder",
+        "instance": 2,
+        "component": "ladderCut",
+        "fullScaleDeviation": [
+          -0.024,
+          0.024
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 34,
+        "module": "Ladder",
+        "instance": 2,
+        "component": "ladderLoop",
+        "fullScaleDeviation": [
+          -0.018,
+          0.018
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 35,
+        "module": "Ladder",
+        "instance": 2,
+        "component": "ladderPair",
+        "fullScaleDeviation": [
+          -0.04,
+          0.04
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 36,
+        "module": "Channel",
+        "instance": 1,
+        "component": "vcaSlope",
+        "fullScaleDeviation": [
+          -0.012,
+          0.012
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 37,
+        "module": "Channel",
+        "instance": 1,
+        "component": "vcaScale",
+        "fullScaleDeviation": [
+          -0.016,
+          0.016
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 38,
+        "module": "Channel",
+        "instance": 1,
+        "component": "bbdRate",
+        "fullScaleDeviation": [
+          -0.002,
+          0.002
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 39,
+        "module": "Channel",
+        "instance": 1,
+        "component": "bbdLoss",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 40,
+        "module": "Channel",
+        "instance": 1,
+        "component": "bbdBW",
+        "fullScaleDeviation": [
+          -0.03,
+          0.03
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 41,
+        "module": "Channel",
+        "instance": 1,
+        "component": "outScale",
+        "fullScaleDeviation": [
+          -0.012,
+          0.012
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 42,
+        "module": "Channel",
+        "instance": 1,
+        "component": "outPole",
+        "fullScaleDeviation": [
+          -0.025,
+          0.025
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 43,
+        "module": "Channel",
+        "instance": 2,
+        "component": "vcaSlope",
+        "fullScaleDeviation": [
+          -0.012,
+          0.012
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 44,
+        "module": "Channel",
+        "instance": 2,
+        "component": "vcaScale",
+        "fullScaleDeviation": [
+          -0.016,
+          0.016
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 45,
+        "module": "Channel",
+        "instance": 2,
+        "component": "bbdRate",
+        "fullScaleDeviation": [
+          -0.002,
+          0.002
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 46,
+        "module": "Channel",
+        "instance": 2,
+        "component": "bbdLoss",
+        "fullScaleDeviation": [
+          -0.008,
+          0.008
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 47,
+        "module": "Channel",
+        "instance": 2,
+        "component": "bbdBW",
+        "fullScaleDeviation": [
+          -0.03,
+          0.03
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 48,
+        "module": "Channel",
+        "instance": 2,
+        "component": "outScale",
+        "fullScaleDeviation": [
+          -0.012,
+          0.012
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      },
+      {
+        "address": 49,
+        "module": "Channel",
+        "instance": 2,
+        "component": "outPole",
+        "fullScaleDeviation": [
+          -0.025,
+          0.025
+        ],
+        "units": "fractional change",
+        "evidence": "provisional"
+      }
+    ],
+    "multiplier": "analogAmount*tolerance",
+    "distribution": "Approximately triangular on [-1,1], (low16-high16)/65535 of stream(unitSeed,address)",
+    "stream": "mixBits(seed XOR (0x9e3779b9 * address)) OR 1, uint32. See Unit.h for the v1 hash.",
+    "correlations": [
+      "envRC is shared by the stages of one envelope",
+      "A VCO shares its tracking and offset across waveforms",
+      "The two stereo channels have separate component slots"
+    ],
+    "recalibrate": "Remove VCO offset and tracking error only. Retain manufacturing seed.",
+    "unitChangeMs": 50
+  },
+  "performance": {
+    "seed": "dynamicSeed in deterministic mode, per-preparation seed otherwise",
+    "distribution": "Independent xorshift32 streams, shifts 13,17,5. Uniform draws in [-1,1).",
+    "addresses": {
+      "musical": [
+        100
+      ],
+      "sequence": [
+        101
+      ],
+      "hold": [
+        102
+      ],
+      "common": [
+        103
+      ],
+      "mixer": [
+        104
+      ],
+      "slow": [
+        110,
+        111,
+        112,
+        113
+      ],
+      "fast": [
+        120,
+        121,
+        122,
+        123
+      ],
+      "attack": [
+        130,
+        131,
+        132,
+        133
+      ],
+      "amplifier": [
+        200,
+        201
+      ],
+      "bucket": [
+        210,
+        211
+      ],
+      "clock": [
+        220,
+        221
+      ]
+    },
+    "evidence": "experimental modelling limits, not measured",
+    "commonDrift": "0.45 cents shared by all four VCOs",
+    "independentDrift": "2.5 cents slow + 0.16 cents fast per VCO. Filtered targets. All drift scales with analogAmount*pitchDrift.",
+    "perNote": "±2 cents * analogAmount*pitchVariance per assigned pitch and strike, smoothed",
+    "bbdClock": "±0.00045 * analogAmount fractional per channel",
+    "additionalNoise": "analogAmount*circuitNoise. Mixer, VCA and BBD streams independent of musical noise."
+  },
+  "persistent": "DAW stores all settings. Presets store a reference unit. Normal recall retains current unitSeed and recalibrate.",
+  "transient": "Oscillator phases, capacitor states, signal history, PRNG progress, assignment, current wander, pitch offsets and BBD contents."
+}

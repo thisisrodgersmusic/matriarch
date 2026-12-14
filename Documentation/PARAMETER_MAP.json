@@ -1,0 +1,8914 @@
+{
+  "pluginVersion": "0.2.0",
+  "generatedBy": "Scripts/Build/maps.py",
+  "canvas": {
+    "width": 1712,
+    "height": 752,
+    "origin": "top left",
+    "units": "logical pixels"
+  },
+  "parameters": [
+    {
+      "id": "mode",
+      "name": "MODE",
+      "module": "Arp / Seq",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "mode",
+        "panel": "front",
+        "x": 76,
+        "y": 194,
+        "hitbox": {
+          "shape": "circle",
+          "width": 28,
+          "height": 28
+        }
+      },
+      "enum": {
+        "0": "KEYS",
+        "1": "ARP",
+        "2": "SEQ"
+      }
+    },
+    {
+      "id": "tempo",
+      "name": "RATE / DIV",
+      "module": "Arp / Seq",
+      "type": "number",
+      "minimum": 30,
+      "maximum": 300,
+      "default": 120,
+      "increment": 0,
+      "unit": "BPM",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3333333333333333,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "tempo",
+        "panel": "front",
+        "x": 106,
+        "y": 143,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "name": "gate",
+      "module": "Arp / Seq",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1,
+      "default": 0.7,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6842105263157894,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "tempo",
+        "panel": "front",
+        "x": 106,
+        "y": 143,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      },
+      "access": "Alt"
+    },
+    {
+      "id": "voices",
+      "name": "VOICE MODE",
+      "module": "Keyboard",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "voices",
+        "panel": "front",
+        "x": 1624,
+        "y": 279,
+        "hitbox": {
+          "shape": "circle",
+          "width": 28,
+          "height": 28
+        }
+      },
+      "enum": {
+        "0": "1",
+        "1": "2",
+        "2": "4"
+      }
+    },
+    {
+      "id": "glide",
+      "name": "GLIDE",
+      "module": "Keyboard",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "increment": 0,
+      "unit": "s",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "glide",
+        "panel": "keyboard",
+        "x": 79,
+        "y": 487,
+        "hitbox": {
+          "shape": "circle",
+          "width": 52,
+          "height": 52
+        }
+      }
+    },
+    {
+      "id": "retrig",
+      "name": "MULTI TRIG",
+      "module": "Keyboard",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "retrig",
+        "panel": "front",
+        "x": 1624,
+        "y": 339,
+        "hitbox": {
+          "shape": "rect",
+          "width": 38,
+          "height": 38
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "rate",
+      "name": "RATE",
+      "module": "Modulation",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 30,
+      "default": 4,
+      "increment": 0,
+      "unit": "Hz",
+      "scale": "power",
+      "exponent": 0.21403483662885978,
+      "normalizedDefault": 0.6481748984123258,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "rate",
+        "panel": "front",
+        "x": 253,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "vibrato",
+      "name": "PITCH AMT",
+      "module": "Modulation",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "increment": 0,
+      "unit": "semitones",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "vibrato",
+        "panel": "front",
+        "x": 290,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "wave1",
+      "name": "WAVEFORM",
+      "module": "VCO 1",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3333333333333333,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "wave1",
+        "panel": "front",
+        "x": 451,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "0": "Triangle",
+        "1": "Sawtooth",
+        "2": "Square",
+        "3": "Narrow Pulse"
+      }
+    },
+    {
+      "id": "oct1",
+      "name": "OCTAVE",
+      "module": "VCO 1",
+      "type": "integer",
+      "minimum": -2,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "octaves",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "oct1",
+        "panel": "front",
+        "x": 451,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "-2": "32'",
+        "-1": "16'",
+        "0": "8'",
+        "1": "4'",
+        "2": "2'"
+      }
+    },
+    {
+      "id": "tune1",
+      "name": "tune1",
+      "module": "VCO 1",
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0,
+      "increment": 0,
+      "unit": "cents",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "oct1",
+        "panel": "front",
+        "x": 451,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "access": "Alt"
+    },
+    {
+      "id": "level1",
+      "name": "OSCILLATOR 1",
+      "module": "Mixer",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.7,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "level1",
+        "panel": "front",
+        "x": 747,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "wave2",
+      "name": "WAVEFORM",
+      "module": "VCO 2",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3333333333333333,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "wave2",
+        "panel": "front",
+        "x": 524.5,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "0": "Triangle",
+        "1": "Sawtooth",
+        "2": "Square",
+        "3": "Narrow Pulse"
+      }
+    },
+    {
+      "id": "oct2",
+      "name": "OCTAVE",
+      "module": "VCO 2",
+      "type": "integer",
+      "minimum": -2,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "octaves",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "oct2",
+        "panel": "front",
+        "x": 524.5,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "-2": "32'",
+        "-1": "16'",
+        "0": "8'",
+        "1": "4'",
+        "2": "2'"
+      }
+    },
+    {
+      "id": "tune2",
+      "name": "FREQUENCY",
+      "module": "VCO 2",
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 3,
+      "increment": 0,
+      "unit": "cents",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.515,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "tune2",
+        "panel": "front",
+        "x": 524.5,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "level2",
+      "name": "OSCILLATOR 2",
+      "module": "Mixer",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "level2",
+        "panel": "front",
+        "x": 819,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "wave3",
+      "name": "WAVEFORM",
+      "module": "VCO 3",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3333333333333333,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "wave3",
+        "panel": "front",
+        "x": 598,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "0": "Triangle",
+        "1": "Sawtooth",
+        "2": "Square",
+        "3": "Narrow Pulse"
+      }
+    },
+    {
+      "id": "oct3",
+      "name": "OCTAVE",
+      "module": "VCO 3",
+      "type": "integer",
+      "minimum": -2,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "octaves",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "oct3",
+        "panel": "front",
+        "x": 598,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "-2": "32'",
+        "-1": "16'",
+        "0": "8'",
+        "1": "4'",
+        "2": "2'"
+      }
+    },
+    {
+      "id": "tune3",
+      "name": "FREQUENCY",
+      "module": "VCO 3",
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 6,
+      "increment": 0,
+      "unit": "cents",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.53,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "tune3",
+        "panel": "front",
+        "x": 598,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "level3",
+      "name": "OSCILLATOR 3",
+      "module": "Mixer",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "level3",
+        "panel": "front",
+        "x": 747,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "wave4",
+      "name": "WAVEFORM",
+      "module": "VCO 4",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3333333333333333,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "wave4",
+        "panel": "front",
+        "x": 671.5,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "0": "Triangle",
+        "1": "Sawtooth",
+        "2": "Square",
+        "3": "Narrow Pulse"
+      }
+    },
+    {
+      "id": "oct4",
+      "name": "OCTAVE",
+      "module": "VCO 4",
+      "type": "integer",
+      "minimum": -2,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "octaves",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "oct4",
+        "panel": "front",
+        "x": 671.5,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "-2": "32'",
+        "-1": "16'",
+        "0": "8'",
+        "1": "4'",
+        "2": "2'"
+      }
+    },
+    {
+      "id": "tune4",
+      "name": "FREQUENCY",
+      "module": "VCO 4",
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 9,
+      "increment": 0,
+      "unit": "cents",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.545,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "tune4",
+        "panel": "front",
+        "x": 671.5,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "level4",
+      "name": "OSCILLATOR 4",
+      "module": "Mixer",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "level4",
+        "panel": "front",
+        "x": 819,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "noise",
+      "name": "NOISE",
+      "module": "Mixer",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "noise",
+        "panel": "front",
+        "x": 783,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "drive",
+      "name": "drive",
+      "module": "Mixer",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 4,
+      "default": 1,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.23076923076923078,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "noise",
+        "panel": "front",
+        "x": 783,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      },
+      "access": "Alt"
+    },
+    {
+      "id": "atten1",
+      "name": "ATTENUATOR",
+      "module": "Utilities",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "default": 1,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 1.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "atten1",
+        "panel": "front",
+        "x": 371,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "atten2",
+      "name": "ATTENUATOR",
+      "module": "Utilities",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "default": 1,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 1.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "atten2",
+        "panel": "front",
+        "x": 371,
+        "y": 280,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "atten3",
+      "name": "ATTENUATOR",
+      "module": "Utilities",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "default": 1,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 1.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "atten3",
+        "panel": "front",
+        "x": 1103,
+        "y": 144,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "modDepth",
+      "name": "CUTOFF AMT",
+      "module": "Modulation",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 0,
+      "increment": 0,
+      "unit": "octaves",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "modDepth",
+        "panel": "front",
+        "x": 218,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "pwm",
+      "name": "PULSE WIDTH AMT",
+      "module": "Modulation",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.45,
+      "default": 0,
+      "increment": 0,
+      "unit": "duty offset",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "pwm",
+        "panel": "front",
+        "x": 290,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "auxRate",
+      "name": "LFO RATE",
+      "module": "Modulation",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 40,
+      "default": 1,
+      "increment": 0,
+      "unit": "Hz",
+      "scale": "power",
+      "exponent": 0.20525223694340175,
+      "normalizedDefault": 0.46420821072169016,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "auxRate",
+        "panel": "front",
+        "x": 1103,
+        "y": 280,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "cutoff",
+      "name": "CUTOFF",
+      "module": "Filters",
+      "type": "number",
+      "minimum": 20,
+      "maximum": 20000,
+      "default": 900,
+      "increment": 0,
+      "unit": "Hz",
+      "scale": "power",
+      "exponent": 0.1988938449854432,
+      "normalizedDefault": 0.5373750625035713,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "cutoff",
+        "panel": "front",
+        "x": 959,
+        "y": 152,
+        "hitbox": {
+          "shape": "circle",
+          "width": 64,
+          "height": 64
+        }
+      }
+    },
+    {
+      "id": "res1",
+      "name": "RESONANCE 1",
+      "module": "Filters",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "res1",
+        "panel": "front",
+        "x": 893,
+        "y": 194,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "res2",
+      "name": "RESONANCE 2",
+      "module": "Filters",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "res2",
+        "panel": "front",
+        "x": 1025,
+        "y": 194,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "spacing",
+      "name": "SPACING",
+      "module": "Filters",
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3,
+      "default": 0.1,
+      "increment": 0,
+      "unit": "octaves",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5166666666666667,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "spacing",
+        "panel": "front",
+        "x": 893,
+        "y": 280,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "topology",
+      "name": "FILTER MODE",
+      "module": "Filters",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 2,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 1.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "topology",
+        "panel": "front",
+        "x": 959,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 28,
+          "height": 28
+        }
+      },
+      "enum": {
+        "0": "SERIES HP/LP",
+        "1": "PARALLEL HP/LP",
+        "2": "STEREO LP/LP"
+      }
+    },
+    {
+      "id": "contour",
+      "name": "ENVELOPE AMT",
+      "module": "Filters",
+      "type": "number",
+      "minimum": -6,
+      "maximum": 6,
+      "default": 2,
+      "increment": 0,
+      "unit": "octaves",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6666666666666666,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "contour",
+        "panel": "front",
+        "x": 1025,
+        "y": 280,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "tracking",
+      "name": "KB TRACKING",
+      "module": "Filters",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "tracking",
+        "panel": "front",
+        "x": 959,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "velocity",
+      "name": "velocity",
+      "module": "Keyboard",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.6,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "vibrato",
+        "panel": "front",
+        "x": 290,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "access": "Alt"
+    },
+    {
+      "id": "fAttack",
+      "name": "ATTACK",
+      "module": "Filter EG",
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 8,
+      "default": 0.01,
+      "increment": 0,
+      "unit": "s",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "normalizedDefault": 0.3517750145603867,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "fAttack",
+        "panel": "front",
+        "x": 1179,
+        "y": 143,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "fDecay",
+      "name": "DECAY",
+      "module": "Filter EG",
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 8,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "s",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "normalizedDefault": 0.6030723106661187,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "fDecay",
+        "panel": "front",
+        "x": 1179,
+        "y": 242,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "fSustain",
+      "name": "SUSTAIN",
+      "module": "Filter EG",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "fSustain",
+        "panel": "front",
+        "x": 1251,
+        "y": 229,
+        "hitbox": {
+          "shape": "rect",
+          "width": 58,
+          "height": 152
+        }
+      }
+    },
+    {
+      "id": "fRelease",
+      "name": "RELEASE",
+      "module": "Filter EG",
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 8,
+      "default": 0.4,
+      "increment": 0,
+      "unit": "s",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "normalizedDefault": 0.6304486819667139,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "fRelease",
+        "panel": "front",
+        "x": 1179,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "aAttack",
+      "name": "ATTACK",
+      "module": "Amp EG",
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 8,
+      "default": 0.01,
+      "increment": 0,
+      "unit": "s",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "normalizedDefault": 0.3517750145603867,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "aAttack",
+        "panel": "front",
+        "x": 1323,
+        "y": 143,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "aDecay",
+      "name": "DECAY",
+      "module": "Amp EG",
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 8,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "s",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "normalizedDefault": 0.6030723106661187,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "aDecay",
+        "panel": "front",
+        "x": 1323,
+        "y": 242,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "aSustain",
+      "name": "SUSTAIN",
+      "module": "Amp EG",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "aSustain",
+        "panel": "front",
+        "x": 1395,
+        "y": 229,
+        "hitbox": {
+          "shape": "rect",
+          "width": 58,
+          "height": 152
+        }
+      }
+    },
+    {
+      "id": "aRelease",
+      "name": "RELEASE",
+      "module": "Amp EG",
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 8,
+      "default": 0.4,
+      "increment": 0,
+      "unit": "s",
+      "scale": "power",
+      "exponent": 0.15387142518498081,
+      "normalizedDefault": 0.6304486819667139,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "aRelease",
+        "panel": "front",
+        "x": 1323,
+        "y": 339,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "time",
+      "name": "TIME",
+      "module": "Delay",
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 1.5,
+      "default": 0.32,
+      "increment": 0,
+      "unit": "s",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.2027027027027027,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "time",
+        "panel": "front",
+        "x": 1509,
+        "y": 143,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "feedback",
+      "name": "FEEDBACK",
+      "module": "Delay",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.15,
+      "default": 0.35,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.30434782608695654,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "feedback",
+        "panel": "front",
+        "x": 1545,
+        "y": 210,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "mix",
+      "name": "MIX",
+      "module": "Delay",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.1,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.1,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "mix",
+        "panel": "front",
+        "x": 1509,
+        "y": 280,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "spread",
+      "name": "SPACING",
+      "module": "Delay",
+      "type": "number",
+      "minimum": -0.8,
+      "maximum": 0.8,
+      "default": 0.15,
+      "increment": 0,
+      "unit": "delay ratio offset",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.59375,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "spread",
+        "panel": "front",
+        "x": 1472,
+        "y": 210,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "ping",
+      "name": "PING PONG",
+      "module": "Delay",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "ping",
+        "panel": "front",
+        "x": 1526,
+        "y": 339,
+        "hitbox": {
+          "shape": "rect",
+          "width": 38,
+          "height": 38
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "ampMode",
+      "name": "VCA MODE",
+      "module": "Output",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "ampMode",
+        "panel": "front",
+        "x": 1624,
+        "y": 211,
+        "hitbox": {
+          "shape": "circle",
+          "width": 28,
+          "height": 28
+        }
+      },
+      "enum": {
+        "0": "AMP ENV",
+        "1": "SPLIT",
+        "2": "DRONE"
+      }
+    },
+    {
+      "id": "volume",
+      "name": "MAIN VOLUME",
+      "module": "Output",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.55,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.55,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "volume",
+        "panel": "front",
+        "x": 1624,
+        "y": 143,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      }
+    },
+    {
+      "id": "quality",
+      "name": "quality",
+      "module": "Output",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "volume",
+        "panel": "front",
+        "x": 1624,
+        "y": 143,
+        "hitbox": {
+          "shape": "circle",
+          "width": 50,
+          "height": 50
+        }
+      },
+      "enum": {
+        "0": "1x at 48 kHz",
+        "1": "2x at 48 kHz",
+        "2": "4x at 48 kHz"
+      },
+      "access": "Alt"
+    },
+    {
+      "id": "step1",
+      "name": "step1",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 0,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5102040816326531,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "step2",
+      "name": "step2",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 7,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6530612244897959,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "step3",
+      "name": "step3",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 12,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7551020408163265,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "step4",
+      "name": "step4",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 3,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5714285714285714,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "step5",
+      "name": "step5",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 0,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5102040816326531,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "step6",
+      "name": "step6",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 10,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7142857142857143,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "step7",
+      "name": "step7",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 7,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6530612244897959,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "step8",
+      "name": "step8",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 3,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5714285714285714,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "direction",
+      "name": "DIRECTION",
+      "module": "Arp / Seq",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "direction",
+        "panel": "front",
+        "x": 76,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 28,
+          "height": 28
+        }
+      },
+      "enum": {
+        "0": "FWD",
+        "1": "FW/BW",
+        "2": "RND"
+      }
+    },
+    {
+      "id": "arpOct",
+      "name": "OCT / BANK",
+      "module": "Arp / Seq",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "arpOct",
+        "panel": "front",
+        "x": 76,
+        "y": 281,
+        "hitbox": {
+          "shape": "circle",
+          "width": 28,
+          "height": 28
+        }
+      },
+      "enum": {
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    {
+      "id": "sequencer",
+      "name": "SEQUENCE",
+      "module": "Arp / Seq",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "sequencer",
+        "panel": "front",
+        "x": 149,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    {
+      "id": "lfoShape",
+      "name": "WAVEFORM",
+      "module": "Modulation",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "lfoShape",
+        "panel": "front",
+        "x": 218,
+        "y": 237,
+        "hitbox": {
+          "shape": "circle",
+          "width": 48,
+          "height": 48
+        }
+      },
+      "enum": {
+        "0": "Sine",
+        "1": "Triangle",
+        "2": "Rising Saw",
+        "3": "Falling Saw",
+        "4": "Square",
+        "5": "Stairs",
+        "6": "Sample & Hold"
+      }
+    },
+    {
+      "id": "pitchAssign",
+      "name": "PITCH MOD ASSIGN",
+      "module": "Modulation",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "pitchAssign",
+        "panel": "front",
+        "x": 257,
+        "y": 282,
+        "hitbox": {
+          "shape": "circle",
+          "width": 28,
+          "height": 28
+        }
+      },
+      "enum": {
+        "0": "1 & 3",
+        "1": "ALL",
+        "2": "2 & 4"
+      }
+    },
+    {
+      "id": "sync",
+      "name": "SYNC ENABLE",
+      "module": "Sync",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": {
+        "id": "sync",
+        "panel": "front",
+        "x": 451,
+        "y": 237,
+        "hitbox": {
+          "shape": "rect",
+          "width": 38,
+          "height": 38
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "seq2Step1",
+      "name": "seq2 Step1",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 0,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5102040816326531,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq2Step2",
+      "name": "seq2 Step2",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 3,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5714285714285714,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq2Step3",
+      "name": "seq2 Step3",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 7,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6530612244897959,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq2Step4",
+      "name": "seq2 Step4",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 10,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7142857142857143,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq2Step5",
+      "name": "seq2 Step5",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 12,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7551020408163265,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq2Step6",
+      "name": "seq2 Step6",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 10,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7142857142857143,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq2Step7",
+      "name": "seq2 Step7",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 7,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6530612244897959,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq2Step8",
+      "name": "seq2 Step8",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 3,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5714285714285714,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step1",
+      "name": "seq3 Step1",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 0,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5102040816326531,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step2",
+      "name": "seq3 Step2",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 0,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5102040816326531,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step3",
+      "name": "seq3 Step3",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 12,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7551020408163265,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step4",
+      "name": "seq3 Step4",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": -25,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step5",
+      "name": "seq3 Step5",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 7,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6530612244897959,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step6",
+      "name": "seq3 Step6",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 10,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7142857142857143,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step7",
+      "name": "seq3 Step7",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": -25,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq3Step8",
+      "name": "seq3 Step8",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 3,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5714285714285714,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step1",
+      "name": "seq4 Step1",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 0,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5102040816326531,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step2",
+      "name": "seq4 Step2",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 7,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6530612244897959,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step3",
+      "name": "seq4 Step3",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 14,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7959183673469388,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step4",
+      "name": "seq4 Step4",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 16,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.8367346938775511,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step5",
+      "name": "seq4 Step5",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 19,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.8979591836734694,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step6",
+      "name": "seq4 Step6",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 12,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7551020408163265,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step7",
+      "name": "seq4 Step7",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 14,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.7959183673469388,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "seq4Step8",
+      "name": "seq4 Step8",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": -25,
+      "maximum": 24,
+      "default": 7,
+      "increment": 1,
+      "unit": "semitones (-25 = rest)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.6530612244897959,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ties1",
+      "name": "ties1",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ties2",
+      "name": "ties2",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ties3",
+      "name": "ties3",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ties4",
+      "name": "ties4",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ratchets1",
+      "name": "ratchets1",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ratchets2",
+      "name": "ratchets2",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ratchets3",
+      "name": "ratchets3",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "ratchets4",
+      "name": "ratchets4",
+      "module": "Sequence",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 0,
+      "increment": 1,
+      "unit": "bitmask (LSB = step 1)",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "sequence editor or host"
+    },
+    {
+      "id": "analogAmount",
+      "name": "analog Amount",
+      "module": "Analog Unit",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.45,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.45,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "settings or host"
+    },
+    {
+      "id": "tolerance",
+      "name": "tolerance",
+      "module": "Analog Unit",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.5,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "settings or host"
+    },
+    {
+      "id": "pitchDrift",
+      "name": "pitch Drift",
+      "module": "Analog Unit",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.35,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.35,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "settings or host"
+    },
+    {
+      "id": "pitchVariance",
+      "name": "pitch Variance",
+      "module": "Analog Unit",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.3,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.3,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "settings or host"
+    },
+    {
+      "id": "circuitNoise",
+      "name": "circuit Noise",
+      "module": "Analog Unit",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.18,
+      "increment": 0,
+      "unit": "ratio",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.18,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "settings or host"
+    },
+    {
+      "id": "deterministic",
+      "name": "deterministic",
+      "module": "Analog Unit",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 1.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "enum": {
+        "0": "Off",
+        "1": "On"
+      },
+      "access": "settings or host"
+    },
+    {
+      "id": "unitSeed",
+      "name": "unit Seed",
+      "module": "Analog Unit",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194305,
+      "default": 1,
+      "increment": 1,
+      "unit": "seed",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "settings or host"
+    },
+    {
+      "id": "dynamicSeed",
+      "name": "dynamic Seed",
+      "module": "Analog Unit",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194305,
+      "default": 7351,
+      "increment": 1,
+      "unit": "seed",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0017523765563964844,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "access": "settings or host"
+    },
+    {
+      "id": "recalibrate",
+      "name": "recalibrate",
+      "module": "Analog Unit",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "parameters"
+      ],
+      "position": null,
+      "enum": {
+        "0": "Off",
+        "1": "On"
+      },
+      "access": "settings or host"
+    },
+    {
+      "id": "patch_Pitch1",
+      "name": "PITCH IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch1",
+        "panel": "front",
+        "x": 434,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Pitch1",
+      "name": "aux Patch_ Pitch1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch1",
+        "panel": "front",
+        "x": 434,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Pitch1",
+      "name": "rear Patch_ Pitch1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch1",
+        "panel": "front",
+        "x": 434,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Pitch2",
+      "name": "PITCH IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch2",
+        "panel": "front",
+        "x": 507.5,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Pitch2",
+      "name": "aux Patch_ Pitch2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch2",
+        "panel": "front",
+        "x": 507.5,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Pitch2",
+      "name": "rear Patch_ Pitch2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch2",
+        "panel": "front",
+        "x": 507.5,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Pitch3",
+      "name": "PITCH IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch3",
+        "panel": "front",
+        "x": 581,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Pitch3",
+      "name": "aux Patch_ Pitch3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch3",
+        "panel": "front",
+        "x": 581,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Pitch3",
+      "name": "rear Patch_ Pitch3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch3",
+        "panel": "front",
+        "x": 581,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Pitch4",
+      "name": "PITCH IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch4",
+        "panel": "front",
+        "x": 654.5,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Pitch4",
+      "name": "aux Patch_ Pitch4",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch4",
+        "panel": "front",
+        "x": 654.5,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Pitch4",
+      "name": "rear Patch_ Pitch4",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Pitch4",
+        "panel": "front",
+        "x": 654.5,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_PWM1",
+      "name": "PWM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM1",
+        "panel": "front",
+        "x": 434,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_PWM1",
+      "name": "aux Patch_ P W M1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM1",
+        "panel": "front",
+        "x": 434,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_PWM1",
+      "name": "rear Patch_ P W M1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM1",
+        "panel": "front",
+        "x": 434,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_PWM2",
+      "name": "PWM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM2",
+        "panel": "front",
+        "x": 507.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_PWM2",
+      "name": "aux Patch_ P W M2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM2",
+        "panel": "front",
+        "x": 507.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_PWM2",
+      "name": "rear Patch_ P W M2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM2",
+        "panel": "front",
+        "x": 507.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_PWM3",
+      "name": "PWM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM3",
+        "panel": "front",
+        "x": 581,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_PWM3",
+      "name": "aux Patch_ P W M3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM3",
+        "panel": "front",
+        "x": 581,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_PWM3",
+      "name": "rear Patch_ P W M3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM3",
+        "panel": "front",
+        "x": 581,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_PWM4",
+      "name": "PWM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM4",
+        "panel": "front",
+        "x": 654.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_PWM4",
+      "name": "aux Patch_ P W M4",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM4",
+        "panel": "front",
+        "x": 654.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_PWM4",
+      "name": "rear Patch_ P W M4",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-PWM4",
+        "panel": "front",
+        "x": 654.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Mix1",
+      "name": "OSC 1 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix1",
+        "panel": "front",
+        "x": 766,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Mix1",
+      "name": "aux Patch_ Mix1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix1",
+        "panel": "front",
+        "x": 766,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Mix1",
+      "name": "rear Patch_ Mix1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix1",
+        "panel": "front",
+        "x": 766,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Mix2",
+      "name": "OSC 2 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix2",
+        "panel": "front",
+        "x": 800,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Mix2",
+      "name": "aux Patch_ Mix2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix2",
+        "panel": "front",
+        "x": 800,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Mix2",
+      "name": "rear Patch_ Mix2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix2",
+        "panel": "front",
+        "x": 800,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Mix3",
+      "name": "OSC 3 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix3",
+        "panel": "front",
+        "x": 766,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Mix3",
+      "name": "aux Patch_ Mix3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix3",
+        "panel": "front",
+        "x": 766,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Mix3",
+      "name": "rear Patch_ Mix3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix3",
+        "panel": "front",
+        "x": 766,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Mix4",
+      "name": "OSC 4 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix4",
+        "panel": "front",
+        "x": 800,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Mix4",
+      "name": "aux Patch_ Mix4",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix4",
+        "panel": "front",
+        "x": 800,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Mix4",
+      "name": "rear Patch_ Mix4",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mix4",
+        "panel": "front",
+        "x": 800,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_FilterIn",
+      "name": "VCF 1 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FilterIn",
+        "panel": "front",
+        "x": 880,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_FilterIn",
+      "name": "aux Patch_ Filter In",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FilterIn",
+        "panel": "front",
+        "x": 880,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_FilterIn",
+      "name": "rear Patch_ Filter In",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FilterIn",
+        "panel": "front",
+        "x": 880,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Cut1",
+      "name": "CUTOFF 1 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Cut1",
+        "panel": "front",
+        "x": 906,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Cut1",
+      "name": "aux Patch_ Cut1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Cut1",
+        "panel": "front",
+        "x": 906,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Cut1",
+      "name": "rear Patch_ Cut1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Cut1",
+        "panel": "front",
+        "x": 906,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Cut2",
+      "name": "CUTOFF 2 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Cut2",
+        "panel": "front",
+        "x": 959,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Cut2",
+      "name": "aux Patch_ Cut2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Cut2",
+        "panel": "front",
+        "x": 959,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Cut2",
+      "name": "rear Patch_ Cut2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Cut2",
+        "panel": "front",
+        "x": 959,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Amp1",
+      "name": "VCA 1 CV IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Amp1",
+        "panel": "front",
+        "x": 1608,
+        "y": 89,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Amp1",
+      "name": "aux Patch_ Amp1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Amp1",
+        "panel": "front",
+        "x": 1608,
+        "y": 89,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Amp1",
+      "name": "rear Patch_ Amp1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Amp1",
+        "panel": "front",
+        "x": 1608,
+        "y": 89,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Amp2",
+      "name": "VCA 2 CV IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Amp2",
+        "panel": "front",
+        "x": 1642,
+        "y": 89,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Amp2",
+      "name": "aux Patch_ Amp2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Amp2",
+        "panel": "front",
+        "x": 1642,
+        "y": 89,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Amp2",
+      "name": "rear Patch_ Amp2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Amp2",
+        "panel": "front",
+        "x": 1642,
+        "y": 89,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Delay1",
+      "name": "DELAY 1 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Delay1",
+        "panel": "front",
+        "x": 1492,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Delay1",
+      "name": "aux Patch_ Delay1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Delay1",
+        "panel": "front",
+        "x": 1492,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Delay1",
+      "name": "rear Patch_ Delay1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Delay1",
+        "panel": "front",
+        "x": 1492,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Delay2",
+      "name": "DELAY 2 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Delay2",
+        "panel": "front",
+        "x": 1527,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_Delay2",
+      "name": "aux Patch_ Delay2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Delay2",
+        "panel": "front",
+        "x": 1527,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Delay2",
+      "name": "rear Patch_ Delay2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Delay2",
+        "panel": "front",
+        "x": 1527,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AttIn1",
+      "name": "INPUT",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn1",
+        "panel": "front",
+        "x": 354,
+        "y": 190,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_AttIn1",
+      "name": "aux Patch_ Att In1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn1",
+        "panel": "front",
+        "x": 354,
+        "y": 190,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AttIn1",
+      "name": "rear Patch_ Att In1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn1",
+        "panel": "front",
+        "x": 354,
+        "y": 190,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AttIn2",
+      "name": "INPUT",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn2",
+        "panel": "front",
+        "x": 354,
+        "y": 326,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_AttIn2",
+      "name": "aux Patch_ Att In2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn2",
+        "panel": "front",
+        "x": 354,
+        "y": 326,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AttIn2",
+      "name": "rear Patch_ Att In2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn2",
+        "panel": "front",
+        "x": 354,
+        "y": 326,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AttIn3",
+      "name": "INPUT",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn3",
+        "panel": "front",
+        "x": 1086,
+        "y": 190,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_AttIn3",
+      "name": "aux Patch_ Att In3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn3",
+        "panel": "front",
+        "x": 1086,
+        "y": 190,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AttIn3",
+      "name": "rear Patch_ Att In3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttIn3",
+        "panel": "front",
+        "x": 1086,
+        "y": 190,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AttCV1",
+      "name": "CV IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV1",
+        "panel": "front",
+        "x": 371,
+        "y": 221,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_AttCV1",
+      "name": "aux Patch_ Att C V1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV1",
+        "panel": "front",
+        "x": 371,
+        "y": 221,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AttCV1",
+      "name": "rear Patch_ Att C V1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV1",
+        "panel": "front",
+        "x": 371,
+        "y": 221,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AttCV2",
+      "name": "CV IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV2",
+        "panel": "front",
+        "x": 371,
+        "y": 357,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_AttCV2",
+      "name": "aux Patch_ Att C V2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV2",
+        "panel": "front",
+        "x": 371,
+        "y": 357,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AttCV2",
+      "name": "rear Patch_ Att C V2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV2",
+        "panel": "front",
+        "x": 371,
+        "y": 357,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AttCV3",
+      "name": "CV IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV3",
+        "panel": "front",
+        "x": 1103,
+        "y": 221,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_AttCV3",
+      "name": "aux Patch_ Att C V3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV3",
+        "panel": "front",
+        "x": 1103,
+        "y": 221,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AttCV3",
+      "name": "rear Patch_ Att C V3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AttCV3",
+        "panel": "front",
+        "x": 1103,
+        "y": 221,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_FGate",
+      "name": "TRIGGER IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FGate",
+        "panel": "front",
+        "x": 1179,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_FGate",
+      "name": "aux Patch_ F Gate",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FGate",
+        "panel": "front",
+        "x": 1179,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_FGate",
+      "name": "rear Patch_ F Gate",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FGate",
+        "panel": "front",
+        "x": 1179,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AGate",
+      "name": "TRIGGER IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 22,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AGate",
+        "panel": "front",
+        "x": 1323,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3"
+      }
+    },
+    {
+      "id": "auxPatch_AGate",
+      "name": "aux Patch_ A Gate",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AGate",
+        "panel": "front",
+        "x": 1323,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Hold",
+        "2": "AuxSquare",
+        "3": "End1",
+        "4": "End2",
+        "5": "Mult1",
+        "6": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AGate",
+      "name": "rear Patch_ A Gate",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AGate",
+        "panel": "front",
+        "x": 1323,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Clock",
+      "name": "RATE / DIV IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Clock",
+        "panel": "front",
+        "x": 68,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Clock",
+      "name": "rear Patch_ Clock",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Clock",
+        "panel": "front",
+        "x": 68,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Rate",
+      "name": "RATE IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Rate",
+        "panel": "front",
+        "x": 227,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Rate",
+      "name": "rear Patch_ Rate",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Rate",
+        "panel": "front",
+        "x": 227,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Sync",
+      "name": "SYNC IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Sync",
+        "panel": "front",
+        "x": 202,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Sync",
+      "name": "rear Patch_ Sync",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Sync",
+        "panel": "front",
+        "x": 202,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_FM1",
+      "name": "LIN FM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM1",
+        "panel": "front",
+        "x": 468,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_FM1",
+      "name": "rear Patch_ F M1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM1",
+        "panel": "front",
+        "x": 468,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_FM2",
+      "name": "LIN FM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM2",
+        "panel": "front",
+        "x": 541.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_FM2",
+      "name": "rear Patch_ F M2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM2",
+        "panel": "front",
+        "x": 541.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_FM3",
+      "name": "LIN FM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM3",
+        "panel": "front",
+        "x": 615,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_FM3",
+      "name": "rear Patch_ F M3",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM3",
+        "panel": "front",
+        "x": 615,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_FM4",
+      "name": "LIN FM IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM4",
+        "panel": "front",
+        "x": 688.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_FM4",
+      "name": "rear Patch_ F M4",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-FM4",
+        "panel": "front",
+        "x": 688.5,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Noise",
+      "name": "NOISE IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Noise",
+        "panel": "front",
+        "x": 735,
+        "y": 76,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Noise",
+      "name": "rear Patch_ Noise",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Noise",
+        "panel": "front",
+        "x": 735,
+        "y": 76,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Filter2",
+      "name": "VCF 2 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Filter2",
+        "panel": "front",
+        "x": 933,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Filter2",
+      "name": "rear Patch_ Filter2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Filter2",
+        "panel": "front",
+        "x": 933,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_EnvAmt",
+      "name": "ENV AMT IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-EnvAmt",
+        "panel": "front",
+        "x": 1013,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_EnvAmt",
+      "name": "rear Patch_ Env Amt",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-EnvAmt",
+        "panel": "front",
+        "x": 1013,
+        "y": 92,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_AuxRate",
+      "name": "RATE IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AuxRate",
+        "panel": "front",
+        "x": 1086,
+        "y": 324,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_AuxRate",
+      "name": "rear Patch_ Aux Rate",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-AuxRate",
+        "panel": "front",
+        "x": 1086,
+        "y": 324,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_DelayFB",
+      "name": "FB CV",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-DelayFB",
+        "panel": "front",
+        "x": 1459,
+        "y": 73,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_DelayFB",
+      "name": "rear Patch_ Delay F B",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-DelayFB",
+        "panel": "front",
+        "x": 1459,
+        "y": 73,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_DelayMix",
+      "name": "MIX IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-DelayMix",
+        "panel": "front",
+        "x": 1560,
+        "y": 73,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_DelayMix",
+      "name": "rear Patch_ Delay Mix",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-DelayMix",
+        "panel": "front",
+        "x": 1560,
+        "y": 73,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Time1",
+      "name": "TIME 1 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Time1",
+        "panel": "front",
+        "x": 1492,
+        "y": 90,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Time1",
+      "name": "rear Patch_ Time1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Time1",
+        "panel": "front",
+        "x": 1492,
+        "y": 90,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Time2",
+      "name": "TIME 2 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Time2",
+        "panel": "front",
+        "x": 1527,
+        "y": 90,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Time2",
+      "name": "rear Patch_ Time2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Time2",
+        "panel": "front",
+        "x": 1527,
+        "y": 90,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Vca1",
+      "name": "VCA 1 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Vca1",
+        "panel": "front",
+        "x": 1608,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Vca1",
+      "name": "rear Patch_ Vca1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Vca1",
+        "panel": "front",
+        "x": 1608,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Vca2",
+      "name": "VCA 2 IN",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Vca2",
+        "panel": "front",
+        "x": 1642,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Vca2",
+      "name": "rear Patch_ Vca2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Vca2",
+        "panel": "front",
+        "x": 1642,
+        "y": 55,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Mult1",
+      "name": "patch_ Mult1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mult1",
+        "panel": "front",
+        "x": 354,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Mult1",
+      "name": "rear Patch_ Mult1",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mult1",
+        "panel": "front",
+        "x": 354,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Mult2",
+      "name": "patch_ Mult2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 28,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mult2",
+        "panel": "front",
+        "x": 1086,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2"
+      }
+    },
+    {
+      "id": "rearPatch_Mult2",
+      "name": "rear Patch_ Mult2",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "-Mult2",
+        "panel": "front",
+        "x": 1086,
+        "y": 58,
+        "hitbox": {
+          "shape": "circle",
+          "width": 24,
+          "height": 24
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "ClockOut",
+        "2": "KBGate",
+        "3": "KBVelocity",
+        "4": "KBCV",
+        "5": "Expression",
+        "6": "EuroR",
+        "7": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Reset",
+      "name": "RESET",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 35,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "rear_-Reset",
+        "panel": "rear",
+        "x": 375,
+        "y": 563,
+        "hitbox": {
+          "shape": "circle",
+          "width": 42,
+          "height": 42
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2",
+        "29": "ClockOut",
+        "30": "KBGate",
+        "31": "KBVelocity",
+        "32": "KBCV",
+        "33": "Expression",
+        "34": "EuroR",
+        "35": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Run",
+      "name": "ON/OFF",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 35,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "rear_-Run",
+        "panel": "rear",
+        "x": 456,
+        "y": 563,
+        "hitbox": {
+          "shape": "circle",
+          "width": 42,
+          "height": 42
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2",
+        "29": "ClockOut",
+        "30": "KBGate",
+        "31": "KBVelocity",
+        "32": "KBCV",
+        "33": "Expression",
+        "34": "EuroR",
+        "35": "EuroL"
+      }
+    },
+    {
+      "id": "patch_ClockIn",
+      "name": "CLOCK",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 35,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "rear_-ClockIn",
+        "panel": "rear",
+        "x": 537,
+        "y": 563,
+        "hitbox": {
+          "shape": "circle",
+          "width": 42,
+          "height": 42
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2",
+        "29": "ClockOut",
+        "30": "KBGate",
+        "31": "KBVelocity",
+        "32": "KBCV",
+        "33": "Expression",
+        "34": "EuroR",
+        "35": "EuroL"
+      }
+    },
+    {
+      "id": "patch_Feedback2",
+      "name": "FB 2 CV",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 35,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "rear_-Feedback2",
+        "panel": "rear",
+        "x": 1152,
+        "y": 563,
+        "hitbox": {
+          "shape": "circle",
+          "width": 42,
+          "height": 42
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2",
+        "29": "ClockOut",
+        "30": "KBGate",
+        "31": "KBVelocity",
+        "32": "KBCV",
+        "33": "Expression",
+        "34": "EuroR",
+        "35": "EuroL"
+      }
+    },
+    {
+      "id": "patch_DelaySync",
+      "name": "SYNC",
+      "module": "Routing",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 35,
+      "default": 0,
+      "increment": 1,
+      "unit": "index",
+      "scale": "linear",
+      "exponent": 1,
+      "normalizedDefault": 0.0,
+      "automation": true,
+      "persistence": [
+        "DAW",
+        "cables"
+      ],
+      "position": {
+        "id": "rear_-DelaySync",
+        "panel": "rear",
+        "x": 1233,
+        "y": 563,
+        "hitbox": {
+          "shape": "circle",
+          "width": 42,
+          "height": 42
+        }
+      },
+      "enum": {
+        "0": "Off",
+        "1": "Pitch",
+        "2": "Gate",
+        "3": "Velocity",
+        "4": "Wheel",
+        "5": "Pressure",
+        "6": "LFO",
+        "7": "Aux",
+        "8": "Noise",
+        "9": "VCO1",
+        "10": "VCO2",
+        "11": "VCO3",
+        "12": "VCO4",
+        "13": "Mixer",
+        "14": "FilterEG",
+        "15": "AmpEG",
+        "16": "FilterL",
+        "17": "FilterR",
+        "18": "DelayL",
+        "19": "DelayR",
+        "20": "Att1",
+        "21": "Att2",
+        "22": "Att3",
+        "23": "Hold",
+        "24": "AuxSquare",
+        "25": "End1",
+        "26": "End2",
+        "27": "Mult1",
+        "28": "Mult2",
+        "29": "ClockOut",
+        "30": "KBGate",
+        "31": "KBVelocity",
+        "32": "KBCV",
+        "33": "Expression",
+        "34": "EuroR",
+        "35": "EuroL"
+      }
+    }
+  ],
+  "domains": "Inclusive min/max. increment=0 means continuous. Enumerations use raw values. Null position means no dedicated panel control.",
+  "toNormalized": "((value-minimum)/(maximum-minimum))^exponent",
+  "fromNormalized": "minimum+(maximum-minimum)*normalized^(1/exponent), then snap to nearest allowed step",
+  "precedence": "For each input the first nonzero selector wins in order patch_, auxPatch_, rearPatch_. Native JSON uses cables instead of selector IDs."
+}
