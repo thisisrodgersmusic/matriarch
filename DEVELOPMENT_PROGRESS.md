@@ -19,3 +19,9 @@ Se reemplazó la interfaz de dos vistas por un único frontal con 49 teclas, rue
 Se ampliaron el motor a 28 fuentes y 46 destinos, la sincronización de los VCO y las opciones de modulación. Hay cuatro patrones de ocho pasos con grabación desde la pantalla, silencio, ligadura y repetición. El estado mantiene el orden de los parámetros originales y el rango de automatización de los cables mediante selectores auxiliares para las fuentes nuevas.
 
 La franja permite cambiar de banco y categoría, marcar favoritos y guardar sin abrir ventanas. Se añadieron doce sonidos independientes de los doce de fábrica y de Init. [Validación y medidas](VALIDATION_REPORT.md) recoge las pruebas ejecutadas, incluidas las de compatibilidad y gestos.
+
+## 0.2.0
+
+Se documentó el punto de partida en [la auditoría](Documentation/AUDIT.md). Se añadieron tolerancias por unidad, fluctuaciones independientes, nuevas rutas de ambos paneles y las mediciones del motor. Los dos bancos suman 256 sonidos y se exportan desde el mismo código que los reproduce. Los esquemas JSON se generan desde el codec y los mapas desde las definiciones del instrumento.
+
+Se integraron el navegador, las ruedas dinámicas, el ajuste de ángulos, el escalado y los controles de unidad. Se conservan los identificadores del host y se migran las selecciones anteriores. [Validación](VALIDATION_REPORT.md) recoge el fallo inicial de precisión, su corrección y las pruebas de cierre.

@@ -16,9 +16,13 @@ jobs:
           if ! ctest --output-on-failure; then
             while IFS=: read -r number test; do
               case "$test" in
-                components|modules|render|host|response|routing)
+                components|modules|render|host|response|routing|analog|exchange)
                   code=0
-                  "./$test" > "$RUNNER_TEMP/failed-test.log" 2>&1 || code=$?
+                  if [[ "$test" == exchange ]]; then
+                    ./export_presets "$RUNNER_TEMP/exchange"
+                  else
+                    "./$test"
+                  fi > "$RUNNER_TEMP/failed-test.log" 2>&1 || code=$?
                   details=$(tail -c 1000 "$RUNNER_TEMP/failed-test.log" | tr '\r\n' ' ')
                   echo "::error title=CTest $number ($test)::Repeat exit $code. $details"
                   ;;

@@ -1,8 +1,8 @@
-# Matriarch Lab 0.1.2
+# Matriarch Lab 0.2.0
 
 Sintetizador parafónico experimental en C++20 y JUCE 8.0.6. El panel se ha redibujado a partir de la fotografía frontal, sin logotipos ni marca de agua. El instrumento es independiente del fabricante. Quedan pendientes las mediciones contra una unidad física.
 
-![Editor con el programa Jump](Documentation/Panel.png)
+![Panel principal](Documentation/Panel.png)
 
 ## Tocar y editar
 
@@ -10,18 +10,19 @@ El panel, los presets y las 49 teclas comparten una vista. Conecta un teclado MI
 
 - Arrastra un mando arriba o abajo. Mayús permite ajustar con precisión y el doble clic recupera el valor inicial. El extremo derecho de la franja azul muestra el valor. Usa ⌘Z y ⇧⌘Z para deshacer y rehacer la última edición.
 - Opción o Alt da acceso a un segundo ajuste. Rate/Div controla la duración de la puerta, Pitch Amt la sensibilidad a la velocidad, Octave 1 la afinación del primer VCO, Noise la saturación y Main Volume la calidad de sobremuestreo.
-- En **Modular FM** el VCO2 alimenta el primer atenuador, cuya salida modula el tono del VCO1. Arrastra entre una salida y una entrada para conectar. Pulsa una entrada para retirar el cable. En los dos múltiplos la entrada está arriba a la izquierda. Con Opción o Alt, CV Out ofrece Wheel, Vel Out ofrece Pressure y VCF 1/2 Out ofrecen Delay L/R.
+- En **Modular FM** el VCO2 alimenta el primer atenuador, cuya salida modula el tono del VCO1. Arrastra entre una salida y una entrada para conectar. Pulsa una entrada para retirar el cable. En los dos múltiplos la entrada está arriba a la izquierda. **REAR** muestra las conexiones posteriores en el espacio del teclado. Arrastra una entrada ocupada hasta otra para mover el cable. Usa clic derecho para cambiar el color, **HIDE** para ocultarlos y **CLEAR** para desconectarlos.
 - **Paraphonic Chords** reparte las notas entre cuatro osciladores que comparten envolventes. Voice Mode selecciona uno, dos o cuatro grupos.
 - El selector Mode recorre teclado libre, arpegiador, secuenciador y grabación. La franja muestra KEYS, ARP, SEQ o REC al pulsarlo. En REC, toca ocho notas en pantalla, con el do central como referencia. Sequence elige uno de cuatro patrones. Rest introduce un silencio, Tie prolonga el gate y Ratchet repite el paso. Pulsa Mode para salir. Para escuchar **Acid Sequence** mantén una tecla o usa Play. Hold retiene las notas virtuales. Usa dos pulsaciones en Tap para el tempo o en Sync/Tap para el tiempo del delay.
 
 ## Presets en la franja azul
 
-**Fábrica** conserva Init y los doce presets originales. **Clásicos** contiene otras doce interpretaciones. Consulta las [referencias, decisiones de síntesis y sugerencias para tocarlas](Research/Sources/CLASSICS.md).
+**Fábrica** y **Clásicos** contienen 128 sonidos cada uno. **Init** queda aparte. Clásicos combina doce referencias musicales y didácticas con 116 estudios propios de síntesis. Consulta la [guía de escucha y fuentes](Research/Sources/BANKS.md).
 
-1. Pulsa el banco y usa las flechas junto a **Todos** para recorrer las categorías con sonidos. Las flechas junto al nombre cambian de preset. También puedes usar la rueda del ratón.
-2. Pulsa la estrella para añadir o quitar el sonido de **Favoritos**. Un asterisco junto al nombre indica cambios desde la carga.
-3. Pulsa **Guardar**, escribe el nombre en la misma franja, elige una categoría y pulsa **Confirmar** o Intro. Si ya existe, pulsa **Reemplazar** para confirmar. Escape o **Cancelar** conserva el sonido en edición. Tus archivos aparecen en **Propios**.
-4. En macOS los archivos se guardan en `~/Library/Matriarch Lab/Presets` y las estrellas en `~/Library/Matriarch Lab/Favorites`. Para importar un archivo compatible, copia el .mlab en Presets y vuelve a pulsar Propios. El proyecto del DAW guarda los parámetros, el patrón y los cables. La cola del delay y las fases instantáneas se reinician.
+1. Pulsa el nombre para abrir la [biblioteca](Documentation/Browser.png). Filtra por banco o categoría, escribe en el buscador y usa las flechas e Intro. Escape cierra el desplegable.
+2. La estrella guarda el sonido en **Favoritos**. Un asterisco indica cambios. **Guardar** crea un archivo propio. Si el nombre existe, confirma con **Reemplazar**. El navegador permite duplicar, renombrar y borrar archivos individuales editables.
+3. **Importar** acepta .matriarch y .matriarchbank. **Exportar banco** usa la lista filtrada. Puedes [generar sonidos con Python](Documentation/PRESET_FORMAT.md) y partir de los [ejemplos incluidos](Documentation/Examples). Las dos colecciones ya vienen integradas.
+4. En macOS se guardan los archivos en `~/Library/Matriarch Lab/Presets/`. User contiene sonidos propios, Imported los individuales importados y Banks los bancos importados. Los .mlab antiguos permanecen en la raíz. Los favoritos se guardan en `~/Library/Matriarch Lab/Favorites`.
+5. [Settings](Documentation/Settings.png) permite cambiar la escala del 50 al 200 %, la tolerancia, la deriva, el ruido y la unidad. Al cambiar de preset se mantienen la unidad y su calibración. **Restore reference** recupera las del sonido. El proyecto guarda también la vista y el [panel trasero](Documentation/Rear.png). Las fases instantáneas y las colas del delay no se guardan.
 
 ## Instalar en macOS
 

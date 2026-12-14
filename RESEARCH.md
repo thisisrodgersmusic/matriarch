@@ -1,3 +1,7 @@
+# Investigación para 0.2.0
+
+El [estudio analógico](Research/Analog.md) describe modelos, comparativas y pruebas de rendimiento. El [inventario de hardware](Research/Hardware.md) enlaza las fuentes consultadas y separa las convenciones de software de las mediciones físicas pendientes. La [investigación musical](Research/Sources/BANKS.md) identifica las referencias de los dos bancos.
+
 # Cuaderno de diseño previo al prototipo 0.1
 
 Fuente de partida única para atribuciones al aparato: especificación aportada, §§4–17. El manual de enero de 2023 y la ficha TL074 devolvieron 403. Research/Sources/links.txt es una lista de consultas pendientes. No se han inspeccionado placas, esquemas de servicio ni capturas físicas. Clasificamos incluso los identificados por terceros como REPORTED. Las referencias históricas orientan hipótesis.

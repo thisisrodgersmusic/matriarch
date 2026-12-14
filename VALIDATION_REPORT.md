@@ -1,6 +1,27 @@
-# Validación y calibración 0.1.2
+# Validación de 0.2.0
 
-Linux x86_64, GCC 14.2, Release con -O1. Seis pruebas CTest pasaron en build-cloud. Cada resultado describe el modelo actual. Ningún valor es una medición de hardware.
+En Linux x86_64, `bash Scripts/Build/verify.sh` compiló VST3 y Standalone. CTest pasó 8 de 8 en 33,43 s con GCC y -O1. La versión anterior tenía seis pruebas y 25 programas contando Init. La prueba de tonos `python3 Tests/Regression/tones.py` pasó y produjo 5,00035 y 10,00039.
+
+|Comprobación|Resultado|
+|---|---|
+|components, modules, response y routing|Pasaron las regresiones de componentes, frecuencias de muestreo, respuesta del ladder y rutas.|
+|analog|Se comprobaron afinación, formas de onda, mixer, filtros, ADSR, VCA, BBD y reproducibilidad. [Resultados numéricos y rendimiento](Research/Analog.md).|
+|render|257 nombres y firmas de audio distintas, energía positiva y salida finita y acotada. [Rangos por banco](Research/Sources/BANKS.md).|
+|host|Estado anterior y actual, archivos, favoritos y aislamiento de la unidad. El límite inicial de semillas perdió precisión en JUCE. Se redujo el intervalo a 1–4 194 305 y se repitió la prueba con valores consecutivos.|
+|exchange|Once archivos y tres bancos pasaron la ida y vuelta. Se rechazaron archivos malformados. También se validaron con jsonschema Draft 2020-12 y se ejecutó el ejemplo de la guía.|
+|pluginval 1.0.4|VST3 Linux, nivel 5, semilla 7351, sin GUI. Resultado SUCCESS.|
+|Editor|El modo gráfico de host ejecutó gestos y produjo las capturas siguientes. Se revisaron las cuatro posiciones de los cuatro VCO y la separación de las ruedas respecto de las etiquetas.|
+|Mapas|El generador en modo --check confirmó 111 ajustes de sonido, 235 parámetros del host, 90 tomas, 23 posiciones de onda y 49 desviaciones.|
+
+[50 %](Documentation/Panel856.png) · [100 %](Documentation/Panel.png) · [200 %](Documentation/Panel3424.png) · [Ondas](Documentation/Waveforms.png) · [Biblioteca](Documentation/Browser.png) · [Conexiones](Documentation/Rear.png) · [Ajustes](Documentation/Settings.png)
+
+[Estado de la compilación universal](BUILD_STATUS.md). Las mediciones se refieren al software. Quedan pendientes la comparación con un aparato físico y la prueba interactiva en Logic Pro.
+
+## Archivo histórico
+
+### Validación y calibración 0.1.2
+
+Linux x86_64, GCC 14.2, Release con -O1. Seis pruebas CTest pasaron en build-cloud. Cada resultado describe el modelo 0.1.2. Ningún valor es una medición de hardware.
 
 |Prueba|Resultado|
 |---|---|
