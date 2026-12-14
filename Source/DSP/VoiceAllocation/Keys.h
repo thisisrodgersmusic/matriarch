@@ -1,10 +1,12 @@
 #pragma once
 #include <algorithm>
 #include <array>
+#include <cstdint>
 namespace lab {
 struct Keys {
   std::array<int, 128> order{};
   std::array<bool, 128> down{};
+  std::array<uint32_t, 128> strike{};
   std::array<double, 128> velocity{};
   int size = 0, last = 60;
   bool pedal = false, trigger = false;
@@ -22,6 +24,7 @@ struct Keys {
     if (v > 0) {
       remove(n);
       trigger = true;
+      ++strike[n];
       velocity[n] = v;
       order[size++] = n;
     } else if (!pedal)
@@ -35,7 +38,8 @@ struct Keys {
       for (int i = 0; i < 128; i++)
         if (!down[i])
           remove(i);
-    if (size) last = order[size - 1];
+    if (size)
+      last = order[size - 1];
   }
   int pitch(int slot, int voices) const {
     if (!size)
