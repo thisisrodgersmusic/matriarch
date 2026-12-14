@@ -6,6 +6,10 @@ Prototipo experimental independiente en C++20 y JUCE 8.0.6. La referencia de dis
 
 ## Probar el instrumento
 
+La vista inicial reproduce Assets/Graphics/Panel.svg sin los dos rótulos comerciales. El teclado dibujado tiene 42 teclas. Arrastra verticalmente los mandos, usa Mayús para ajuste fino y doble clic para restablecer. La ventana negra superior abre presets. Clic derecho en el panel abre la vista avanzada con todos los parámetros y conexiones. Pulsa BACK para volver.
+
+El dibujo contiene funciones que el motor aún no ofrece, como sincronización de osciladores y grabación. Algunos mandos comparten parámetro (PWM, ruido y cantidad de envolvente). Cutoff 2 controla la separación. Las ruedas y los botones de transporte dibujados no actúan como controles independientes. Los indicadores del SVG son fijos y el valor se muestra durante el arrastre. Las instrucciones de colores de conectores y de secuenciador que siguen corresponden a la vista avanzada.
+
 Conecta un teclado MIDI o usa el teclado inferior. Baja el volumen del monitor antes de usar Drone, resonancia alta o realimentación. El preset Dark Drone suena sin pulsar una tecla. Init vuelve al punto de partida.
 
 - **Paraphonic Chords** distribuye notas entre cuatro VCO con envolventes comunes. Voices selecciona 1, 2 o 4 grupos.

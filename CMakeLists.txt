@@ -15,6 +15,9 @@ if(PLUGIN)
   juce_add_plugin(Matriarch COMPANY_NAME "Rodgers Music" BUNDLE_ID music.rodgers.matriarch
     PLUGIN_MANUFACTURER_CODE Rdgs PLUGIN_CODE Mtrc IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE
     FORMATS ${formats} PRODUCT_NAME "Matriarch Lab")
+  juce_add_binary_data(PanelArt SOURCES Assets/Graphics/Panel.png)
+  set_target_properties(PanelArt PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  target_link_libraries(Matriarch PRIVATE PanelArt)
   target_sources(Matriarch PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
   target_compile_definitions(Matriarch PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
   target_link_libraries(Matriarch PRIVATE juce::juce_audio_utils juce::juce_recommended_config_flags)

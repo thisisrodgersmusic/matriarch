@@ -7,3 +7,7 @@
 5. Panel vectorial, 64 parámetros de control, conexiones persistentes, 12 presets y teclado. Pendientes panel posterior, ruedas gráficas, deshacer y rehacer, ajustes globales y cotejo geométrico Classic.
 6. Análisis reproducible con tonos y banco sintético. No hay grabaciones del equipo. Ningún componente está clasificado como CALIBRATED.
 7. Binarios Linux y pruebas locales completados. Revisar BUILD_STATUS.md para los formatos Apple.
+
+## Panel suministrado
+
+Se conservaron las coordenadas originales de 1648 × 928 en Assets/Graphics/Panel.svg. Solo se retiraron los dos textos de marca. La imagen incrustada de 3296 × 1856 se genera con Inkscape para conservar tipografías y degradados entre plataformas. El editor anterior permanece como vista avanzada. El motor y los identificadores de estado no cambian.

@@ -26,3 +26,7 @@ python3 Simulation/Python/compare.py equipo.wav modelo.wav 440 --channel 0
 ```
 
 La comparación aplica ventana Hann, interpolación parabólica del pico y proyección sobre diez armónicos. El THD considera H2 a H10. No usar para acordes o barridos. Medir también impulsos, PWM, hard sync, FM, envolventes y decaimiento de repeticiones. Los objetivos de 1 cent, 0,5 dB de respuesta, 1 dB en armónicos y 3 % de duración no se han contrastado con un Matriarch.
+
+## Panel suministrado
+
+La comparación XML con el archivo recibido muestra únicamente dos nodos de texto eliminados. En Linux se ejecutaron las seis pruebas y build-cloud/host Documentation/Panel.png. La comprobación de captura verificó colores de referencia en la franja, el secuenciador y teclas blancas y negras a 824, 1236 y 1648 píxeles de ancho. No cubre cada gesto ni cada control.
