@@ -1,13 +1,13 @@
 {
   "format": "matriarchbank",
   "formatVersion": 1,
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "name": "Example Bank",
   "presets": [
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Init",
       "category": "Init",
       "author": "Matriarch Lab",
@@ -135,7 +135,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Analog Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -263,7 +263,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Classic Lead",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -391,7 +391,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Complex Modular",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -556,7 +556,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Paraphonic Sequence",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -684,7 +684,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Rear Patched Example",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -822,7 +822,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Front Rear Routing",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -996,7 +996,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Stereo BBD Atmosphere",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -1124,7 +1124,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Analog Drift Test",
       "category": "Init",
       "author": "Matriarch Lab",
@@ -1252,7 +1252,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Component Tolerance Test",
       "category": "Init",
       "author": "Matriarch Lab",
@@ -1380,7 +1380,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Deterministic Render Test",
       "category": "Sequence",
       "author": "Matriarch Lab",

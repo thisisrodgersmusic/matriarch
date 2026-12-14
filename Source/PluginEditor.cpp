@@ -101,6 +101,7 @@ class Face final : public Component,
   Processor &proc;
   ui::Browser browser;
   ui::Settings unitSettings{proc};
+  TextEditor tempoField;
   Image art = ImageCache::getFromMemory(BinaryData::Panel_png,
                                         BinaryData::Panel_pngSize);
   std::vector<Control> controls;
@@ -177,11 +178,11 @@ class Face final : public Component,
     }
     if (s != step) {
       step = s;
-      repaint(45, 119, 133, 258);
+      repaint(45, 163, 133, 258);
     }
     if (std::abs(signal - l) > .04f) {
       signal = l;
-      repaint(242, 168, 30, 26);
+      repaint(242, 212, 30, 26);
     }
   }
   void key(int n) {
@@ -230,7 +231,8 @@ class Face final : public Component,
     alternateCable = false;
     playing = false;
     key(-1);
-    browser.setReadout({});
+    if (!tempoField.isVisible())
+      browser.setReadout({});
     repaint();
   }
   void pad(const Control &c) {
@@ -299,6 +301,8 @@ class Face final : public Component,
     proc.set(c.key, value);
   }
   void show(const Control *c) {
+    if (tempoField.isVisible())
+      return;
     if (!c) {
       browser.setReadout({});
       return;
@@ -579,7 +583,7 @@ class Face final : public Component,
       g.drawText(c.output ? "OUT" : "IN", roundToInt(x) - 36, 508, 72, 19,
                  Justification::centred);
       // Reuse a high-resolution, unlabelled, front-panel jack on a dark module.
-      g.drawImage(art, roundToInt(x) - 23, roundToInt(y) - 23, 46, 46, 684, 94,
+      g.drawImage(art, roundToInt(x) - 23, roundToInt(y) - 23, 46, 46, 684, 182,
                   48, 44);
       if (c.output) {
         g.setColour(Colours::ivory);
@@ -747,7 +751,43 @@ public:
         } else
           ins[c.port] = &c;
       }
+    browser.setTopLeftPosition(int(root["presetStrip"]["x"]),
+                               int(root["presetStrip"]["y"]));
     addAndMakeVisible(browser);
+    addChildComponent(tempoField);
+    tempoField.setComponentID("tempoField");
+    tempoField.setInputRestrictions(8, "0123456789.,");
+    tempoField.setPopupMenuEnabled(false);
+    tempoField.setColour(TextEditor::focusedOutlineColourId,
+                         Colour(0xff49c7de));
+    tempoField.setJustification(Justification::centred);
+    tempoField.setFont(FontOptions(19.f, Font::bold));
+    tempoField.setColour(TextEditor::backgroundColourId, Colour(0xff102731));
+    tempoField.setColour(TextEditor::textColourId, Colour(0xffb9f2ff));
+    tempoField.setColour(TextEditor::highlightColourId, Colour(0xff176379));
+    tempoField.onEscapeKey = tempoField.onFocusLost = [this] {
+      tempoField.setVisible(false);
+      browser.setReadout({});
+    };
+    tempoField.onReturnKey = [this] {
+      if (!tempoField.isVisible())
+        return;
+      auto text = tempoField.getText().replaceCharacter(',', '.');
+      double bpm = text.getDoubleValue();
+      auto spec = lab::specs[lab::tempo];
+      if (text.indexOfChar('.') != text.lastIndexOfChar('.') ||
+          bpm < spec.low || bpm > spec.high) {
+        tempoField.selectAll();
+        browser.setReadout("Enter 30 to 300 BPM");
+        return;
+      }
+      if (float(bpm) != float(proc.patch().value[lab::tempo])) {
+        remember();
+        proc.set(lab::tempo, float(bpm));
+      }
+      tempoField.setVisible(false);
+      browser.setReadout({});
+    };
     browser.remember = [this] {
       remember();
       record = false;
@@ -803,6 +843,8 @@ public:
       }
   }
   void mouseMove(const MouseEvent &e) override {
+    if (tempoField.isVisible())
+      return;
     auto h = hit(e.position);
     auto p = proc.patch();
     int wire = h ? -1 : cableAt(e.position, p);
@@ -879,6 +921,21 @@ public:
     else if (c.type == "wheel")
       wheel(pt);
     else if (c.type == "knob" || c.type == "slider") {
+      if (c.key == lab::tempo && e.getNumberOfClicks() == 2 &&
+          !e.mods.isAltDown()) {
+        drag = nullptr;
+        tempoField.setBounds(roundToInt(c.p.x) - 54, roundToInt(c.p.y) - 17,
+                             108, 34);
+        tempoField.setText(String(patch.value[lab::tempo], 3)
+                               .trimCharactersAtEnd("0")
+                               .trimCharactersAtEnd("."),
+                           false);
+        tempoField.setVisible(true);
+        tempoField.toFront(true);
+        tempoField.selectAll();
+        browser.setReadout("BPM   Enter to apply   Esc to cancel");
+        return;
+      }
       remember();
       editing = e.mods.isAltDown() && c.alt >= 0 ? c.alt : c.key;
       active = proc.state.getParameter(Processor::id(editing));

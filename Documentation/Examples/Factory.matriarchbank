@@ -1,13 +1,13 @@
 {
   "format": "matriarchbank",
   "formatVersion": 1,
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "name": "Factory",
   "presets": [
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Analog Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -134,7 +134,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Saturated Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -261,7 +261,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Classic Analog Lead",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -388,7 +388,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Indie Dance Bass",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -515,7 +515,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Melodic Techno Lead",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -642,7 +642,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Acid Sequence",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -769,7 +769,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Analog Pluck",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -896,7 +896,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Paraphonic Chords",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -1023,7 +1023,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Stereo Pads",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -1150,7 +1150,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Dark Drone",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -1277,7 +1277,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Modular FM",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -1423,7 +1423,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "BBD Atmospheres",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -1550,7 +1550,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Molten Core",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -1677,7 +1677,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Crosswalk",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -1823,7 +1823,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Blue Rubber",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -1950,7 +1950,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Below Deck",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2077,7 +2077,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Circuit Funk",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2204,7 +2204,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Roundabout",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2331,7 +2331,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Short Fuse",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2477,7 +2477,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Night Freight",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2604,7 +2604,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Ink Tank",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2759,7 +2759,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Hydraulic",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2914,7 +2914,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Magma Slide",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3041,7 +3041,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Boot Print",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3168,7 +3168,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pylon",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3295,7 +3295,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Concrete Tide",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3422,7 +3422,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Undercurrent",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3568,7 +3568,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Brass Knuckle",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3723,7 +3723,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Coastline",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3850,7 +3850,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Soft Focus",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3977,7 +3977,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Canyon Call",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4104,7 +4104,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Fire Escape",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4231,7 +4231,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Overdrive",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4358,7 +4358,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Chrome Arrow",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4513,7 +4513,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Carbon Copy",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4659,7 +4659,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Lift Off",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4814,7 +4814,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Cobalt",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4941,7 +4941,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Heat Mirage",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -5068,7 +5068,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Skyline",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -5195,7 +5195,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Open Circuit",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -5350,7 +5350,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Transit Keys",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -5496,7 +5496,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Sugar Glass",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -5642,7 +5642,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Night School",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -5769,7 +5769,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Frosted Ivory",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -5924,7 +5924,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Stairwell",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -6051,7 +6051,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pink Arcade",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -6178,7 +6178,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Paper Lanterns",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -6333,7 +6333,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Parlor",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -6479,7 +6479,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Parade Route",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -6606,7 +6606,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Street Horns",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -6733,7 +6733,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tilt Shift",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -6860,7 +6860,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Copper Bell",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -6987,7 +6987,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Harbor Lights",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -7142,7 +7142,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Airship",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -7269,7 +7269,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Glass Trumpets",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -7396,7 +7396,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Fog Signal",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -7523,7 +7523,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Sun Dogs",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -7650,7 +7650,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Slow Current",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -7796,7 +7796,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "April Ice",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -7951,7 +7951,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Aerial",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -8097,7 +8097,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "First Snow",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -8252,7 +8252,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Velvet Screen",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -8407,7 +8407,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Swallowtail",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -8534,7 +8534,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Lantern Sky",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -8661,7 +8661,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Northern Rain",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -8816,7 +8816,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Ocean Glass",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -8943,7 +8943,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tide Pools",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -9070,7 +9070,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Magnetic Field",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -9225,7 +9225,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Raindrop",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -9371,7 +9371,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tack Wire",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -9526,7 +9526,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Paper Clip",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -9672,7 +9672,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Wicker",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -9799,7 +9799,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Wet Stone",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -9954,7 +9954,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pinwheel",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10109,7 +10109,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Amber Drop",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10236,7 +10236,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Birdsong",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10363,7 +10363,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Antiphon",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -10509,7 +10509,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Chalk Lines",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -10655,7 +10655,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Water Tower",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -10810,7 +10810,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Four Seasons",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -10937,7 +10937,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Glass Balcony",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -11083,7 +11083,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Double Loom",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -11210,7 +11210,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Two Rivers",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -11337,7 +11337,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Chorus Line",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -11492,7 +11492,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Train Yard",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -11619,7 +11619,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Lime Circuit",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -11765,7 +11765,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Underpass",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -11892,7 +11892,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Matchbox",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -12047,7 +12047,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Rooftop Run",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -12193,7 +12193,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tunnel Light",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -12348,7 +12348,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Radar Rain",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -12494,7 +12494,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Roller Rink",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -12621,7 +12621,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Neon Steps",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -12776,7 +12776,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Hourglass",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -12903,7 +12903,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Rooftop Birds",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -13030,7 +13030,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Turnstile",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -13185,7 +13185,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Copper Rain",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -13312,7 +13312,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pinball",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -13467,7 +13467,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Satellites",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -13613,7 +13613,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Mirror Chase",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -13740,7 +13740,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Distant Reef",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -13867,7 +13867,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Beacon",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -14013,7 +14013,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Granite",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -14140,7 +14140,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Coal Seam",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -14267,7 +14267,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Polar Night",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -14394,7 +14394,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Space Debris",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -14549,7 +14549,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Humming Wires",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -14704,7 +14704,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Salt Flats",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -14831,7 +14831,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Glass Impact",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -14986,7 +14986,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Static Bloom",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15113,7 +15113,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Bottle Rocket",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15268,7 +15268,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Game Over",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15395,7 +15395,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pulsar",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15550,7 +15550,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Transformer",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15705,7 +15705,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Green Laser",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15860,7 +15860,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "White Water",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15987,7 +15987,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Alloy",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -16133,7 +16133,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Cold Forge",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -16288,7 +16288,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Iron Filings",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -16443,7 +16443,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Hot Wire",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -16589,7 +16589,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Voice Box",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -16716,7 +16716,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Moth",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -16843,7 +16843,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Binary Cloud",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -16998,7 +16998,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Ramp Test",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -17125,7 +17125,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tunnel Choir",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -17280,7 +17280,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Heat Map",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -17426,7 +17426,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Soft Collision",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -17572,7 +17572,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Open Water",
       "category": "Experimental",
       "author": "Matriarch Lab",

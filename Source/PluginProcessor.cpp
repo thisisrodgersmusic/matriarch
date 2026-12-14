@@ -322,6 +322,10 @@ bool Processor::readPreset(const juce::File &file, bool restoreUnit) {
   applyPreset(p, file.getFileNameWithoutExtension(), restoreUnit);
   return true;
 }
+// MIDI has 8192 steps below center and 8191 above it. Reach both endpoints.
+static double normalizedBend(int value) {
+  return (value - 8192) / (value < 8192 ? 8192.0 : 8191.0);
+}
 void Processor::midi(const juce::MidiMessage &m) {
   if (m.isNoteOnOrOff())
     engine.keys.note(m.getNoteNumber(),
@@ -329,7 +333,7 @@ void Processor::midi(const juce::MidiMessage &m) {
   else if (m.isAllNotesOff() || m.isAllSoundOff())
     engine.keys = {};
   else if (m.isPitchWheel())
-    engine.bend = (m.getPitchWheelValue() - 8192) / 8192.;
+    engine.bend = normalizedBend(m.getPitchWheelValue());
   else if (m.isChannelPressure())
     engine.pressure = m.getChannelPressureValue() / 127.;
   else if (m.isControllerOfType(1))
@@ -355,7 +359,7 @@ void Processor::render(juce::AudioBuffer<T> &b, juce::MidiBuffer &m) {
     params.value[lab::dynamicSeed] = performanceSeed;
   if (auto value = pitchControl.request.exchange(Wheel::idle);
       value != Wheel::idle)
-    engine.bend = (value - 8192) / 8192.;
+    engine.bend = normalizedBend(value);
   if (auto value = modControl.request.exchange(Wheel::idle);
       value != Wheel::idle)
     engine.wheel = value / 127.;

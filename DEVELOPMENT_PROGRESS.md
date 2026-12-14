@@ -31,3 +31,7 @@ This version introduced the browser, dynamic wheels, corrected selector angles, 
 ## 0.2.1
 
 The preset browser, file dialogs, validation errors, patching instructions and project documentation now use English. Browser categories share the preset library's names. DSP, patch settings, parameter identifiers, preset schema and user files are unchanged. The 0.2.0 measurements still describe this engine.
+
+## 0.2.2
+
+Moved the preset strip above the modules. The generated control map and artwork move the front controls down 44 logical pixels. The keyboard and rear patch bay stay in place. Double-clicking ARP/SEQ Rate opens a numeric editor for the existing tempo parameter. Pitch bend uses the full 14-bit MIDI travel for ±12 semitones on all four oscillators. Existing pitch-bend performances recorded with the former ±2 range will have a wider pitch sweep. Preset values, parameter IDs and modulation wheel behavior are unchanged.

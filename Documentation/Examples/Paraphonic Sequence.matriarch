@@ -1,7 +1,7 @@
 {
   "format": "matriarch",
   "formatVersion": 1,
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "name": "Paraphonic Sequence",
   "category": "Sequence",
   "author": "Matriarch Lab",

@@ -1,4 +1,4 @@
-# Create and share sounds with Matriarch Lab 0.2.1
+# Create and share sounds with Matriarch Lab 0.2.2
 
 Start with [Init](Examples/Init.matriarch). You can also download [Factory](Examples/Factory.matriarchbank), [Classics](Examples/Classics.matriarchbank) or the [bank of eleven examples](Examples/Example%20Bank.matriarchbank). To transcribe a hardware patch diagram, see the [patchbook guide](../Research/Hardware.md). The instrument reads JSON data and never executes instructions from a file.
 
@@ -15,7 +15,7 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 p = read_json("Examples/Init.matriarch")
-p.update(pluginVersion="0.2.1", name="Pressure", category="Lead", author="Studio",
+p.update(pluginVersion="0.2.2", name="Pressure", category="Lead", author="Studio",
          description="Play with channel pressure", tags=["CV", "Lead"])
 p["parameters"].update(wave1=2, cutoff=680, atten1=0.42)
 p["cables"] = [
@@ -24,7 +24,7 @@ p["cables"] = [
     dict(id="to-Cut1", source="Att1", destination="Cut1",
          sourcePanel="front", destinationPanel="front", signal="CV/audio", color=6)
 ]
-b = dict(format="matriarchbank", formatVersion=1, pluginVersion="0.2.1",
+b = dict(format="matriarchbank", formatVersion=1, pluginVersion="0.2.2",
          name="Leads", presets=[p])
 for path, schema, data in [("Pressure.matriarch", "PRESET", p),
                            ("Leads.matriarchbank", "BANK", b)]:
@@ -42,7 +42,7 @@ Use UTF-8 JSON without a byte order mark. Include every field listed below, with
 | Shared field | Type and meaning |
 |---|---|
 | format | String `matriarch` for a preset up to 65,536 bytes or `matriarchbank` for a bank up to 32 MiB |
-| formatVersion | Integer 1. The format is unchanged in 0.2.1 |
+| formatVersion | Integer 1. The format is unchanged in 0.2.2 |
 | pluginVersion | String of 1–32 characters identifying the originating editor version |
 | name | Valid filename of 1–60 characters without leading or trailing whitespace, a leading period, control characters, slashes, backslashes or colons |
 

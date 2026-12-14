@@ -1,5 +1,5 @@
 {
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "generatedBy": "Scripts/Build/maps.py",
   "algorithmVersion": 1,
   "implementation": "Source/DSP/AnalogEngine/Unit.h and Engine.h",

@@ -63,7 +63,9 @@ function socket(){
 }
 // Coordinates in the supplied front photograph; crop the white margins.
 const width=1712, height=752, left=168, top=258
-const layout={width,height,controls:[]}
+// Swap the front module row and the 41 px preset strip, preserving the keybed.
+const frontShift=44
+const layout={width,height,presetStrip:{x:49,y:25},controls:[]}
 function target(type,x,y,name,r,extra={}){
  const radius=r+(type==='knob'?4:0)
  const tall=type==='slider'||type==='wheel'
@@ -72,7 +74,7 @@ function target(type,x,y,name,r,extra={}){
  const id=(panel==='rear'?'rear_':'')+(occurrence>1?name+'_'+occurrence:name)
  const parameter=['knob','slider','toggle'].includes(type)||['retrig','ping','sync'].includes(name) ? name :
    type==='jack'&&name.startsWith('-')?'patch_'+name.slice(1):null
- layout.controls.push({type,x:x-left,y:y-top,name,r,id,panel,parameter,z:type==='led'?2:1,
+ layout.controls.push({type,x:x-left,y:y-top+(panel==='front'?frontShift:0),name,r,id,panel,parameter,z:type==='led'?2:1,
    hitbox:{shape:tall||type==='pad'?'rect':'circle',width:radius*2,height:tall?152:radius*2},
    ...extra})
 }
@@ -176,7 +178,9 @@ for(const x of [1176,1544,1575,1656,1715])draw+=rect(x-17,265,34,10,2,'#131317')
 for(const x of [1243,1607,1757])draw+=rect(x-5,260,10,15,2,'body')
 draw+=rect(187,270,1675,739,22,'case')+rect(201,278,1644,723,9,'#141319')
 for(const x of [179,1835])draw+=rect(x,267,36,738,6,'end')+rect(x,267,36,738,6,'edge',.52)+rect(x,267,36,738,6,'grain')
-draw+=rect(215,640,1613,41,2,'strip')+line(218,642,1826,642,'#fff',.48,.7)
+const stripY=top+layout.presetStrip.y+1
+draw+=rect(215,stripY,1613,41,2,'strip')+line(218,stripY+2,1826,stripY+2,'#fff',.48,.7)
+draw+=`<g transform="translate(0 ${frontShift})">`
 panel(216,129,yellow,'ARP/SEQ')
 jack(236,316,'RATE / DIV IN','-Clock');jack(323,316,'CV OUT','+Pitch');jack(264,350,'VEL OUT','+Velocity');jack(298,350,'GATE OUT','+Gate')
 knob(274,401,21,'RATE / DIV','tempo',{alt:'gate'});led(281,441,'clock')
@@ -271,6 +275,7 @@ draw+=rect(1760,510,65,56,1,blue)
 ink=dark;text(1792,522,'PARAPHONY',10)
 toggle(1792,537,'VOICE MODE','voices','1      2      4')
 ink=cream;pad(1792,597,'#f83a31','MULTI TRIG','retrig')
+draw+=rect(218,287,1609,346,1,'grain',.65)+'</g>'
 // Thin keybed lip, profiled white keys and recessed black naturals.
 draw+=rect(212,685,1621,318,7,'#151517')+rect(215,690,189,302,5,'charcoal')
 draw+=rect(400,694,1428,307,6,'#110f13')
@@ -321,7 +326,7 @@ for(const [section,jacks] of rear){
  }
  xx+=24
 }
-draw+=rect(218,287,1609,346,1,'grain',.65)+rect(214,691,183,300,3,'grain',.65)
+draw+=rect(214,691,183,300,3,'grain',.65)
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${left} ${top} ${width} ${height}" width="${width}" height="${height}"><defs>${finish}</defs>${draw}</svg>`
 const path=join(dir,'plate.svg')
 writeFileSync(path,svg)

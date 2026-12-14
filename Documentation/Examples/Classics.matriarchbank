@@ -1,13 +1,13 @@
 {
   "format": "matriarchbank",
   "formatVersion": 1,
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "name": "Classics",
   "presets": [
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Flash Light",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -134,7 +134,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Chameleon",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -261,7 +261,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Jump",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -388,7 +388,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Blade Runner",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -543,7 +543,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Acid Tracks",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -670,7 +670,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Thriller",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -797,7 +797,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Take On Me",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -924,7 +924,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Everything in Its Right Place",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -1051,7 +1051,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "I Can't Go for That",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -1178,7 +1178,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Axel F",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -1305,7 +1305,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Popcorn",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -1432,7 +1432,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Reid Trumpet",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -1559,7 +1559,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Legato Sub",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -1686,7 +1686,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Priority Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -1813,7 +1813,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Portamento Funk",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -1940,7 +1940,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Last Note Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2086,7 +2086,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pulse Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2213,7 +2213,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Rubber Octaves",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2340,7 +2340,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Wah Funk",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2467,7 +2467,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Sweep Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2622,7 +2622,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Organ Pedals",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2749,7 +2749,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Double Stop",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -2876,7 +2876,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Deep Register",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3003,7 +3003,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Four Foot Bass",
       "category": "Bass",
       "author": "Matriarch Lab",
@@ -3149,7 +3149,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Prog Portamento",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3276,7 +3276,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Monosynth Solo",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3431,7 +3431,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Ribbon Lead",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3558,7 +3558,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Square Solo",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3685,7 +3685,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Theremin",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3812,7 +3812,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Singing Reed",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -3967,7 +3967,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Slide Trombone",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4094,7 +4094,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Steel Vibrato",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4221,7 +4221,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Electric Reed",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4367,7 +4367,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Fusion Lead",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4522,7 +4522,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Brass FM",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4677,7 +4677,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Glass Harmonics",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4823,7 +4823,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Muted Cornet",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -4950,7 +4950,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Orchestral Horn",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -5077,7 +5077,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Trumpet Section",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -5223,7 +5223,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tuba",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -5350,7 +5350,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Synth Fanfare",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -5496,7 +5496,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pulse Brass",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -5623,7 +5623,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Arena Horns",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -5750,7 +5750,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Resonant Brass",
       "category": "Brass",
       "author": "Matriarch Lab",
@@ -5905,7 +5905,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Chalumeau",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6032,7 +6032,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Bassoon",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6159,7 +6159,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Double Reed",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6286,7 +6286,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "English Horn",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6413,7 +6413,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pan Pipes",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6540,7 +6540,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Concert Flute",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6667,7 +6667,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Bamboo Breath",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6794,7 +6794,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Recorder",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -6921,7 +6921,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Vintage Ensemble",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -7067,7 +7067,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Orchestra Swell",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -7194,7 +7194,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "String Section",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -7349,7 +7349,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Mellow Strings",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -7476,7 +7476,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Solo Cello",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -7603,7 +7603,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Rosin",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -7730,7 +7730,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Fiddle",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -7857,7 +7857,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Double Bass",
       "category": "Lead",
       "author": "Matriarch Lab",
@@ -7984,7 +7984,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Parlor Piano",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -8130,7 +8130,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Honky Tonk",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -8276,7 +8276,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Stage Grand",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -8422,7 +8422,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Upright",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -8577,7 +8577,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Electric Tines",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -8732,7 +8732,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Worn Felt",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -8859,7 +8859,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Harpsichord",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -9014,7 +9014,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Octave Piano",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -9160,7 +9160,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Jazz Drawbars",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -9287,7 +9287,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Church Organ",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -9414,7 +9414,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Rock Organ",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -9541,7 +9541,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tremulant",
       "category": "Keys",
       "author": "Matriarch Lab",
@@ -9668,7 +9668,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Dual Saw Octaves",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -9795,7 +9795,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Double Manual",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -9941,7 +9941,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Two Reeds",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -10068,7 +10068,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Split Register",
       "category": "Paraphonic",
       "author": "Matriarch Lab",
@@ -10195,7 +10195,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Nylon Guitar",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10350,7 +10350,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Steel String",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10505,7 +10505,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pizzicato",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10651,7 +10651,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Mandolin",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10806,7 +10806,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tubular Bells",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -10952,7 +10952,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Temple Chime",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -11107,7 +11107,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Celesta",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -11253,7 +11253,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Handbells",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -11380,7 +11380,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "String Machine",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -11507,7 +11507,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "PWM Choir",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -11634,7 +11634,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Silk Strings",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -11761,7 +11761,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Low Ensemble",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -11888,7 +11888,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tape Orchestra",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -12043,7 +12043,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Analog Chorus",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -12189,7 +12189,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Echo Chamber",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -12335,7 +12335,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "String Halo",
       "category": "Pad",
       "author": "Matriarch Lab",
@@ -12481,7 +12481,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Boom Kick",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -12636,7 +12636,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Disco Kick",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -12791,7 +12791,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Click Kick",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -12946,7 +12946,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Electro Tom",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -13101,7 +13101,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Roll Snare",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -13228,7 +13228,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Wire Snare",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -13355,7 +13355,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Noise Burst",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -13482,7 +13482,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Brush Kit",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -13609,7 +13609,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Closed Hat",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -13736,7 +13736,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Open Hat",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -13863,7 +13863,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Ride Bell",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -14018,7 +14018,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Crash",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -14145,7 +14145,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Cowbell",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -14272,7 +14272,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tuned Claves",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -14399,7 +14399,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Agogo",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -14554,7 +14554,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Wood Block",
       "category": "Pluck",
       "author": "Matriarch Lab",
@@ -14700,7 +14700,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Kettle Drum",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -14855,7 +14855,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Floor Tom",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15010,7 +15010,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Low Gong",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15165,7 +15165,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Orchestra Hit",
       "category": "FX",
       "author": "Matriarch Lab",
@@ -15292,7 +15292,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Stepped Pulse",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -15447,7 +15447,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Random Filter",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -15602,7 +15602,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Modular Bells",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -15757,7 +15757,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Shifting Width",
       "category": "Sequence",
       "author": "Matriarch Lab",
@@ -15912,7 +15912,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Motorik",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -16039,7 +16039,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Clock Divider",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -16194,7 +16194,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Cathedral Arp",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -16340,7 +16340,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Disco Octaves",
       "category": "Arpeggio",
       "author": "Matriarch Lab",
@@ -16467,7 +16467,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Tambura",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -16594,7 +16594,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Pedal Pipe",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -16721,7 +16721,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Space Organ",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -16848,7 +16848,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Voltage Choir",
       "category": "Drone",
       "author": "Matriarch Lab",
@@ -16975,7 +16975,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Sci-Fi Scanner",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -17121,7 +17121,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Glass Marimba",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -17276,7 +17276,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Space Gong",
       "category": "Experimental",
       "author": "Matriarch Lab",
@@ -17431,7 +17431,7 @@
     {
       "format": "matriarch",
       "formatVersion": 1,
-      "pluginVersion": "0.2.1",
+      "pluginVersion": "0.2.2",
       "name": "Electric Kalimba",
       "category": "Experimental",
       "author": "Matriarch Lab",

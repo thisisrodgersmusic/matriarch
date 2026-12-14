@@ -61,6 +61,16 @@ bool oscillators() {
   e.keys.note(69, 1.);
   e.tick(p);
   REQUIRE(std::abs((e.osc[0].volts - prior) - 440. / sr) < 1e-10);
+  double center[4];
+  for (int i = 0; i < 4; ++i)
+    center[i] = e.osc[i].lastIncrement;
+  for (double bend : {-1., -.5, 0., .5, 1., 0.}) {
+    e.bend = bend;
+    e.tick(p);
+    for (int i = 0; i < 4; ++i)
+      REQUIRE(std::abs(e.osc[i].lastIncrement / center[i] - std::exp2(bend)) <
+              1e-10);
+  }
   e.keys.note(81, 1.);
   e.tick(p);
   REQUIRE(std::abs(e.osc[0].lastIncrement * sr - 880) < 1e-6);

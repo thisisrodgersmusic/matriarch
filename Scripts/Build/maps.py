@@ -154,7 +154,7 @@ labels['sequencer']=['1','2','3','4']
 actions = dict(rest='Rest at current step',tie='Toggle tie bit',ratchet='Toggle ratchet bit',
                hold='Latch on-screen keys',play='Toggle audition',tap='Tap tempo',
                delayTap='Tap delay time',rear='Toggle rear panel',hide='Hide cables',
-               clear='Clear cables',pitch='MIDI pitch bend',mod='MIDI CC1')
+               clear='Clear cables',pitch='MIDI pitch bend (+/-12 semitones)',mod='MIDI CC1')
 caption = dict(sync='SYNC ENABLE', topology='FILTER MODE')
 physical = {}
 for c in controls.values():

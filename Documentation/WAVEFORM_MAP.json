@@ -1,5 +1,5 @@
 {
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "generatedBy": "Scripts/Build/maps.py",
   "canvas": {
     "width": 1712,
@@ -19,7 +19,7 @@
       "clock": "9:16",
       "symbol": "sine",
       "symbolX": 189,
-      "symbolY": 233,
+      "symbolY": 277,
       "parameter": "lfoShape",
       "frame": null,
       "dsp": "sin(2*pi*phase)"
@@ -33,7 +33,7 @@
       "clock": "10:14",
       "symbol": "triangle",
       "symbolX": 193,
-      "symbolY": 218,
+      "symbolY": 262,
       "parameter": "lfoShape",
       "frame": null,
       "dsp": "1-4*abs(phase-0.5)"
@@ -47,7 +47,7 @@
       "clock": "11:07",
       "symbol": "rising",
       "symbolX": 203,
-      "symbolY": 207,
+      "symbolY": 251,
       "parameter": "lfoShape",
       "frame": null,
       "dsp": "2*phase-1"
@@ -61,7 +61,7 @@
       "clock": "12:00",
       "symbol": "falling",
       "symbolX": 218,
-      "symbolY": 203,
+      "symbolY": 247,
       "parameter": "lfoShape",
       "frame": null,
       "dsp": "1-2*phase"
@@ -75,7 +75,7 @@
       "clock": "12:53",
       "symbol": "square",
       "symbolX": 233,
-      "symbolY": 207,
+      "symbolY": 251,
       "parameter": "lfoShape",
       "frame": null,
       "dsp": "phase<0.5 ? 1 : -1"
@@ -89,7 +89,7 @@
       "clock": "1:46",
       "symbol": "steps",
       "symbolX": 243,
-      "symbolY": 218,
+      "symbolY": 262,
       "parameter": "lfoShape",
       "frame": null,
       "dsp": "floor(phase*8)/3.5-1"
@@ -103,7 +103,7 @@
       "clock": "2:44",
       "symbol": "sample",
       "symbolX": 247,
-      "symbolY": 233,
+      "symbolY": 277,
       "parameter": "lfoShape",
       "frame": null,
       "dsp": "hold one noise value per cycle"
@@ -117,7 +117,7 @@
       "clock": "10:44",
       "symbol": "triangle",
       "symbolX": 427,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave1",
       "frame": null,
       "dsp": "triangle BLAMP, pivot = 0.5 + symmetry"
@@ -131,7 +131,7 @@
       "clock": "11:34",
       "symbol": "rising",
       "symbolX": 443,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave1",
       "frame": null,
       "dsp": "2*phase-1, BLEP at wrap"
@@ -145,7 +145,7 @@
       "clock": "12:26",
       "symbol": "square",
       "symbolX": 459,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave1",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.50 + PWM, 0.05, 0.95)"
@@ -159,7 +159,7 @@
       "clock": "1:16",
       "symbol": "pulse",
       "symbolX": 475,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave1",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.15 + PWM, 0.05, 0.95)"
@@ -173,7 +173,7 @@
       "clock": "10:44",
       "symbol": "triangle",
       "symbolX": 500.5,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave2",
       "frame": null,
       "dsp": "triangle BLAMP, pivot = 0.5 + symmetry"
@@ -187,7 +187,7 @@
       "clock": "11:34",
       "symbol": "rising",
       "symbolX": 516.5,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave2",
       "frame": null,
       "dsp": "2*phase-1, BLEP at wrap"
@@ -201,7 +201,7 @@
       "clock": "12:26",
       "symbol": "square",
       "symbolX": 532.5,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave2",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.50 + PWM, 0.05, 0.95)"
@@ -215,7 +215,7 @@
       "clock": "1:16",
       "symbol": "pulse",
       "symbolX": 548.5,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave2",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.15 + PWM, 0.05, 0.95)"
@@ -229,7 +229,7 @@
       "clock": "10:44",
       "symbol": "triangle",
       "symbolX": 574,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave3",
       "frame": null,
       "dsp": "triangle BLAMP, pivot = 0.5 + symmetry"
@@ -243,7 +243,7 @@
       "clock": "11:34",
       "symbol": "rising",
       "symbolX": 590,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave3",
       "frame": null,
       "dsp": "2*phase-1, BLEP at wrap"
@@ -257,7 +257,7 @@
       "clock": "12:26",
       "symbol": "square",
       "symbolX": 606,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave3",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.50 + PWM, 0.05, 0.95)"
@@ -271,7 +271,7 @@
       "clock": "1:16",
       "symbol": "pulse",
       "symbolX": 622,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave3",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.15 + PWM, 0.05, 0.95)"
@@ -285,7 +285,7 @@
       "clock": "10:44",
       "symbol": "triangle",
       "symbolX": 647.5,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave4",
       "frame": null,
       "dsp": "triangle BLAMP, pivot = 0.5 + symmetry"
@@ -299,7 +299,7 @@
       "clock": "11:34",
       "symbol": "rising",
       "symbolX": 663.5,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave4",
       "frame": null,
       "dsp": "2*phase-1, BLEP at wrap"
@@ -313,7 +313,7 @@
       "clock": "12:26",
       "symbol": "square",
       "symbolX": 679.5,
-      "symbolY": 304.5,
+      "symbolY": 348.5,
       "parameter": "wave4",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.50 + PWM, 0.05, 0.95)"
@@ -327,7 +327,7 @@
       "clock": "1:16",
       "symbol": "pulse",
       "symbolX": 695.5,
-      "symbolY": 308.5,
+      "symbolY": 352.5,
       "parameter": "wave4",
       "frame": null,
       "dsp": "pulse BLEP, duty = clamp(0.15 + PWM, 0.05, 0.95)"

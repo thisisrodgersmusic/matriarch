@@ -1,5 +1,5 @@
 {
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "generatedBy": "Scripts/Build/maps.py",
   "canvas": {
     "width": 1712,
@@ -30,7 +30,7 @@
         "id": "mode",
         "panel": "front",
         "x": 76,
-        "y": 194,
+        "y": 238,
         "hitbox": {
           "shape": "circle",
           "width": 28,
@@ -65,7 +65,7 @@
         "id": "tempo",
         "panel": "front",
         "x": 106,
-        "y": 143,
+        "y": 187,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -95,7 +95,7 @@
         "id": "tempo",
         "panel": "front",
         "x": 106,
-        "y": 143,
+        "y": 187,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -126,7 +126,7 @@
         "id": "voices",
         "panel": "front",
         "x": 1624,
-        "y": 279,
+        "y": 323,
         "hitbox": {
           "shape": "circle",
           "width": 28,
@@ -191,7 +191,7 @@
         "id": "retrig",
         "panel": "front",
         "x": 1624,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "rect",
           "width": 38,
@@ -225,7 +225,7 @@
         "id": "rate",
         "panel": "front",
         "x": 253,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -255,7 +255,7 @@
         "id": "vibrato",
         "panel": "front",
         "x": 290,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -285,7 +285,7 @@
         "id": "wave1",
         "panel": "front",
         "x": 451,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -321,7 +321,7 @@
         "id": "oct1",
         "panel": "front",
         "x": 451,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -358,7 +358,7 @@
         "id": "oct1",
         "panel": "front",
         "x": 451,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -389,7 +389,7 @@
         "id": "level1",
         "panel": "front",
         "x": 747,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -419,7 +419,7 @@
         "id": "wave2",
         "panel": "front",
         "x": 524.5,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -455,7 +455,7 @@
         "id": "oct2",
         "panel": "front",
         "x": 524.5,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -492,7 +492,7 @@
         "id": "tune2",
         "panel": "front",
         "x": 524.5,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -522,7 +522,7 @@
         "id": "level2",
         "panel": "front",
         "x": 819,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -552,7 +552,7 @@
         "id": "wave3",
         "panel": "front",
         "x": 598,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -588,7 +588,7 @@
         "id": "oct3",
         "panel": "front",
         "x": 598,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -625,7 +625,7 @@
         "id": "tune3",
         "panel": "front",
         "x": 598,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -655,7 +655,7 @@
         "id": "level3",
         "panel": "front",
         "x": 747,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -685,7 +685,7 @@
         "id": "wave4",
         "panel": "front",
         "x": 671.5,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -721,7 +721,7 @@
         "id": "oct4",
         "panel": "front",
         "x": 671.5,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -758,7 +758,7 @@
         "id": "tune4",
         "panel": "front",
         "x": 671.5,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -788,7 +788,7 @@
         "id": "level4",
         "panel": "front",
         "x": 819,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -818,7 +818,7 @@
         "id": "noise",
         "panel": "front",
         "x": 783,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -848,7 +848,7 @@
         "id": "noise",
         "panel": "front",
         "x": 783,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -879,7 +879,7 @@
         "id": "atten1",
         "panel": "front",
         "x": 371,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -909,7 +909,7 @@
         "id": "atten2",
         "panel": "front",
         "x": 371,
-        "y": 280,
+        "y": 324,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -939,7 +939,7 @@
         "id": "atten3",
         "panel": "front",
         "x": 1103,
-        "y": 144,
+        "y": 188,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -969,7 +969,7 @@
         "id": "modDepth",
         "panel": "front",
         "x": 218,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -999,7 +999,7 @@
         "id": "pwm",
         "panel": "front",
         "x": 290,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1029,7 +1029,7 @@
         "id": "auxRate",
         "panel": "front",
         "x": 1103,
-        "y": 280,
+        "y": 324,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1059,7 +1059,7 @@
         "id": "cutoff",
         "panel": "front",
         "x": 959,
-        "y": 152,
+        "y": 196,
         "hitbox": {
           "shape": "circle",
           "width": 64,
@@ -1089,7 +1089,7 @@
         "id": "res1",
         "panel": "front",
         "x": 893,
-        "y": 194,
+        "y": 238,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1119,7 +1119,7 @@
         "id": "res2",
         "panel": "front",
         "x": 1025,
-        "y": 194,
+        "y": 238,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1149,7 +1149,7 @@
         "id": "spacing",
         "panel": "front",
         "x": 893,
-        "y": 280,
+        "y": 324,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1179,7 +1179,7 @@
         "id": "topology",
         "panel": "front",
         "x": 959,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 28,
@@ -1214,7 +1214,7 @@
         "id": "contour",
         "panel": "front",
         "x": 1025,
-        "y": 280,
+        "y": 324,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1244,7 +1244,7 @@
         "id": "tracking",
         "panel": "front",
         "x": 959,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1274,7 +1274,7 @@
         "id": "vibrato",
         "panel": "front",
         "x": 290,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1305,7 +1305,7 @@
         "id": "fAttack",
         "panel": "front",
         "x": 1179,
-        "y": 143,
+        "y": 187,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1335,7 +1335,7 @@
         "id": "fDecay",
         "panel": "front",
         "x": 1179,
-        "y": 242,
+        "y": 286,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1365,7 +1365,7 @@
         "id": "fSustain",
         "panel": "front",
         "x": 1251,
-        "y": 229,
+        "y": 273,
         "hitbox": {
           "shape": "rect",
           "width": 58,
@@ -1395,7 +1395,7 @@
         "id": "fRelease",
         "panel": "front",
         "x": 1179,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1425,7 +1425,7 @@
         "id": "aAttack",
         "panel": "front",
         "x": 1323,
-        "y": 143,
+        "y": 187,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1455,7 +1455,7 @@
         "id": "aDecay",
         "panel": "front",
         "x": 1323,
-        "y": 242,
+        "y": 286,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1485,7 +1485,7 @@
         "id": "aSustain",
         "panel": "front",
         "x": 1395,
-        "y": 229,
+        "y": 273,
         "hitbox": {
           "shape": "rect",
           "width": 58,
@@ -1515,7 +1515,7 @@
         "id": "aRelease",
         "panel": "front",
         "x": 1323,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1545,7 +1545,7 @@
         "id": "time",
         "panel": "front",
         "x": 1509,
-        "y": 143,
+        "y": 187,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1575,7 +1575,7 @@
         "id": "feedback",
         "panel": "front",
         "x": 1545,
-        "y": 210,
+        "y": 254,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1605,7 +1605,7 @@
         "id": "mix",
         "panel": "front",
         "x": 1509,
-        "y": 280,
+        "y": 324,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1635,7 +1635,7 @@
         "id": "spread",
         "panel": "front",
         "x": 1472,
-        "y": 210,
+        "y": 254,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -1665,7 +1665,7 @@
         "id": "ping",
         "panel": "front",
         "x": 1526,
-        "y": 339,
+        "y": 383,
         "hitbox": {
           "shape": "rect",
           "width": 38,
@@ -1699,7 +1699,7 @@
         "id": "ampMode",
         "panel": "front",
         "x": 1624,
-        "y": 211,
+        "y": 255,
         "hitbox": {
           "shape": "circle",
           "width": 28,
@@ -1734,7 +1734,7 @@
         "id": "volume",
         "panel": "front",
         "x": 1624,
-        "y": 143,
+        "y": 187,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1764,7 +1764,7 @@
         "id": "volume",
         "panel": "front",
         "x": 1624,
-        "y": 143,
+        "y": 187,
         "hitbox": {
           "shape": "circle",
           "width": 50,
@@ -1968,7 +1968,7 @@
         "id": "direction",
         "panel": "front",
         "x": 76,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 28,
@@ -2003,7 +2003,7 @@
         "id": "arpOct",
         "panel": "front",
         "x": 76,
-        "y": 281,
+        "y": 325,
         "hitbox": {
           "shape": "circle",
           "width": 28,
@@ -2038,7 +2038,7 @@
         "id": "sequencer",
         "panel": "front",
         "x": 149,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -2074,7 +2074,7 @@
         "id": "lfoShape",
         "panel": "front",
         "x": 218,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "circle",
           "width": 48,
@@ -2113,7 +2113,7 @@
         "id": "pitchAssign",
         "panel": "front",
         "x": 257,
-        "y": 282,
+        "y": 326,
         "hitbox": {
           "shape": "circle",
           "width": 28,
@@ -2148,7 +2148,7 @@
         "id": "sync",
         "panel": "front",
         "x": 451,
-        "y": 237,
+        "y": 281,
         "hitbox": {
           "shape": "rect",
           "width": 38,
@@ -3051,7 +3051,7 @@
         "id": "-Pitch1",
         "panel": "front",
         "x": 434,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3106,7 +3106,7 @@
         "id": "-Pitch1",
         "panel": "front",
         "x": 434,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3145,7 +3145,7 @@
         "id": "-Pitch1",
         "panel": "front",
         "x": 434,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3185,7 +3185,7 @@
         "id": "-Pitch2",
         "panel": "front",
         "x": 507.5,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3240,7 +3240,7 @@
         "id": "-Pitch2",
         "panel": "front",
         "x": 507.5,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3279,7 +3279,7 @@
         "id": "-Pitch2",
         "panel": "front",
         "x": 507.5,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3319,7 +3319,7 @@
         "id": "-Pitch3",
         "panel": "front",
         "x": 581,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3374,7 +3374,7 @@
         "id": "-Pitch3",
         "panel": "front",
         "x": 581,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3413,7 +3413,7 @@
         "id": "-Pitch3",
         "panel": "front",
         "x": 581,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3453,7 +3453,7 @@
         "id": "-Pitch4",
         "panel": "front",
         "x": 654.5,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3508,7 +3508,7 @@
         "id": "-Pitch4",
         "panel": "front",
         "x": 654.5,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3547,7 +3547,7 @@
         "id": "-Pitch4",
         "panel": "front",
         "x": 654.5,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3587,7 +3587,7 @@
         "id": "-PWM1",
         "panel": "front",
         "x": 434,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3642,7 +3642,7 @@
         "id": "-PWM1",
         "panel": "front",
         "x": 434,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3681,7 +3681,7 @@
         "id": "-PWM1",
         "panel": "front",
         "x": 434,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3721,7 +3721,7 @@
         "id": "-PWM2",
         "panel": "front",
         "x": 507.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3776,7 +3776,7 @@
         "id": "-PWM2",
         "panel": "front",
         "x": 507.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3815,7 +3815,7 @@
         "id": "-PWM2",
         "panel": "front",
         "x": 507.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3855,7 +3855,7 @@
         "id": "-PWM3",
         "panel": "front",
         "x": 581,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3910,7 +3910,7 @@
         "id": "-PWM3",
         "panel": "front",
         "x": 581,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3949,7 +3949,7 @@
         "id": "-PWM3",
         "panel": "front",
         "x": 581,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -3989,7 +3989,7 @@
         "id": "-PWM4",
         "panel": "front",
         "x": 654.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4044,7 +4044,7 @@
         "id": "-PWM4",
         "panel": "front",
         "x": 654.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4083,7 +4083,7 @@
         "id": "-PWM4",
         "panel": "front",
         "x": 654.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4123,7 +4123,7 @@
         "id": "-Mix1",
         "panel": "front",
         "x": 766,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4178,7 +4178,7 @@
         "id": "-Mix1",
         "panel": "front",
         "x": 766,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4217,7 +4217,7 @@
         "id": "-Mix1",
         "panel": "front",
         "x": 766,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4257,7 +4257,7 @@
         "id": "-Mix2",
         "panel": "front",
         "x": 800,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4312,7 +4312,7 @@
         "id": "-Mix2",
         "panel": "front",
         "x": 800,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4351,7 +4351,7 @@
         "id": "-Mix2",
         "panel": "front",
         "x": 800,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4391,7 +4391,7 @@
         "id": "-Mix3",
         "panel": "front",
         "x": 766,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4446,7 +4446,7 @@
         "id": "-Mix3",
         "panel": "front",
         "x": 766,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4485,7 +4485,7 @@
         "id": "-Mix3",
         "panel": "front",
         "x": 766,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4525,7 +4525,7 @@
         "id": "-Mix4",
         "panel": "front",
         "x": 800,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4580,7 +4580,7 @@
         "id": "-Mix4",
         "panel": "front",
         "x": 800,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4619,7 +4619,7 @@
         "id": "-Mix4",
         "panel": "front",
         "x": 800,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4659,7 +4659,7 @@
         "id": "-FilterIn",
         "panel": "front",
         "x": 880,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4714,7 +4714,7 @@
         "id": "-FilterIn",
         "panel": "front",
         "x": 880,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4753,7 +4753,7 @@
         "id": "-FilterIn",
         "panel": "front",
         "x": 880,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4793,7 +4793,7 @@
         "id": "-Cut1",
         "panel": "front",
         "x": 906,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4848,7 +4848,7 @@
         "id": "-Cut1",
         "panel": "front",
         "x": 906,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4887,7 +4887,7 @@
         "id": "-Cut1",
         "panel": "front",
         "x": 906,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4927,7 +4927,7 @@
         "id": "-Cut2",
         "panel": "front",
         "x": 959,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -4982,7 +4982,7 @@
         "id": "-Cut2",
         "panel": "front",
         "x": 959,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5021,7 +5021,7 @@
         "id": "-Cut2",
         "panel": "front",
         "x": 959,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5061,7 +5061,7 @@
         "id": "-Amp1",
         "panel": "front",
         "x": 1608,
-        "y": 89,
+        "y": 133,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5116,7 +5116,7 @@
         "id": "-Amp1",
         "panel": "front",
         "x": 1608,
-        "y": 89,
+        "y": 133,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5155,7 +5155,7 @@
         "id": "-Amp1",
         "panel": "front",
         "x": 1608,
-        "y": 89,
+        "y": 133,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5195,7 +5195,7 @@
         "id": "-Amp2",
         "panel": "front",
         "x": 1642,
-        "y": 89,
+        "y": 133,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5250,7 +5250,7 @@
         "id": "-Amp2",
         "panel": "front",
         "x": 1642,
-        "y": 89,
+        "y": 133,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5289,7 +5289,7 @@
         "id": "-Amp2",
         "panel": "front",
         "x": 1642,
-        "y": 89,
+        "y": 133,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5329,7 +5329,7 @@
         "id": "-Delay1",
         "panel": "front",
         "x": 1492,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5384,7 +5384,7 @@
         "id": "-Delay1",
         "panel": "front",
         "x": 1492,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5423,7 +5423,7 @@
         "id": "-Delay1",
         "panel": "front",
         "x": 1492,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5463,7 +5463,7 @@
         "id": "-Delay2",
         "panel": "front",
         "x": 1527,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5518,7 +5518,7 @@
         "id": "-Delay2",
         "panel": "front",
         "x": 1527,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5557,7 +5557,7 @@
         "id": "-Delay2",
         "panel": "front",
         "x": 1527,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5597,7 +5597,7 @@
         "id": "-AttIn1",
         "panel": "front",
         "x": 354,
-        "y": 190,
+        "y": 234,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5652,7 +5652,7 @@
         "id": "-AttIn1",
         "panel": "front",
         "x": 354,
-        "y": 190,
+        "y": 234,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5691,7 +5691,7 @@
         "id": "-AttIn1",
         "panel": "front",
         "x": 354,
-        "y": 190,
+        "y": 234,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5731,7 +5731,7 @@
         "id": "-AttIn2",
         "panel": "front",
         "x": 354,
-        "y": 326,
+        "y": 370,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5786,7 +5786,7 @@
         "id": "-AttIn2",
         "panel": "front",
         "x": 354,
-        "y": 326,
+        "y": 370,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5825,7 +5825,7 @@
         "id": "-AttIn2",
         "panel": "front",
         "x": 354,
-        "y": 326,
+        "y": 370,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5865,7 +5865,7 @@
         "id": "-AttIn3",
         "panel": "front",
         "x": 1086,
-        "y": 190,
+        "y": 234,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5920,7 +5920,7 @@
         "id": "-AttIn3",
         "panel": "front",
         "x": 1086,
-        "y": 190,
+        "y": 234,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5959,7 +5959,7 @@
         "id": "-AttIn3",
         "panel": "front",
         "x": 1086,
-        "y": 190,
+        "y": 234,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -5999,7 +5999,7 @@
         "id": "-AttCV1",
         "panel": "front",
         "x": 371,
-        "y": 221,
+        "y": 265,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6054,7 +6054,7 @@
         "id": "-AttCV1",
         "panel": "front",
         "x": 371,
-        "y": 221,
+        "y": 265,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6093,7 +6093,7 @@
         "id": "-AttCV1",
         "panel": "front",
         "x": 371,
-        "y": 221,
+        "y": 265,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6133,7 +6133,7 @@
         "id": "-AttCV2",
         "panel": "front",
         "x": 371,
-        "y": 357,
+        "y": 401,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6188,7 +6188,7 @@
         "id": "-AttCV2",
         "panel": "front",
         "x": 371,
-        "y": 357,
+        "y": 401,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6227,7 +6227,7 @@
         "id": "-AttCV2",
         "panel": "front",
         "x": 371,
-        "y": 357,
+        "y": 401,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6267,7 +6267,7 @@
         "id": "-AttCV3",
         "panel": "front",
         "x": 1103,
-        "y": 221,
+        "y": 265,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6322,7 +6322,7 @@
         "id": "-AttCV3",
         "panel": "front",
         "x": 1103,
-        "y": 221,
+        "y": 265,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6361,7 +6361,7 @@
         "id": "-AttCV3",
         "panel": "front",
         "x": 1103,
-        "y": 221,
+        "y": 265,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6401,7 +6401,7 @@
         "id": "-FGate",
         "panel": "front",
         "x": 1179,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6456,7 +6456,7 @@
         "id": "-FGate",
         "panel": "front",
         "x": 1179,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6495,7 +6495,7 @@
         "id": "-FGate",
         "panel": "front",
         "x": 1179,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6535,7 +6535,7 @@
         "id": "-AGate",
         "panel": "front",
         "x": 1323,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6590,7 +6590,7 @@
         "id": "-AGate",
         "panel": "front",
         "x": 1323,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6629,7 +6629,7 @@
         "id": "-AGate",
         "panel": "front",
         "x": 1323,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6669,7 +6669,7 @@
         "id": "-Clock",
         "panel": "front",
         "x": 68,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6730,7 +6730,7 @@
         "id": "-Clock",
         "panel": "front",
         "x": 68,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6770,7 +6770,7 @@
         "id": "-Rate",
         "panel": "front",
         "x": 227,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6831,7 +6831,7 @@
         "id": "-Rate",
         "panel": "front",
         "x": 227,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6871,7 +6871,7 @@
         "id": "-Sync",
         "panel": "front",
         "x": 202,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6932,7 +6932,7 @@
         "id": "-Sync",
         "panel": "front",
         "x": 202,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -6972,7 +6972,7 @@
         "id": "-FM1",
         "panel": "front",
         "x": 468,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7033,7 +7033,7 @@
         "id": "-FM1",
         "panel": "front",
         "x": 468,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7073,7 +7073,7 @@
         "id": "-FM2",
         "panel": "front",
         "x": 541.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7134,7 +7134,7 @@
         "id": "-FM2",
         "panel": "front",
         "x": 541.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7174,7 +7174,7 @@
         "id": "-FM3",
         "panel": "front",
         "x": 615,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7235,7 +7235,7 @@
         "id": "-FM3",
         "panel": "front",
         "x": 615,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7275,7 +7275,7 @@
         "id": "-FM4",
         "panel": "front",
         "x": 688.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7336,7 +7336,7 @@
         "id": "-FM4",
         "panel": "front",
         "x": 688.5,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7376,7 +7376,7 @@
         "id": "-Noise",
         "panel": "front",
         "x": 735,
-        "y": 76,
+        "y": 120,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7437,7 +7437,7 @@
         "id": "-Noise",
         "panel": "front",
         "x": 735,
-        "y": 76,
+        "y": 120,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7477,7 +7477,7 @@
         "id": "-Filter2",
         "panel": "front",
         "x": 933,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7538,7 +7538,7 @@
         "id": "-Filter2",
         "panel": "front",
         "x": 933,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7578,7 +7578,7 @@
         "id": "-EnvAmt",
         "panel": "front",
         "x": 1013,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7639,7 +7639,7 @@
         "id": "-EnvAmt",
         "panel": "front",
         "x": 1013,
-        "y": 92,
+        "y": 136,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7679,7 +7679,7 @@
         "id": "-AuxRate",
         "panel": "front",
         "x": 1086,
-        "y": 324,
+        "y": 368,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7740,7 +7740,7 @@
         "id": "-AuxRate",
         "panel": "front",
         "x": 1086,
-        "y": 324,
+        "y": 368,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7780,7 +7780,7 @@
         "id": "-DelayFB",
         "panel": "front",
         "x": 1459,
-        "y": 73,
+        "y": 117,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7841,7 +7841,7 @@
         "id": "-DelayFB",
         "panel": "front",
         "x": 1459,
-        "y": 73,
+        "y": 117,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7881,7 +7881,7 @@
         "id": "-DelayMix",
         "panel": "front",
         "x": 1560,
-        "y": 73,
+        "y": 117,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7942,7 +7942,7 @@
         "id": "-DelayMix",
         "panel": "front",
         "x": 1560,
-        "y": 73,
+        "y": 117,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -7982,7 +7982,7 @@
         "id": "-Time1",
         "panel": "front",
         "x": 1492,
-        "y": 90,
+        "y": 134,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8043,7 +8043,7 @@
         "id": "-Time1",
         "panel": "front",
         "x": 1492,
-        "y": 90,
+        "y": 134,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8083,7 +8083,7 @@
         "id": "-Time2",
         "panel": "front",
         "x": 1527,
-        "y": 90,
+        "y": 134,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8144,7 +8144,7 @@
         "id": "-Time2",
         "panel": "front",
         "x": 1527,
-        "y": 90,
+        "y": 134,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8184,7 +8184,7 @@
         "id": "-Vca1",
         "panel": "front",
         "x": 1608,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8245,7 +8245,7 @@
         "id": "-Vca1",
         "panel": "front",
         "x": 1608,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8285,7 +8285,7 @@
         "id": "-Vca2",
         "panel": "front",
         "x": 1642,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8346,7 +8346,7 @@
         "id": "-Vca2",
         "panel": "front",
         "x": 1642,
-        "y": 55,
+        "y": 99,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8386,7 +8386,7 @@
         "id": "-Mult1",
         "panel": "front",
         "x": 354,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8447,7 +8447,7 @@
         "id": "-Mult1",
         "panel": "front",
         "x": 354,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8487,7 +8487,7 @@
         "id": "-Mult2",
         "panel": "front",
         "x": 1086,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,
@@ -8548,7 +8548,7 @@
         "id": "-Mult2",
         "panel": "front",
         "x": 1086,
-        "y": 58,
+        "y": 102,
         "hitbox": {
           "shape": "circle",
           "width": 24,

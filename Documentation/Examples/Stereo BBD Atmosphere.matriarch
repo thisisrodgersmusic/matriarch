@@ -1,7 +1,7 @@
 {
   "format": "matriarch",
   "formatVersion": 1,
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "name": "Stereo BBD Atmosphere",
   "category": "FX",
   "author": "Matriarch Lab",

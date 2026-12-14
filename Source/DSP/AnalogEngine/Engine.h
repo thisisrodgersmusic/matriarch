@@ -231,7 +231,7 @@ struct Engine {
       int j = wave1 + 4 * i;
       int n = v[mode] == 1 && keys.size ? keys.order[index]
                                         : keys.pitch(i, 1 << int(v[voices]));
-      double note = n + offset + bend * 2;
+      double note = n + offset + bend * 12;
       if (init || v[glide] == 0)
         pitch[i].v = note;
       else

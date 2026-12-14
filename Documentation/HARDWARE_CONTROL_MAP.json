@@ -1,5 +1,5 @@
 {
-  "pluginVersion": "0.2.1",
+  "pluginVersion": "0.2.2",
   "generatedBy": "Scripts/Build/maps.py",
   "canvas": {
     "width": 1712,
@@ -13,7 +13,7 @@
       "id": "-Clock",
       "panel": "front",
       "x": 68,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -28,7 +28,7 @@
       "id": "+Pitch",
       "panel": "front",
       "x": 155,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -43,7 +43,7 @@
       "id": "+Velocity",
       "panel": "front",
       "x": 96,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -58,7 +58,7 @@
       "id": "+Gate",
       "panel": "front",
       "x": 130,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -73,7 +73,7 @@
       "id": "tempo",
       "panel": "front",
       "x": 106,
-      "y": 143,
+      "y": 187,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -210,7 +210,7 @@
       "id": "mode",
       "panel": "front",
       "x": 76,
-      "y": 194,
+      "y": 238,
       "hitbox": {
         "shape": "circle",
         "width": 28,
@@ -239,7 +239,7 @@
       "id": "direction",
       "panel": "front",
       "x": 76,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 28,
@@ -267,7 +267,7 @@
       "id": "arpOct",
       "panel": "front",
       "x": 76,
-      "y": 281,
+      "y": 325,
       "hitbox": {
         "shape": "circle",
         "width": 28,
@@ -295,7 +295,7 @@
       "id": "sequencer",
       "panel": "front",
       "x": 149,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -317,7 +317,7 @@
             "clock": "10:19",
             "symbol": "1",
             "symbolX": 126,
-            "symbolY": 218
+            "symbolY": 262
           },
           {
             "enumValue": 2,
@@ -328,7 +328,7 @@
             "clock": "11:29",
             "symbol": "2",
             "symbolX": 141,
-            "symbolY": 208.48583008251833
+            "symbolY": 252.48583008251833
           },
           {
             "enumValue": 3,
@@ -339,7 +339,7 @@
             "clock": "12:28",
             "symbol": "3",
             "symbolX": 156,
-            "symbolY": 208.44963958209826
+            "symbolY": 252.44963958209826
           },
           {
             "enumValue": 4,
@@ -350,7 +350,7 @@
             "clock": "1:38",
             "symbol": "4",
             "symbolX": 171,
-            "symbolY": 217.92748133582904
+            "symbolY": 261.92748133582904
           }
         ]
       }
@@ -359,7 +359,7 @@
       "id": "rest",
       "panel": "front",
       "x": 80,
-      "y": 340,
+      "y": 384,
       "hitbox": {
         "shape": "rect",
         "width": 38,
@@ -373,7 +373,7 @@
       "id": "tie",
       "panel": "front",
       "x": 117,
-      "y": 340,
+      "y": 384,
       "hitbox": {
         "shape": "rect",
         "width": 38,
@@ -387,7 +387,7 @@
       "id": "ratchet",
       "panel": "front",
       "x": 154,
-      "y": 340,
+      "y": 384,
       "hitbox": {
         "shape": "rect",
         "width": 38,
@@ -401,7 +401,7 @@
       "id": "-Rate",
       "panel": "front",
       "x": 227,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -416,7 +416,7 @@
       "id": "+Noise",
       "panel": "front",
       "x": 281,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -431,7 +431,7 @@
       "id": "-Sync",
       "panel": "front",
       "x": 202,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -446,7 +446,7 @@
       "id": "+Hold",
       "panel": "front",
       "x": 255,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -461,7 +461,7 @@
       "id": "+LFO",
       "panel": "front",
       "x": 309,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -476,7 +476,7 @@
       "id": "rate",
       "panel": "front",
       "x": 253,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -612,7 +612,7 @@
       "id": "lfoShape",
       "panel": "front",
       "x": 218,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -634,7 +634,7 @@
             "clock": "9:16",
             "symbol": "sine",
             "symbolX": 189,
-            "symbolY": 233
+            "symbolY": 277
           },
           {
             "enumValue": 1,
@@ -645,7 +645,7 @@
             "clock": "10:14",
             "symbol": "triangle",
             "symbolX": 193,
-            "symbolY": 218
+            "symbolY": 262
           },
           {
             "enumValue": 2,
@@ -656,7 +656,7 @@
             "clock": "11:07",
             "symbol": "rising",
             "symbolX": 203,
-            "symbolY": 207
+            "symbolY": 251
           },
           {
             "enumValue": 3,
@@ -667,7 +667,7 @@
             "clock": "12:00",
             "symbol": "falling",
             "symbolX": 218,
-            "symbolY": 203
+            "symbolY": 247
           },
           {
             "enumValue": 4,
@@ -678,7 +678,7 @@
             "clock": "12:53",
             "symbol": "square",
             "symbolX": 233,
-            "symbolY": 207
+            "symbolY": 251
           },
           {
             "enumValue": 5,
@@ -689,7 +689,7 @@
             "clock": "1:46",
             "symbol": "steps",
             "symbolX": 243,
-            "symbolY": 218
+            "symbolY": 262
           },
           {
             "enumValue": 6,
@@ -700,7 +700,7 @@
             "clock": "2:44",
             "symbol": "sample",
             "symbolX": 247,
-            "symbolY": 233
+            "symbolY": 277
           }
         ]
       }
@@ -709,7 +709,7 @@
       "id": "vibrato",
       "panel": "front",
       "x": 290,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -846,7 +846,7 @@
       "id": "pitchAssign",
       "panel": "front",
       "x": 257,
-      "y": 282,
+      "y": 326,
       "hitbox": {
         "shape": "circle",
         "width": 28,
@@ -874,7 +874,7 @@
       "id": "modDepth",
       "panel": "front",
       "x": 218,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -1010,7 +1010,7 @@
       "id": "pwm",
       "panel": "front",
       "x": 290,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -1146,7 +1146,7 @@
       "id": "-Mult1",
       "panel": "front",
       "x": 354,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1161,7 +1161,7 @@
       "id": "+Mult1",
       "panel": "front",
       "x": 354,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1176,7 +1176,7 @@
       "id": "+Mult1_2",
       "panel": "front",
       "x": 388,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1191,7 +1191,7 @@
       "id": "+Mult1_3",
       "panel": "front",
       "x": 388,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1206,7 +1206,7 @@
       "id": "atten1",
       "panel": "front",
       "x": 371,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -1342,7 +1342,7 @@
       "id": "-AttIn1",
       "panel": "front",
       "x": 354,
-      "y": 190,
+      "y": 234,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1357,7 +1357,7 @@
       "id": "+Att1",
       "panel": "front",
       "x": 388,
-      "y": 190,
+      "y": 234,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1372,7 +1372,7 @@
       "id": "-AttCV1",
       "panel": "front",
       "x": 371,
-      "y": 221,
+      "y": 265,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1387,7 +1387,7 @@
       "id": "atten2",
       "panel": "front",
       "x": 371,
-      "y": 280,
+      "y": 324,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -1523,7 +1523,7 @@
       "id": "-AttIn2",
       "panel": "front",
       "x": 354,
-      "y": 326,
+      "y": 370,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1538,7 +1538,7 @@
       "id": "+Att2",
       "panel": "front",
       "x": 388,
-      "y": 326,
+      "y": 370,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1553,7 +1553,7 @@
       "id": "-AttCV2",
       "panel": "front",
       "x": 371,
-      "y": 357,
+      "y": 401,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1568,7 +1568,7 @@
       "id": "-Pitch1",
       "panel": "front",
       "x": 434,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1583,7 +1583,7 @@
       "id": "+VCO1",
       "panel": "front",
       "x": 468,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1598,7 +1598,7 @@
       "id": "-PWM1",
       "panel": "front",
       "x": 434,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1613,7 +1613,7 @@
       "id": "-FM1",
       "panel": "front",
       "x": 468,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1628,7 +1628,7 @@
       "id": "oct1",
       "panel": "front",
       "x": 451,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -1650,7 +1650,7 @@
             "clock": "9:37",
             "symbol": "32'",
             "symbolX": 421.93854699645203,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           },
           {
             "enumValue": -1,
@@ -1661,7 +1661,7 @@
             "clock": "10:47",
             "symbol": "16'",
             "symbolX": 432.606494440797,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 0,
@@ -1672,7 +1672,7 @@
             "clock": "12:00",
             "symbol": "8'",
             "symbolX": 451,
-            "symbolY": 113.2
+            "symbolY": 157.2
           },
           {
             "enumValue": 1,
@@ -1683,7 +1683,7 @@
             "clock": "1:13",
             "symbol": "4'",
             "symbolX": 469.393505559203,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 2,
@@ -1694,7 +1694,7 @@
             "clock": "2:23",
             "symbol": "2'",
             "symbolX": 480.06145300354797,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           }
         ]
       },
@@ -1704,7 +1704,7 @@
       "id": "sync",
       "panel": "front",
       "x": 451,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "rect",
         "width": 38,
@@ -1726,7 +1726,7 @@
       "id": "wave1",
       "panel": "front",
       "x": 451,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -1748,7 +1748,7 @@
             "clock": "10:44",
             "symbol": "triangle",
             "symbolX": 427,
-            "symbolY": 308.5
+            "symbolY": 352.5
           },
           {
             "enumValue": 1,
@@ -1759,7 +1759,7 @@
             "clock": "11:34",
             "symbol": "rising",
             "symbolX": 443,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 2,
@@ -1770,7 +1770,7 @@
             "clock": "12:26",
             "symbol": "square",
             "symbolX": 459,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 3,
@@ -1781,7 +1781,7 @@
             "clock": "1:16",
             "symbol": "pulse",
             "symbolX": 475,
-            "symbolY": 308.5
+            "symbolY": 352.5
           }
         ]
       }
@@ -1790,7 +1790,7 @@
       "id": "-Pitch2",
       "panel": "front",
       "x": 507.5,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1805,7 +1805,7 @@
       "id": "+VCO2",
       "panel": "front",
       "x": 541.5,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1820,7 +1820,7 @@
       "id": "-PWM2",
       "panel": "front",
       "x": 507.5,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1835,7 +1835,7 @@
       "id": "-FM2",
       "panel": "front",
       "x": 541.5,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -1850,7 +1850,7 @@
       "id": "oct2",
       "panel": "front",
       "x": 524.5,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -1872,7 +1872,7 @@
             "clock": "9:37",
             "symbol": "32'",
             "symbolX": 495.43854699645203,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           },
           {
             "enumValue": -1,
@@ -1883,7 +1883,7 @@
             "clock": "10:47",
             "symbol": "16'",
             "symbolX": 506.106494440797,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 0,
@@ -1894,7 +1894,7 @@
             "clock": "12:00",
             "symbol": "8'",
             "symbolX": 524.5,
-            "symbolY": 113.2
+            "symbolY": 157.2
           },
           {
             "enumValue": 1,
@@ -1905,7 +1905,7 @@
             "clock": "1:13",
             "symbol": "4'",
             "symbolX": 542.893505559203,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 2,
@@ -1916,7 +1916,7 @@
             "clock": "2:23",
             "symbol": "2'",
             "symbolX": 553.561453003548,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           }
         ]
       }
@@ -1925,7 +1925,7 @@
       "id": "tune2",
       "panel": "front",
       "x": 524.5,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2061,7 +2061,7 @@
       "id": "wave2",
       "panel": "front",
       "x": 524.5,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2083,7 +2083,7 @@
             "clock": "10:44",
             "symbol": "triangle",
             "symbolX": 500.5,
-            "symbolY": 308.5
+            "symbolY": 352.5
           },
           {
             "enumValue": 1,
@@ -2094,7 +2094,7 @@
             "clock": "11:34",
             "symbol": "rising",
             "symbolX": 516.5,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 2,
@@ -2105,7 +2105,7 @@
             "clock": "12:26",
             "symbol": "square",
             "symbolX": 532.5,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 3,
@@ -2116,7 +2116,7 @@
             "clock": "1:16",
             "symbol": "pulse",
             "symbolX": 548.5,
-            "symbolY": 308.5
+            "symbolY": 352.5
           }
         ]
       }
@@ -2125,7 +2125,7 @@
       "id": "-Pitch3",
       "panel": "front",
       "x": 581,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2140,7 +2140,7 @@
       "id": "+VCO3",
       "panel": "front",
       "x": 615,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2155,7 +2155,7 @@
       "id": "-PWM3",
       "panel": "front",
       "x": 581,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2170,7 +2170,7 @@
       "id": "-FM3",
       "panel": "front",
       "x": 615,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2185,7 +2185,7 @@
       "id": "oct3",
       "panel": "front",
       "x": 598,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2207,7 +2207,7 @@
             "clock": "9:37",
             "symbol": "32'",
             "symbolX": 568.938546996452,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           },
           {
             "enumValue": -1,
@@ -2218,7 +2218,7 @@
             "clock": "10:47",
             "symbol": "16'",
             "symbolX": 579.606494440797,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 0,
@@ -2229,7 +2229,7 @@
             "clock": "12:00",
             "symbol": "8'",
             "symbolX": 598,
-            "symbolY": 113.2
+            "symbolY": 157.2
           },
           {
             "enumValue": 1,
@@ -2240,7 +2240,7 @@
             "clock": "1:13",
             "symbol": "4'",
             "symbolX": 616.393505559203,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 2,
@@ -2251,7 +2251,7 @@
             "clock": "2:23",
             "symbol": "2'",
             "symbolX": 627.061453003548,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           }
         ]
       }
@@ -2260,7 +2260,7 @@
       "id": "tune3",
       "panel": "front",
       "x": 598,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2396,7 +2396,7 @@
       "id": "wave3",
       "panel": "front",
       "x": 598,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2418,7 +2418,7 @@
             "clock": "10:44",
             "symbol": "triangle",
             "symbolX": 574,
-            "symbolY": 308.5
+            "symbolY": 352.5
           },
           {
             "enumValue": 1,
@@ -2429,7 +2429,7 @@
             "clock": "11:34",
             "symbol": "rising",
             "symbolX": 590,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 2,
@@ -2440,7 +2440,7 @@
             "clock": "12:26",
             "symbol": "square",
             "symbolX": 606,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 3,
@@ -2451,7 +2451,7 @@
             "clock": "1:16",
             "symbol": "pulse",
             "symbolX": 622,
-            "symbolY": 308.5
+            "symbolY": 352.5
           }
         ]
       }
@@ -2460,7 +2460,7 @@
       "id": "-Pitch4",
       "panel": "front",
       "x": 654.5,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2475,7 +2475,7 @@
       "id": "+VCO4",
       "panel": "front",
       "x": 688.5,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2490,7 +2490,7 @@
       "id": "-PWM4",
       "panel": "front",
       "x": 654.5,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2505,7 +2505,7 @@
       "id": "-FM4",
       "panel": "front",
       "x": 688.5,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2520,7 +2520,7 @@
       "id": "oct4",
       "panel": "front",
       "x": 671.5,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2542,7 +2542,7 @@
             "clock": "9:37",
             "symbol": "32'",
             "symbolX": 642.438546996452,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           },
           {
             "enumValue": -1,
@@ -2553,7 +2553,7 @@
             "clock": "10:47",
             "symbol": "16'",
             "symbolX": 653.106494440797,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 0,
@@ -2564,7 +2564,7 @@
             "clock": "12:00",
             "symbol": "8'",
             "symbolX": 671.5,
-            "symbolY": 113.2
+            "symbolY": 157.2
           },
           {
             "enumValue": 1,
@@ -2575,7 +2575,7 @@
             "clock": "1:13",
             "symbol": "4'",
             "symbolX": 689.893505559203,
-            "symbolY": 119.08021751807378
+            "symbolY": 163.08021751807377
           },
           {
             "enumValue": 2,
@@ -2586,7 +2586,7 @@
             "clock": "2:23",
             "symbol": "2'",
             "symbolX": 700.561453003548,
-            "symbolY": 134.25108735373357
+            "symbolY": 178.25108735373357
           }
         ]
       }
@@ -2595,7 +2595,7 @@
       "id": "tune4",
       "panel": "front",
       "x": 671.5,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2731,7 +2731,7 @@
       "id": "wave4",
       "panel": "front",
       "x": 671.5,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -2753,7 +2753,7 @@
             "clock": "10:44",
             "symbol": "triangle",
             "symbolX": 647.5,
-            "symbolY": 308.5
+            "symbolY": 352.5
           },
           {
             "enumValue": 1,
@@ -2764,7 +2764,7 @@
             "clock": "11:34",
             "symbol": "rising",
             "symbolX": 663.5,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 2,
@@ -2775,7 +2775,7 @@
             "clock": "12:26",
             "symbol": "square",
             "symbolX": 679.5,
-            "symbolY": 304.5
+            "symbolY": 348.5
           },
           {
             "enumValue": 3,
@@ -2786,7 +2786,7 @@
             "clock": "1:16",
             "symbol": "pulse",
             "symbolX": 695.5,
-            "symbolY": 308.5
+            "symbolY": 352.5
           }
         ]
       }
@@ -2795,7 +2795,7 @@
       "id": "-Noise",
       "panel": "front",
       "x": 735,
-      "y": 76,
+      "y": 120,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2810,7 +2810,7 @@
       "id": "+Mixer",
       "panel": "front",
       "x": 833,
-      "y": 76,
+      "y": 120,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2825,7 +2825,7 @@
       "id": "noise",
       "panel": "front",
       "x": 783,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -2962,7 +2962,7 @@
       "id": "-Mix1",
       "panel": "front",
       "x": 766,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -2977,7 +2977,7 @@
       "id": "level1",
       "panel": "front",
       "x": 747,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -3113,7 +3113,7 @@
       "id": "-Mix2",
       "panel": "front",
       "x": 800,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3128,7 +3128,7 @@
       "id": "level2",
       "panel": "front",
       "x": 819,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -3264,7 +3264,7 @@
       "id": "-Mix3",
       "panel": "front",
       "x": 766,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3279,7 +3279,7 @@
       "id": "level3",
       "panel": "front",
       "x": 747,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -3415,7 +3415,7 @@
       "id": "-Mix4",
       "panel": "front",
       "x": 800,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3430,7 +3430,7 @@
       "id": "level4",
       "panel": "front",
       "x": 819,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -3566,7 +3566,7 @@
       "id": "-FilterIn",
       "panel": "front",
       "x": 880,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3581,7 +3581,7 @@
       "id": "-Filter2",
       "panel": "front",
       "x": 933,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3596,7 +3596,7 @@
       "id": "+FilterL",
       "panel": "front",
       "x": 986,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3611,7 +3611,7 @@
       "id": "+FilterR",
       "panel": "front",
       "x": 1039,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3626,7 +3626,7 @@
       "id": "-Cut1",
       "panel": "front",
       "x": 906,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3641,7 +3641,7 @@
       "id": "-Cut2",
       "panel": "front",
       "x": 959,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3656,7 +3656,7 @@
       "id": "-EnvAmt",
       "panel": "front",
       "x": 1013,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -3671,7 +3671,7 @@
       "id": "cutoff",
       "panel": "front",
       "x": 959,
-      "y": 152,
+      "y": 196,
       "hitbox": {
         "shape": "circle",
         "width": 64,
@@ -3807,7 +3807,7 @@
       "id": "res1",
       "panel": "front",
       "x": 893,
-      "y": 194,
+      "y": 238,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -3943,7 +3943,7 @@
       "id": "res2",
       "panel": "front",
       "x": 1025,
-      "y": 194,
+      "y": 238,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -4079,7 +4079,7 @@
       "id": "topology",
       "panel": "front",
       "x": 959,
-      "y": 237,
+      "y": 281,
       "hitbox": {
         "shape": "circle",
         "width": 28,
@@ -4107,7 +4107,7 @@
       "id": "spacing",
       "panel": "front",
       "x": 893,
-      "y": 280,
+      "y": 324,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -4243,7 +4243,7 @@
       "id": "contour",
       "panel": "front",
       "x": 1025,
-      "y": 280,
+      "y": 324,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -4379,7 +4379,7 @@
       "id": "tracking",
       "panel": "front",
       "x": 959,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -4515,7 +4515,7 @@
       "id": "-Mult2",
       "panel": "front",
       "x": 1086,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4530,7 +4530,7 @@
       "id": "+Mult2",
       "panel": "front",
       "x": 1086,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4545,7 +4545,7 @@
       "id": "+Mult2_2",
       "panel": "front",
       "x": 1120,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4560,7 +4560,7 @@
       "id": "+Mult2_3",
       "panel": "front",
       "x": 1120,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4575,7 +4575,7 @@
       "id": "atten3",
       "panel": "front",
       "x": 1103,
-      "y": 144,
+      "y": 188,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -4711,7 +4711,7 @@
       "id": "-AttIn3",
       "panel": "front",
       "x": 1086,
-      "y": 190,
+      "y": 234,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4726,7 +4726,7 @@
       "id": "+Att3",
       "panel": "front",
       "x": 1120,
-      "y": 190,
+      "y": 234,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4741,7 +4741,7 @@
       "id": "-AttCV3",
       "panel": "front",
       "x": 1103,
-      "y": 221,
+      "y": 265,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4756,7 +4756,7 @@
       "id": "auxRate",
       "panel": "front",
       "x": 1103,
-      "y": 280,
+      "y": 324,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -4892,7 +4892,7 @@
       "id": "-AuxRate",
       "panel": "front",
       "x": 1086,
-      "y": 324,
+      "y": 368,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4907,7 +4907,7 @@
       "id": "+Aux",
       "panel": "front",
       "x": 1120,
-      "y": 324,
+      "y": 368,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4922,7 +4922,7 @@
       "id": "+AuxSquare",
       "panel": "front",
       "x": 1103,
-      "y": 355,
+      "y": 399,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4937,7 +4937,7 @@
       "id": "-FGate",
       "panel": "front",
       "x": 1179,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4952,7 +4952,7 @@
       "id": "+FilterEG",
       "panel": "front",
       "x": 1251,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4967,7 +4967,7 @@
       "id": "+End1",
       "panel": "front",
       "x": 1215,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -4982,7 +4982,7 @@
       "id": "fAttack",
       "panel": "front",
       "x": 1179,
-      "y": 143,
+      "y": 187,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -5118,7 +5118,7 @@
       "id": "fDecay",
       "panel": "front",
       "x": 1179,
-      "y": 242,
+      "y": 286,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -5254,7 +5254,7 @@
       "id": "fRelease",
       "panel": "front",
       "x": 1179,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -5390,7 +5390,7 @@
       "id": "fSustain",
       "panel": "front",
       "x": 1251,
-      "y": 229,
+      "y": 273,
       "hitbox": {
         "shape": "rect",
         "width": 58,
@@ -5402,8 +5402,8 @@
       "scale": "linear",
       "exponent": 1,
       "conversion": {
-        "topY": 164,
-        "bottomY": 294,
+        "topY": 208,
+        "bottomY": 338,
         "value": "(bottomY-y)/130"
       }
     },
@@ -5411,7 +5411,7 @@
       "id": "-AGate",
       "panel": "front",
       "x": 1323,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5426,7 +5426,7 @@
       "id": "+AmpEG",
       "panel": "front",
       "x": 1395,
-      "y": 58,
+      "y": 102,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5441,7 +5441,7 @@
       "id": "+End2",
       "panel": "front",
       "x": 1359,
-      "y": 92,
+      "y": 136,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5456,7 +5456,7 @@
       "id": "aAttack",
       "panel": "front",
       "x": 1323,
-      "y": 143,
+      "y": 187,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -5592,7 +5592,7 @@
       "id": "aDecay",
       "panel": "front",
       "x": 1323,
-      "y": 242,
+      "y": 286,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -5728,7 +5728,7 @@
       "id": "aRelease",
       "panel": "front",
       "x": 1323,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -5864,7 +5864,7 @@
       "id": "aSustain",
       "panel": "front",
       "x": 1395,
-      "y": 229,
+      "y": 273,
       "hitbox": {
         "shape": "rect",
         "width": 58,
@@ -5876,8 +5876,8 @@
       "scale": "linear",
       "exponent": 1,
       "conversion": {
-        "topY": 164,
-        "bottomY": 294,
+        "topY": 208,
+        "bottomY": 338,
         "value": "(bottomY-y)/130"
       }
     },
@@ -5885,7 +5885,7 @@
       "id": "-DelayFB",
       "panel": "front",
       "x": 1459,
-      "y": 73,
+      "y": 117,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5900,7 +5900,7 @@
       "id": "-Delay1",
       "panel": "front",
       "x": 1492,
-      "y": 55,
+      "y": 99,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5915,7 +5915,7 @@
       "id": "-Delay2",
       "panel": "front",
       "x": 1527,
-      "y": 55,
+      "y": 99,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5930,7 +5930,7 @@
       "id": "-DelayMix",
       "panel": "front",
       "x": 1560,
-      "y": 73,
+      "y": 117,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5945,7 +5945,7 @@
       "id": "-Time1",
       "panel": "front",
       "x": 1492,
-      "y": 90,
+      "y": 134,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5960,7 +5960,7 @@
       "id": "-Time2",
       "panel": "front",
       "x": 1527,
-      "y": 90,
+      "y": 134,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -5975,7 +5975,7 @@
       "id": "time",
       "panel": "front",
       "x": 1509,
-      "y": 143,
+      "y": 187,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -6111,7 +6111,7 @@
       "id": "spread",
       "panel": "front",
       "x": 1472,
-      "y": 210,
+      "y": 254,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -6247,7 +6247,7 @@
       "id": "feedback",
       "panel": "front",
       "x": 1545,
-      "y": 210,
+      "y": 254,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -6383,7 +6383,7 @@
       "id": "mix",
       "panel": "front",
       "x": 1509,
-      "y": 280,
+      "y": 324,
       "hitbox": {
         "shape": "circle",
         "width": 48,
@@ -6519,7 +6519,7 @@
       "id": "delayTap",
       "panel": "front",
       "x": 1488,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "rect",
         "width": 38,
@@ -6533,7 +6533,7 @@
       "id": "ping",
       "panel": "front",
       "x": 1526,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "rect",
         "width": 38,
@@ -6555,7 +6555,7 @@
       "id": "-Vca1",
       "panel": "front",
       "x": 1608,
-      "y": 55,
+      "y": 99,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -6570,7 +6570,7 @@
       "id": "-Vca2",
       "panel": "front",
       "x": 1642,
-      "y": 55,
+      "y": 99,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -6585,7 +6585,7 @@
       "id": "-Amp1",
       "panel": "front",
       "x": 1608,
-      "y": 89,
+      "y": 133,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -6600,7 +6600,7 @@
       "id": "-Amp2",
       "panel": "front",
       "x": 1642,
-      "y": 89,
+      "y": 133,
       "hitbox": {
         "shape": "circle",
         "width": 24,
@@ -6615,7 +6615,7 @@
       "id": "volume",
       "panel": "front",
       "x": 1624,
-      "y": 143,
+      "y": 187,
       "hitbox": {
         "shape": "circle",
         "width": 50,
@@ -6752,7 +6752,7 @@
       "id": "ampMode",
       "panel": "front",
       "x": 1624,
-      "y": 211,
+      "y": 255,
       "hitbox": {
         "shape": "circle",
         "width": 28,
@@ -6780,7 +6780,7 @@
       "id": "voices",
       "panel": "front",
       "x": 1624,
-      "y": 279,
+      "y": 323,
       "hitbox": {
         "shape": "circle",
         "width": 28,
@@ -6808,7 +6808,7 @@
       "id": "retrig",
       "panel": "front",
       "x": 1624,
-      "y": 339,
+      "y": 383,
       "hitbox": {
         "shape": "rect",
         "width": 38,
@@ -7016,7 +7016,7 @@
       },
       "type": "wheel",
       "label": "PITCH",
-      "action": "MIDI pitch bend"
+      "action": "MIDI pitch bend (+/-12 semitones)"
     },
     {
       "id": "mod",

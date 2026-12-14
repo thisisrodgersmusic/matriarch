@@ -1,5 +1,14 @@
 # Validation report
 
+## 0.2.2
+
+All eight Linux CTest checks passed. The Linux VST3 passed pluginval 1.0.4 at level 10 with seed 7351 and the GUI checks disabled. The project host exercised the editor separately.
+
+- The [top preset strip](Documentation/Panel.png) sits at y = 25. The [open browser](Documentation/Browser.png) ends above the keys. All front control centers moved down by 44 logical pixels. The keyboard and rear control coordinates stayed fixed. Editor checks covered seven scales from 50% to 200%.
+- [Tempo entry](Documentation/Tempo.png) accepted 127.5 and 142,25 BPM. Empty text, multiple decimal points, 29 and 301 were rejected. Escape and undo restored the expected state. JUCE requests editor keyboard focus for typed input. Actual DAW keyboard handling remains host-dependent.
+- Full negative and positive bend produced frequency ratios of 0.5 and 2 across the four VCOs with analog variation disabled. Center restored the unbent frequencies. The host checked values 0, 8192 and 16383 from the wheel and MIDI. Existing pitch bend automation now spans ±12 semitones.
+- Compared with 0.2.1, all three bank files and eleven individual examples matched after excluding the plugin version field. The schema and generated map checks passed.
+
 ## 0.2.1
 
 The English build passed all eight CTest checks in 33.42 seconds on Linux x86_64, plus the tone regression and pluginval 1.0.4 at level 10 with seed 7351 and GUI tests disabled. The separate host test exercised the editor. Review the [browser](Documentation/Browser.png) and [rear panel](Documentation/Rear.png) for the updated labels and cable instructions.

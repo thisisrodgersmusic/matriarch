@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(Matriarch VERSION 0.2.1 LANGUAGES C CXX)
+project(Matriarch VERSION 0.2.2 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 enable_testing()
@@ -13,7 +13,7 @@ if(PLUGIN)
     list(APPEND formats AU)
   endif()
   juce_add_plugin(Matriarch COMPANY_NAME "Rodgers Music" BUNDLE_ID music.rodgers.matriarch
-    PLUGIN_MANUFACTURER_CODE Rdgs PLUGIN_CODE Mtrc IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE
+    PLUGIN_MANUFACTURER_CODE Rdgs PLUGIN_CODE Mtrc IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     FORMATS ${formats} PRODUCT_NAME "Matriarch Lab")
   juce_add_binary_data(PanelArt SOURCES Assets/Graphics/Panel.png Assets/PanelLayout/panel_layout.json)
   set_target_properties(PanelArt PROPERTIES POSITION_INDEPENDENT_CODE ON)

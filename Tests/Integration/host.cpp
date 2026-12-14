@@ -83,6 +83,17 @@ int main(int argc, char **argv) {
   synth.processBlock(other, midi);
   if (!(other.getMagnitude(0, 79) > .001f))
     return 5;
+  for (int value : {0, 16383, 8192}) {
+    midi.addEvent(juce::MidiMessage::pitchWheel(1, value), 1);
+    synth.processBlock(audio, midi);
+    const float expected = value == 8192 ? 0.f : value == 0 ? -1.f : 1.f;
+    if (synth.pitchControl.position != expected)
+      return 68;
+    synth.pitchControl.request = value;
+    synth.processBlock(audio, midi);
+    if (synth.pitchControl.position != expected)
+      return 69;
+  }
   synth.releaseResources();
   // Local catalog, separate instances for persistence checks.
   juce::TemporaryFile temp;
@@ -170,15 +181,17 @@ int main(int argc, char **argv) {
     synth.load(lab::factoryCount + 2);
     std::unique_ptr<juce::AudioProcessorEditor> editor(synth.createEditor());
     auto *face = editor->getChildComponent(0);
-    if (!face || face->getNumChildComponents() != 2)
+    if (!face || face->getNumChildComponents() != 3)
       return 30;
     auto *rail = face->getChildComponent(0);
-    auto mouse = [](juce::Component *component, float x, float y,
-                    int flags = 0) {
+    if (rail->getY() != 25 || face->getComponentAt(810, 46) != rail)
+      return 70;
+    auto mouse = [](juce::Component *component, float x, float y, int flags = 0,
+                    int clicks = 1) {
       return juce::MouseEvent(
           juce::Desktop::getInstance().getMainMouseSource(), {x, y},
           juce::ModifierKeys::leftButtonModifier | flags, 0, 0, 0, 0, 0,
-          component, component, {}, {x, y}, {}, 1, false);
+          component, component, {}, {x, y}, {}, clicks, false);
     };
     auto click = [&](juce::Component *component, float x, float y) {
       auto e = mouse(component, x, y);
@@ -194,21 +207,21 @@ int main(int argc, char **argv) {
     face->mouseUp(mouse(face, 282, 510));
     if (synth.keyboard[37])
       return 33;
-    face->mouseDown(mouse(face, 468, 58));
-    face->mouseUp(mouse(face, 766, 58));
+    face->mouseDown(mouse(face, 468, 102));
+    face->mouseUp(mouse(face, 766, 102));
     if (synth.patch().wires[8] != 9)
       return 34;
-    click(face, 766, 58);
+    click(face, 766, 102);
     if (synth.patch().wires[8])
       return 35;
-    face->mouseDown(mouse(face, 96, 92, juce::ModifierKeys::altModifier));
-    face->mouseUp(mouse(face, 766, 58));
+    face->mouseDown(mouse(face, 96, 136, juce::ModifierKeys::altModifier));
+    face->mouseUp(mouse(face, 766, 102));
     if (synth.patch().wires[8] != 5)
       return 43;
-    click(face, 1251, 165);
+    click(face, 1251, 209);
     if (synth.patch().value[lab::fSustain] < .98)
       return 36;
-    click(face, 451, 237);
+    click(face, 451, 281);
     if (synth.patch().value[lab::sync] != 1)
       return 37;
     click(rail, 50, 21); // factory
@@ -246,8 +259,51 @@ int main(int argc, char **argv) {
       juce::PNGImageFormat().writeImageToStream(image, out);
     };
     editor->setSize(1712, 752);
+    auto *tempo =
+        dynamic_cast<juce::TextEditor *>(face->findChildWithID("tempoField"));
+    auto openTempo = [&] {
+      auto e = mouse(face, 106, 187, 0, 2);
+      face->mouseDown(e);
+      face->mouseUp(e);
+      return tempo && tempo->isVisible();
+    };
+    auto originalTempo = synth.patch().value[lab::tempo];
+    if (!openTempo() ||
+        std::abs(tempo->getText().getDoubleValue() - originalTempo) > .001)
+      return 71;
+    tempo->setText("127.5", false);
+    snapshot("Tempo");
+    tempo->onReturnKey();
+    if (tempo->isVisible() ||
+        std::abs(synth.patch().value[lab::tempo] - 127.5) > .001)
+      return 72;
+    if (!openTempo())
+      return 73;
+    for (auto bad : {"", "29", "301", "14.2.5"}) {
+      tempo->setText(bad, false);
+      tempo->onReturnKey();
+      if (!tempo->isVisible() ||
+          std::abs(synth.patch().value[lab::tempo] - 127.5) > .001)
+        return 74;
+    }
+    tempo->setText("150", false);
+    tempo->onEscapeKey();
+    if (tempo->isVisible() ||
+        std::abs(synth.patch().value[lab::tempo] - 127.5) > .001)
+      return 75;
+    if (!face->keyPressed(
+            juce::KeyPress('Z', juce::ModifierKeys::commandModifier, 0)) ||
+        std::abs(synth.patch().value[lab::tempo] - originalTempo) > .001)
+      return 76;
+    if (!openTempo())
+      return 77;
+    tempo->setText("142,25", false);
+    tempo->onReturnKey();
+    if (std::abs(synth.patch().value[lab::tempo] - 142.25) > .001)
+      return 78;
+    synth.load(lab::factoryCount + 2);
     click(rail, 790, 21);
-    if (rail->getHeight() <= 43)
+    if (rail->getHeight() <= 43 || rail->getBottom() >= 444)
       return 57;
     snapshot("Browser");
     click(rail, 790, 21);
@@ -265,8 +321,8 @@ int main(int argc, char **argv) {
       face->mouseUp(mouse(face, X, Y));
     };
     connect(294, 563, 1233, 563);
-    connect(723, 563, 906, 92);
-    connect(468, 58, 1152, 563);
+    connect(723, 563, 906, 136);
+    connect(468, 102, 1152, 563);
     if (synth.patch().wires[50] != 29 || synth.patch().wires[13] != 5 ||
         synth.patch().wires[49] != 9)
       return 60;
@@ -279,8 +335,11 @@ int main(int argc, char **argv) {
     if (synth.patch().wires[50])
       return 62;
     click(face, 79, 713);
-    face->mouseDown(mouse(face, 112, 548));
-    if (synth.pitchControl.request <= 8192)
+    face->mouseDown(mouse(face, 112, 545));
+    if (synth.pitchControl.request != 16383)
+      return 79;
+    face->mouseDrag(mouse(face, 112, 665));
+    if (synth.pitchControl.request != 0)
       return 63;
     face->mouseUp(mouse(face, 112, 548));
     if (synth.pitchControl.request != 8192)
@@ -309,8 +368,8 @@ int main(int argc, char **argv) {
       auto colour = [&](int x, int y) {
         return shot.getPixelAt(x * width / 1712, y * width / 1712);
       };
-      if (!shot.isValid() || colour(450, 203).getBlue() < 160 ||
-          colour(131, 126).getRed() < 200 || colour(400, 693).getRed() < 200 ||
+      if (!shot.isValid() || colour(450, 247).getBlue() < 160 ||
+          colour(131, 170).getRed() < 200 || colour(400, 693).getRed() < 200 ||
           colour(282, 570).getRed() > 65)
         return 7;
     }

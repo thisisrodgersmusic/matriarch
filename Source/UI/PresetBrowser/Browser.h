@@ -4,8 +4,7 @@
 namespace ui {
 using namespace juce;
 
-// The browser expands down from the rail into the keyboard area. The synth
-// surface and existing MIDI input remain accessible during auditioning.
+// Expand over the modules so the keyboard stays playable while browsing.
 class Browser final : public Component, private ScrollBar::Listener {
   using Library = PresetLibrary;
   using Entry = Library::Entry;
@@ -22,7 +21,7 @@ class Browser final : public Component, private ScrollBar::Listener {
   Library::Bank bank = Library::Factory;
   int category = 0, previousCategory = 0;
   int groupIndex = 0, first = 0, cursor = 0, hover = -1;
-  static constexpr int rowY = 147, rowH = 28, rows = 7, panelHeight = 354;
+  static constexpr int rowY = 147, rowH = 30, rows = 8, panelHeight = 398;
   std::vector<int> list;
   TextEditor title;
   Search search;
@@ -341,7 +340,7 @@ class Browser final : public Component, private ScrollBar::Listener {
 public:
   std::function<void()> remember, settings;
   explicit Browser(Processor &p) : proc(p) {
-    setBounds(49, 381, 1610, 43);
+    setSize(1610, 43);
     setWantsKeyboardFocus(true);
     for (auto *e : {&title, static_cast<TextEditor *>(&search)}) {
       addChildComponent(*e);
