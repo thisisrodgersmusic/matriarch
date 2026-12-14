@@ -1,1282 +1,1260 @@
-[
-  {
-    "id": "mode",
-    "x": 16,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "mode",
-    "states": "value",
-    "tooltip": "ARP / SEQ / mode"
-  },
-  {
-    "id": "tempo",
-    "x": 93,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      30.0,
-      300.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 120.0,
-    "dsp": "tempo",
-    "states": "value",
-    "tooltip": "ARP / SEQ / tempo"
-  },
-  {
-    "id": "gate",
-    "x": 16,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.05,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.7,
-    "dsp": "gate",
-    "states": "value",
-    "tooltip": "ARP / SEQ / gate"
-  },
-  {
-    "id": "voices",
-    "x": 93,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "voices",
-    "states": "value",
-    "tooltip": "ARP / SEQ / voices"
-  },
-  {
-    "id": "glide",
-    "x": 16,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "glide",
-    "states": "value",
-    "tooltip": "ARP / SEQ / glide"
-  },
-  {
-    "id": "retrig",
-    "x": 93,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "retrig",
-    "states": "value",
-    "tooltip": "ARP / SEQ / retrig"
-  },
-  {
-    "id": "rate",
-    "x": 16,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.05,
-      30.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 4.0,
-    "dsp": "rate",
-    "states": "value",
-    "tooltip": "ARP / SEQ / rate"
-  },
-  {
-    "id": "vibrato",
-    "x": 93,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "vibrato",
-    "states": "value",
-    "tooltip": "ARP / SEQ / vibrato"
-  },
-  {
-    "id": "wave1",
-    "x": 172,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      3.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "wave1",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / wave1"
-  },
-  {
-    "id": "oct1",
-    "x": 249,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -2.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "oct1",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / oct1"
-  },
-  {
-    "id": "tune1",
-    "x": 172,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -100.0,
-      100.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "tune1",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / tune1"
-  },
-  {
-    "id": "level1",
-    "x": 249,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.7,
-    "dsp": "level1",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / level1"
-  },
-  {
-    "id": "wave2",
-    "x": 172,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      3.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "wave2",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / wave2"
-  },
-  {
-    "id": "oct2",
-    "x": 249,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -2.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "oct2",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / oct2"
-  },
-  {
-    "id": "tune2",
-    "x": 172,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -100.0,
-      100.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 3.0,
-    "dsp": "tune2",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / tune2"
-  },
-  {
-    "id": "level2",
-    "x": 249,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.5,
-    "dsp": "level2",
-    "states": "value",
-    "tooltip": "OSCILLATORS 1 \u00b7 2 / level2"
-  },
-  {
-    "id": "wave3",
-    "x": 328,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      3.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "wave3",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / wave3"
-  },
-  {
-    "id": "oct3",
-    "x": 405,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -2.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "oct3",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / oct3"
-  },
-  {
-    "id": "tune3",
-    "x": 328,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -100.0,
-      100.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 6.0,
-    "dsp": "tune3",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / tune3"
-  },
-  {
-    "id": "level3",
-    "x": 405,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.3,
-    "dsp": "level3",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / level3"
-  },
-  {
-    "id": "wave4",
-    "x": 328,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      3.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "wave4",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / wave4"
-  },
-  {
-    "id": "oct4",
-    "x": 405,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -2.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "oct4",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / oct4"
-  },
-  {
-    "id": "tune4",
-    "x": 328,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -100.0,
-      100.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 9.0,
-    "dsp": "tune4",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / tune4"
-  },
-  {
-    "id": "level4",
-    "x": 405,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.3,
-    "dsp": "level4",
-    "states": "value",
-    "tooltip": "OSCILLATORS 3 \u00b7 4 / level4"
-  },
-  {
-    "id": "noise",
-    "x": 484,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "noise",
-    "states": "value",
-    "tooltip": "MIXER / noise"
-  },
-  {
-    "id": "drive",
-    "x": 561,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.1,
-      4.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "drive",
-    "states": "value",
-    "tooltip": "MIXER / drive"
-  },
-  {
-    "id": "atten1",
-    "x": 484,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -1.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "atten1",
-    "states": "value",
-    "tooltip": "MIXER / atten1"
-  },
-  {
-    "id": "atten2",
-    "x": 561,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -1.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "atten2",
-    "states": "value",
-    "tooltip": "MIXER / atten2"
-  },
-  {
-    "id": "atten3",
-    "x": 484,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -1.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "atten3",
-    "states": "value",
-    "tooltip": "MIXER / atten3"
-  },
-  {
-    "id": "modDepth",
-    "x": 561,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      5.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "modDepth",
-    "states": "value",
-    "tooltip": "MIXER / modDepth"
-  },
-  {
-    "id": "pwm",
-    "x": 484,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      0.45
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "pwm",
-    "states": "value",
-    "tooltip": "MIXER / pwm"
-  },
-  {
-    "id": "auxRate",
-    "x": 561,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.05,
-      40.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "auxRate",
-    "states": "value",
-    "tooltip": "MIXER / auxRate"
-  },
-  {
-    "id": "cutoff",
-    "x": 640,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      20.0,
-      20000.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 900.0,
-    "dsp": "cutoff",
-    "states": "value",
-    "tooltip": "FILTERS / cutoff"
-  },
-  {
-    "id": "res1",
-    "x": 717,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.3,
-    "dsp": "res1",
-    "states": "value",
-    "tooltip": "FILTERS / res1"
-  },
-  {
-    "id": "res2",
-    "x": 640,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.3,
-    "dsp": "res2",
-    "states": "value",
-    "tooltip": "FILTERS / res2"
-  },
-  {
-    "id": "spacing",
-    "x": 717,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -3.0,
-      3.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.1,
-    "dsp": "spacing",
-    "states": "value",
-    "tooltip": "FILTERS / spacing"
-  },
-  {
-    "id": "topology",
-    "x": 640,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 2.0,
-    "dsp": "topology",
-    "states": "value",
-    "tooltip": "FILTERS / topology"
-  },
-  {
-    "id": "contour",
-    "x": 717,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -6.0,
-      6.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 2.0,
-    "dsp": "contour",
-    "states": "value",
-    "tooltip": "FILTERS / contour"
-  },
-  {
-    "id": "tracking",
-    "x": 640,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.3,
-    "dsp": "tracking",
-    "states": "value",
-    "tooltip": "FILTERS / tracking"
-  },
-  {
-    "id": "velocity",
-    "x": 717,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.6,
-    "dsp": "velocity",
-    "states": "value",
-    "tooltip": "FILTERS / velocity"
-  },
-  {
-    "id": "fAttack",
-    "x": 796,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.001,
-      8.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.01,
-    "dsp": "fAttack",
-    "states": "value",
-    "tooltip": "ENVELOPES / fAttack"
-  },
-  {
-    "id": "fDecay",
-    "x": 873,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.001,
-      8.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.3,
-    "dsp": "fDecay",
-    "states": "value",
-    "tooltip": "ENVELOPES / fDecay"
-  },
-  {
-    "id": "fSustain",
-    "x": 796,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.5,
-    "dsp": "fSustain",
-    "states": "value",
-    "tooltip": "ENVELOPES / fSustain"
-  },
-  {
-    "id": "fRelease",
-    "x": 873,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.001,
-      8.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.4,
-    "dsp": "fRelease",
-    "states": "value",
-    "tooltip": "ENVELOPES / fRelease"
-  },
-  {
-    "id": "aAttack",
-    "x": 796,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.001,
-      8.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.01,
-    "dsp": "aAttack",
-    "states": "value",
-    "tooltip": "ENVELOPES / aAttack"
-  },
-  {
-    "id": "aDecay",
-    "x": 873,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.001,
-      8.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.3,
-    "dsp": "aDecay",
-    "states": "value",
-    "tooltip": "ENVELOPES / aDecay"
-  },
-  {
-    "id": "aSustain",
-    "x": 796,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.5,
-    "dsp": "aSustain",
-    "states": "value",
-    "tooltip": "ENVELOPES / aSustain"
-  },
-  {
-    "id": "aRelease",
-    "x": 873,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.001,
-      8.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.4,
-    "dsp": "aRelease",
-    "states": "value",
-    "tooltip": "ENVELOPES / aRelease"
-  },
-  {
-    "id": "time",
-    "x": 952,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.02,
-      1.5
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.32,
-    "dsp": "time",
-    "states": "value",
-    "tooltip": "STEREO DELAY / time"
-  },
-  {
-    "id": "feedback",
-    "x": 1029,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.15
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.35,
-    "dsp": "feedback",
-    "states": "value",
-    "tooltip": "STEREO DELAY / feedback"
-  },
-  {
-    "id": "mix",
-    "x": 952,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.1,
-    "dsp": "mix",
-    "states": "value",
-    "tooltip": "STEREO DELAY / mix"
-  },
-  {
-    "id": "spread",
-    "x": 1029,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -0.8,
-      0.8
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.15,
-    "dsp": "spread",
-    "states": "value",
-    "tooltip": "STEREO DELAY / spread"
-  },
-  {
-    "id": "ping",
-    "x": 952,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "ping",
-    "states": "value",
-    "tooltip": "STEREO DELAY / ping"
-  },
-  {
-    "id": "ampMode",
-    "x": 1029,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "ampMode",
-    "states": "value",
-    "tooltip": "STEREO DELAY / ampMode"
-  },
-  {
-    "id": "volume",
-    "x": 952,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      1.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.55,
-    "dsp": "volume",
-    "states": "value",
-    "tooltip": "STEREO DELAY / volume"
-  },
-  {
-    "id": "quality",
-    "x": 1029,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      0.0,
-      2.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 1.0,
-    "dsp": "quality",
-    "states": "value",
-    "tooltip": "STEREO DELAY / quality"
-  },
-  {
-    "id": "step1",
-    "x": 1108,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "step1",
-    "states": "value",
-    "tooltip": "SEQUENCE / step1"
-  },
-  {
-    "id": "step2",
-    "x": 1185,
-    "y": 192,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 7.0,
-    "dsp": "step2",
-    "states": "value",
-    "tooltip": "SEQUENCE / step2"
-  },
-  {
-    "id": "step3",
-    "x": 1108,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 12.0,
-    "dsp": "step3",
-    "states": "value",
-    "tooltip": "SEQUENCE / step3"
-  },
-  {
-    "id": "step4",
-    "x": 1185,
-    "y": 282,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 3.0,
-    "dsp": "step4",
-    "states": "value",
-    "tooltip": "SEQUENCE / step4"
-  },
-  {
-    "id": "step5",
-    "x": 1108,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 0.0,
-    "dsp": "step5",
-    "states": "value",
-    "tooltip": "SEQUENCE / step5"
-  },
-  {
-    "id": "step6",
-    "x": 1185,
-    "y": 372,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 10.0,
-    "dsp": "step6",
-    "states": "value",
-    "tooltip": "SEQUENCE / step6"
-  },
-  {
-    "id": "step7",
-    "x": 1108,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 7.0,
-    "dsp": "step7",
-    "states": "value",
-    "tooltip": "SEQUENCE / step7"
-  },
-  {
-    "id": "step8",
-    "x": 1185,
-    "y": 462,
-    "width": 76,
-    "height": 88,
-    "type": "rotary",
-    "range": [
-      -25.0,
-      24.0
-    ],
-    "rotation": [
-      -150,
-      150
-    ],
-    "initial": 3.0,
-    "dsp": "step8",
-    "states": "value",
-    "tooltip": "SEQUENCE / step8"
-  }
-]
+{
+  "width": 1712,
+  "height": 752,
+  "controls": [
+    {
+      "type": "jack",
+      "x": 68,
+      "y": 58,
+      "name": "-Clock",
+      "r": 12,
+      "caption": "RATE / DIV IN"
+    },
+    {
+      "type": "jack",
+      "x": 155,
+      "y": 58,
+      "name": "+Pitch",
+      "r": 12,
+      "caption": "CV OUT",
+      "alternate": "Wheel"
+    },
+    {
+      "type": "jack",
+      "x": 96,
+      "y": 92,
+      "name": "+Velocity",
+      "r": 12,
+      "caption": "VEL OUT",
+      "alternate": "Pressure"
+    },
+    {
+      "type": "jack",
+      "x": 130,
+      "y": 92,
+      "name": "+Gate",
+      "r": 12,
+      "caption": "GATE OUT"
+    },
+    {
+      "type": "knob",
+      "x": 106,
+      "y": 143,
+      "name": "tempo",
+      "r": 21,
+      "caption": "RATE / DIV",
+      "alt": "gate",
+      "angle": 270
+    },
+    {
+      "type": "led",
+      "x": 113,
+      "y": 183,
+      "name": "clock",
+      "r": 4
+    },
+    {
+      "type": "toggle",
+      "x": 76,
+      "y": 194,
+      "name": "mode",
+      "r": 14,
+      "caption": "MODE"
+    },
+    {
+      "type": "toggle",
+      "x": 76,
+      "y": 237,
+      "name": "direction",
+      "r": 14,
+      "caption": "DIRECTION"
+    },
+    {
+      "type": "toggle",
+      "x": 76,
+      "y": 281,
+      "name": "arpOct",
+      "r": 14,
+      "caption": "OCT / BANK"
+    },
+    {
+      "type": "knob",
+      "x": 149,
+      "y": 237,
+      "name": "sequencer",
+      "r": 20,
+      "caption": "SEQUENCE",
+      "alt": "",
+      "angle": 150
+    },
+    {
+      "type": "pad",
+      "x": 80,
+      "y": 340,
+      "name": "rest",
+      "r": 19,
+      "caption": "REST"
+    },
+    {
+      "type": "pad",
+      "x": 117,
+      "y": 340,
+      "name": "tie",
+      "r": 19,
+      "caption": "TIE"
+    },
+    {
+      "type": "pad",
+      "x": 154,
+      "y": 340,
+      "name": "ratchet",
+      "r": 19,
+      "caption": "RATCHET"
+    },
+    {
+      "type": "jack",
+      "x": 227,
+      "y": 58,
+      "name": "-Rate",
+      "r": 12,
+      "caption": "RATE IN"
+    },
+    {
+      "type": "jack",
+      "x": 281,
+      "y": 58,
+      "name": "+Noise",
+      "r": 12,
+      "caption": "NOISE OUT"
+    },
+    {
+      "type": "jack",
+      "x": 202,
+      "y": 92,
+      "name": "-Sync",
+      "r": 12,
+      "caption": "SYNC IN"
+    },
+    {
+      "type": "jack",
+      "x": 255,
+      "y": 92,
+      "name": "+Hold",
+      "r": 12,
+      "caption": "S / H OUT"
+    },
+    {
+      "type": "jack",
+      "x": 309,
+      "y": 92,
+      "name": "+LFO",
+      "r": 12,
+      "caption": "WAVE OUT"
+    },
+    {
+      "type": "knob",
+      "x": 253,
+      "y": 144,
+      "name": "rate",
+      "r": 21,
+      "caption": "RATE",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "led",
+      "x": 257,
+      "y": 184,
+      "name": "lfo",
+      "r": 4
+    },
+    {
+      "type": "knob",
+      "x": 218,
+      "y": 237,
+      "name": "lfoShape",
+      "r": 20,
+      "caption": "WAVEFORM",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 290,
+      "y": 237,
+      "name": "vibrato",
+      "r": 20,
+      "caption": "PITCH AMT",
+      "alt": "velocity",
+      "angle": 270
+    },
+    {
+      "type": "toggle",
+      "x": 257,
+      "y": 282,
+      "name": "pitchAssign",
+      "r": 14,
+      "caption": "PITCH MOD ASSIGN"
+    },
+    {
+      "type": "knob",
+      "x": 218,
+      "y": 339,
+      "name": "modDepth",
+      "r": 20,
+      "caption": "CUTOFF AMT",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 290,
+      "y": 339,
+      "name": "pwm",
+      "r": 20,
+      "caption": "PULSE WIDTH AMT",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 354,
+      "y": 58,
+      "name": "-Mult1",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "jack",
+      "x": 354,
+      "y": 92,
+      "name": "+Mult1",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "jack",
+      "x": 388,
+      "y": 58,
+      "name": "+Mult1",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "jack",
+      "x": 388,
+      "y": 92,
+      "name": "+Mult1",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "knob",
+      "x": 371,
+      "y": 144,
+      "name": "atten1",
+      "r": 20,
+      "caption": "ATTENUATOR",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 354,
+      "y": 190,
+      "name": "-AttIn1",
+      "r": 12,
+      "caption": "INPUT"
+    },
+    {
+      "type": "jack",
+      "x": 388,
+      "y": 190,
+      "name": "+Att1",
+      "r": 12,
+      "caption": "OUTPUT"
+    },
+    {
+      "type": "jack",
+      "x": 371,
+      "y": 221,
+      "name": "-AttCV1",
+      "r": 12,
+      "caption": "CV IN"
+    },
+    {
+      "type": "knob",
+      "x": 371,
+      "y": 280,
+      "name": "atten2",
+      "r": 20,
+      "caption": "ATTENUATOR",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 354,
+      "y": 326,
+      "name": "-AttIn2",
+      "r": 12,
+      "caption": "INPUT"
+    },
+    {
+      "type": "jack",
+      "x": 388,
+      "y": 326,
+      "name": "+Att2",
+      "r": 12,
+      "caption": "OUTPUT"
+    },
+    {
+      "type": "jack",
+      "x": 371,
+      "y": 357,
+      "name": "-AttCV2",
+      "r": 12,
+      "caption": "CV IN"
+    },
+    {
+      "type": "jack",
+      "x": 434,
+      "y": 58,
+      "name": "-Pitch1",
+      "r": 12,
+      "caption": "PITCH IN"
+    },
+    {
+      "type": "jack",
+      "x": 468,
+      "y": 58,
+      "name": "+VCO1",
+      "r": 12,
+      "caption": "WAVE OUT"
+    },
+    {
+      "type": "jack",
+      "x": 434,
+      "y": 92,
+      "name": "-PWM1",
+      "r": 12,
+      "caption": "PWM IN"
+    },
+    {
+      "type": "jack",
+      "x": 468,
+      "y": 92,
+      "name": "-FM1",
+      "r": 12,
+      "caption": "LIN FM IN"
+    },
+    {
+      "type": "knob",
+      "x": 451,
+      "y": 144,
+      "name": "oct1",
+      "r": 20,
+      "caption": "OCTAVE",
+      "alt": "tune1",
+      "angle": 151
+    },
+    {
+      "type": "pad",
+      "x": 451,
+      "y": 237,
+      "name": "sync",
+      "r": 19,
+      "caption": ""
+    },
+    {
+      "type": "knob",
+      "x": 451,
+      "y": 339,
+      "name": "wave1",
+      "r": 20,
+      "caption": "WAVEFORM",
+      "alt": "",
+      "angle": 145
+    },
+    {
+      "type": "jack",
+      "x": 507.5,
+      "y": 58,
+      "name": "-Pitch2",
+      "r": 12,
+      "caption": "PITCH IN"
+    },
+    {
+      "type": "jack",
+      "x": 541.5,
+      "y": 58,
+      "name": "+VCO2",
+      "r": 12,
+      "caption": "WAVE OUT"
+    },
+    {
+      "type": "jack",
+      "x": 507.5,
+      "y": 92,
+      "name": "-PWM2",
+      "r": 12,
+      "caption": "PWM IN"
+    },
+    {
+      "type": "jack",
+      "x": 541.5,
+      "y": 92,
+      "name": "-FM2",
+      "r": 12,
+      "caption": "LIN FM IN"
+    },
+    {
+      "type": "knob",
+      "x": 524.5,
+      "y": 144,
+      "name": "oct2",
+      "r": 20,
+      "caption": "OCTAVE",
+      "alt": "",
+      "angle": 151
+    },
+    {
+      "type": "knob",
+      "x": 524.5,
+      "y": 237,
+      "name": "tune2",
+      "r": 20,
+      "caption": "FREQUENCY",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "led",
+      "x": 525.5,
+      "y": 280,
+      "name": "sync1",
+      "r": 4
+    },
+    {
+      "type": "knob",
+      "x": 524.5,
+      "y": 339,
+      "name": "wave2",
+      "r": 20,
+      "caption": "WAVEFORM",
+      "alt": "",
+      "angle": 145
+    },
+    {
+      "type": "jack",
+      "x": 581,
+      "y": 58,
+      "name": "-Pitch3",
+      "r": 12,
+      "caption": "PITCH IN"
+    },
+    {
+      "type": "jack",
+      "x": 615,
+      "y": 58,
+      "name": "+VCO3",
+      "r": 12,
+      "caption": "WAVE OUT"
+    },
+    {
+      "type": "jack",
+      "x": 581,
+      "y": 92,
+      "name": "-PWM3",
+      "r": 12,
+      "caption": "PWM IN"
+    },
+    {
+      "type": "jack",
+      "x": 615,
+      "y": 92,
+      "name": "-FM3",
+      "r": 12,
+      "caption": "LIN FM IN"
+    },
+    {
+      "type": "knob",
+      "x": 598,
+      "y": 144,
+      "name": "oct3",
+      "r": 20,
+      "caption": "OCTAVE",
+      "alt": "",
+      "angle": 151
+    },
+    {
+      "type": "knob",
+      "x": 598,
+      "y": 237,
+      "name": "tune3",
+      "r": 20,
+      "caption": "FREQUENCY",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "led",
+      "x": 599,
+      "y": 280,
+      "name": "sync2",
+      "r": 4
+    },
+    {
+      "type": "knob",
+      "x": 598,
+      "y": 339,
+      "name": "wave3",
+      "r": 20,
+      "caption": "WAVEFORM",
+      "alt": "",
+      "angle": 145
+    },
+    {
+      "type": "jack",
+      "x": 654.5,
+      "y": 58,
+      "name": "-Pitch4",
+      "r": 12,
+      "caption": "PITCH IN"
+    },
+    {
+      "type": "jack",
+      "x": 688.5,
+      "y": 58,
+      "name": "+VCO4",
+      "r": 12,
+      "caption": "WAVE OUT"
+    },
+    {
+      "type": "jack",
+      "x": 654.5,
+      "y": 92,
+      "name": "-PWM4",
+      "r": 12,
+      "caption": "PWM IN"
+    },
+    {
+      "type": "jack",
+      "x": 688.5,
+      "y": 92,
+      "name": "-FM4",
+      "r": 12,
+      "caption": "LIN FM IN"
+    },
+    {
+      "type": "knob",
+      "x": 671.5,
+      "y": 144,
+      "name": "oct4",
+      "r": 20,
+      "caption": "OCTAVE",
+      "alt": "",
+      "angle": 151
+    },
+    {
+      "type": "knob",
+      "x": 671.5,
+      "y": 237,
+      "name": "tune4",
+      "r": 20,
+      "caption": "FREQUENCY",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "led",
+      "x": 672.5,
+      "y": 280,
+      "name": "sync3",
+      "r": 4
+    },
+    {
+      "type": "knob",
+      "x": 671.5,
+      "y": 339,
+      "name": "wave4",
+      "r": 20,
+      "caption": "WAVEFORM",
+      "alt": "",
+      "angle": 145
+    },
+    {
+      "type": "jack",
+      "x": 735,
+      "y": 76,
+      "name": "-Noise",
+      "r": 12,
+      "caption": "NOISE IN"
+    },
+    {
+      "type": "jack",
+      "x": 833,
+      "y": 76,
+      "name": "+Mixer",
+      "r": 12,
+      "caption": "OUTPUT"
+    },
+    {
+      "type": "knob",
+      "x": 783,
+      "y": 144,
+      "name": "noise",
+      "r": 21,
+      "caption": "NOISE",
+      "alt": "drive",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 766,
+      "y": 58,
+      "name": "-Mix1",
+      "r": 12,
+      "caption": "OSC 1 IN"
+    },
+    {
+      "type": "knob",
+      "x": 747,
+      "y": 237,
+      "name": "level1",
+      "r": 20,
+      "caption": "OSCILLATOR 1",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 800,
+      "y": 58,
+      "name": "-Mix2",
+      "r": 12,
+      "caption": "OSC 2 IN"
+    },
+    {
+      "type": "knob",
+      "x": 819,
+      "y": 237,
+      "name": "level2",
+      "r": 20,
+      "caption": "OSCILLATOR 2",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 766,
+      "y": 92,
+      "name": "-Mix3",
+      "r": 12,
+      "caption": "OSC 3 IN"
+    },
+    {
+      "type": "knob",
+      "x": 747,
+      "y": 339,
+      "name": "level3",
+      "r": 20,
+      "caption": "OSCILLATOR 3",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 800,
+      "y": 92,
+      "name": "-Mix4",
+      "r": 12,
+      "caption": "OSC 4 IN"
+    },
+    {
+      "type": "knob",
+      "x": 819,
+      "y": 339,
+      "name": "level4",
+      "r": 20,
+      "caption": "OSCILLATOR 4",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 880,
+      "y": 58,
+      "name": "-FilterIn",
+      "r": 12,
+      "caption": "VCF 1 IN"
+    },
+    {
+      "type": "jack",
+      "x": 933,
+      "y": 58,
+      "name": "-Filter2",
+      "r": 12,
+      "caption": "VCF 2 IN"
+    },
+    {
+      "type": "jack",
+      "x": 986,
+      "y": 58,
+      "name": "+FilterL",
+      "r": 12,
+      "caption": "VCF 1 OUT",
+      "alternate": "DelayL"
+    },
+    {
+      "type": "jack",
+      "x": 1039,
+      "y": 58,
+      "name": "+FilterR",
+      "r": 12,
+      "caption": "VCF 2 OUT",
+      "alternate": "DelayR"
+    },
+    {
+      "type": "jack",
+      "x": 906,
+      "y": 92,
+      "name": "-Cut1",
+      "r": 12,
+      "caption": "CUTOFF 1 IN"
+    },
+    {
+      "type": "jack",
+      "x": 959,
+      "y": 92,
+      "name": "-Cut2",
+      "r": 12,
+      "caption": "CUTOFF 2 IN"
+    },
+    {
+      "type": "jack",
+      "x": 1013,
+      "y": 92,
+      "name": "-EnvAmt",
+      "r": 12,
+      "caption": "ENV AMT IN"
+    },
+    {
+      "type": "knob",
+      "x": 959,
+      "y": 152,
+      "name": "cutoff",
+      "r": 28,
+      "caption": "CUTOFF",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 893,
+      "y": 194,
+      "name": "res1",
+      "r": 21,
+      "caption": "RESONANCE 1",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1025,
+      "y": 194,
+      "name": "res2",
+      "r": 21,
+      "caption": "RESONANCE 2",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "toggle",
+      "x": 959,
+      "y": 237,
+      "name": "topology",
+      "r": 14,
+      "caption": ""
+    },
+    {
+      "type": "knob",
+      "x": 893,
+      "y": 280,
+      "name": "spacing",
+      "r": 21,
+      "caption": "SPACING",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1025,
+      "y": 280,
+      "name": "contour",
+      "r": 21,
+      "caption": "ENVELOPE AMT",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 959,
+      "y": 339,
+      "name": "tracking",
+      "r": 21,
+      "caption": "KB TRACKING",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 1086,
+      "y": 58,
+      "name": "-Mult2",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "jack",
+      "x": 1086,
+      "y": 92,
+      "name": "+Mult2",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "jack",
+      "x": 1120,
+      "y": 58,
+      "name": "+Mult2",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "jack",
+      "x": 1120,
+      "y": 92,
+      "name": "+Mult2",
+      "r": 12,
+      "caption": ""
+    },
+    {
+      "type": "knob",
+      "x": 1103,
+      "y": 144,
+      "name": "atten3",
+      "r": 20,
+      "caption": "ATTENUATOR",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 1086,
+      "y": 190,
+      "name": "-AttIn3",
+      "r": 12,
+      "caption": "INPUT"
+    },
+    {
+      "type": "jack",
+      "x": 1120,
+      "y": 190,
+      "name": "+Att3",
+      "r": 12,
+      "caption": "OUTPUT"
+    },
+    {
+      "type": "jack",
+      "x": 1103,
+      "y": 221,
+      "name": "-AttCV3",
+      "r": 12,
+      "caption": "CV IN"
+    },
+    {
+      "type": "knob",
+      "x": 1103,
+      "y": 280,
+      "name": "auxRate",
+      "r": 20,
+      "caption": "LFO RATE",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "jack",
+      "x": 1086,
+      "y": 324,
+      "name": "-AuxRate",
+      "r": 12,
+      "caption": "RATE IN"
+    },
+    {
+      "type": "jack",
+      "x": 1120,
+      "y": 324,
+      "name": "+Aux",
+      "r": 12,
+      "caption": "TRI OUT"
+    },
+    {
+      "type": "jack",
+      "x": 1103,
+      "y": 355,
+      "name": "+AuxSquare",
+      "r": 12,
+      "caption": "SQUARE OUT"
+    },
+    {
+      "type": "jack",
+      "x": 1179,
+      "y": 58,
+      "name": "-FGate",
+      "r": 12,
+      "caption": "TRIGGER IN"
+    },
+    {
+      "type": "jack",
+      "x": 1251,
+      "y": 58,
+      "name": "+FilterEG",
+      "r": 12,
+      "caption": "ENV OUT"
+    },
+    {
+      "type": "jack",
+      "x": 1215,
+      "y": 92,
+      "name": "+End1",
+      "r": 12,
+      "caption": "END ENV OUT"
+    },
+    {
+      "type": "knob",
+      "x": 1179,
+      "y": 143,
+      "name": "fAttack",
+      "r": 20,
+      "caption": "ATTACK",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1179,
+      "y": 242,
+      "name": "fDecay",
+      "r": 20,
+      "caption": "DECAY",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1179,
+      "y": 339,
+      "name": "fRelease",
+      "r": 20,
+      "caption": "RELEASE",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "slider",
+      "x": 1251,
+      "y": 229,
+      "name": "fSustain",
+      "r": 29,
+      "caption": "SUSTAIN"
+    },
+    {
+      "type": "jack",
+      "x": 1323,
+      "y": 58,
+      "name": "-AGate",
+      "r": 12,
+      "caption": "TRIGGER IN"
+    },
+    {
+      "type": "jack",
+      "x": 1395,
+      "y": 58,
+      "name": "+AmpEG",
+      "r": 12,
+      "caption": "ENV OUT"
+    },
+    {
+      "type": "jack",
+      "x": 1359,
+      "y": 92,
+      "name": "+End2",
+      "r": 12,
+      "caption": "END ENV OUT"
+    },
+    {
+      "type": "knob",
+      "x": 1323,
+      "y": 143,
+      "name": "aAttack",
+      "r": 20,
+      "caption": "ATTACK",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1323,
+      "y": 242,
+      "name": "aDecay",
+      "r": 20,
+      "caption": "DECAY",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1323,
+      "y": 339,
+      "name": "aRelease",
+      "r": 20,
+      "caption": "RELEASE",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "slider",
+      "x": 1395,
+      "y": 229,
+      "name": "aSustain",
+      "r": 29,
+      "caption": "SUSTAIN"
+    },
+    {
+      "type": "jack",
+      "x": 1459,
+      "y": 73,
+      "name": "-DelayFB",
+      "r": 12,
+      "caption": "FB CV"
+    },
+    {
+      "type": "jack",
+      "x": 1492,
+      "y": 55,
+      "name": "-Delay1",
+      "r": 12,
+      "caption": "DELAY 1 IN"
+    },
+    {
+      "type": "jack",
+      "x": 1527,
+      "y": 55,
+      "name": "-Delay2",
+      "r": 12,
+      "caption": "DELAY 2 IN"
+    },
+    {
+      "type": "jack",
+      "x": 1560,
+      "y": 73,
+      "name": "-DelayMix",
+      "r": 12,
+      "caption": "MIX IN"
+    },
+    {
+      "type": "jack",
+      "x": 1492,
+      "y": 90,
+      "name": "-Time1",
+      "r": 12,
+      "caption": "TIME 1 IN"
+    },
+    {
+      "type": "jack",
+      "x": 1527,
+      "y": 90,
+      "name": "-Time2",
+      "r": 12,
+      "caption": "TIME 2 IN"
+    },
+    {
+      "type": "knob",
+      "x": 1509,
+      "y": 143,
+      "name": "time",
+      "r": 21,
+      "caption": "TIME",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "led",
+      "x": 1510,
+      "y": 184,
+      "name": "delay",
+      "r": 4
+    },
+    {
+      "type": "knob",
+      "x": 1472,
+      "y": 210,
+      "name": "spread",
+      "r": 20,
+      "caption": "SPACING",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1545,
+      "y": 210,
+      "name": "feedback",
+      "r": 20,
+      "caption": "FEEDBACK",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "knob",
+      "x": 1509,
+      "y": 280,
+      "name": "mix",
+      "r": 20,
+      "caption": "MIX",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "pad",
+      "x": 1488,
+      "y": 339,
+      "name": "delayTap",
+      "r": 19,
+      "caption": "SYNC / TAP"
+    },
+    {
+      "type": "pad",
+      "x": 1526,
+      "y": 339,
+      "name": "ping",
+      "r": 19,
+      "caption": "PING PONG"
+    },
+    {
+      "type": "jack",
+      "x": 1608,
+      "y": 55,
+      "name": "-Vca1",
+      "r": 12,
+      "caption": "VCA 1 IN"
+    },
+    {
+      "type": "jack",
+      "x": 1642,
+      "y": 55,
+      "name": "-Vca2",
+      "r": 12,
+      "caption": "VCA 2 IN"
+    },
+    {
+      "type": "jack",
+      "x": 1608,
+      "y": 89,
+      "name": "-Amp1",
+      "r": 12,
+      "caption": "VCA 1 CV IN"
+    },
+    {
+      "type": "jack",
+      "x": 1642,
+      "y": 89,
+      "name": "-Amp2",
+      "r": 12,
+      "caption": "VCA 2 CV IN"
+    },
+    {
+      "type": "knob",
+      "x": 1624,
+      "y": 143,
+      "name": "volume",
+      "r": 21,
+      "caption": "MAIN VOLUME",
+      "alt": "quality",
+      "angle": 270
+    },
+    {
+      "type": "toggle",
+      "x": 1624,
+      "y": 211,
+      "name": "ampMode",
+      "r": 14,
+      "caption": "VCA MODE"
+    },
+    {
+      "type": "toggle",
+      "x": 1624,
+      "y": 279,
+      "name": "voices",
+      "r": 14,
+      "caption": "VOICE MODE"
+    },
+    {
+      "type": "pad",
+      "x": 1624,
+      "y": 339,
+      "name": "retrig",
+      "r": 19,
+      "caption": "MULTI TRIG"
+    },
+    {
+      "type": "knob",
+      "x": 79,
+      "y": 487,
+      "name": "glide",
+      "r": 22,
+      "caption": "GLIDE",
+      "alt": "",
+      "angle": 270
+    },
+    {
+      "type": "pad",
+      "x": 132,
+      "y": 490,
+      "name": "play",
+      "r": 19,
+      "caption": ""
+    },
+    {
+      "type": "pad",
+      "x": 168,
+      "y": 490,
+      "name": "hold",
+      "r": 19,
+      "caption": ""
+    },
+    {
+      "type": "pad",
+      "x": 204,
+      "y": 490,
+      "name": "tap",
+      "r": 19,
+      "caption": ""
+    },
+    {
+      "type": "wheel",
+      "x": 98,
+      "y": 609,
+      "name": "pitch",
+      "r": 20
+    },
+    {
+      "type": "wheel",
+      "x": 172,
+      "y": 609,
+      "name": "mod",
+      "r": 20
+    }
+  ]
+}

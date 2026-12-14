@@ -15,6 +15,40 @@ int main() {
   k.sustain(false);
   if (k.last != 63)
     return 3;
+  {
+    Patch p;
+    Engine e;
+    p.value[mode] = 2;
+    p.value[direction] = 1;
+    p.value[sequencer] = 4;
+    p.value[seq4Step7] = -25;
+    e.keys.note(48, 1);
+    e.step = 8;
+    e.tick(p);
+    if (e.index != 6 || e.volts[1] != 0)
+      return 7;
+    e.step = 4;
+    e.clock = .83;
+    p.value[ties4] = 1 << 4;
+    e.tick(p);
+    if (e.volts[1] != 5)
+      return 8;
+    p.value[ties4] = 0;
+    e.tick(p);
+    if (e.volts[1] != 0)
+      return 9;
+    p.value[ratchets4] = 1 << 4;
+    e.tick(p);
+    if (e.volts[1] != 5)
+      return 10;
+    for (int n = 0; n < 60; ++n)
+      e.keys.note(n, 1);
+    p.value[mode] = 1;
+    e.step = 45;
+    e.tick(p);
+    if (e.index != 45)
+      return 11;
+  }
   for (int n = 0; n < int(std::size(names)); n++) {
     Engine e;
     auto p = preset(n);

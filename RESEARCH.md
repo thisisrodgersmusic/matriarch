@@ -11,3 +11,11 @@ Fuente de partida única para atribuciones al aparato: especificación aportada,
 |BBD|Cadena equivalente de 4096 transferencias a doble reloj, conservar carga de cada muestra hasta su salida con pérdida acumulada. Filtrar entrada y reconstrucción según reloj.|Contar chips y medir ruido, sangrado y respuesta por tiempo.|
 |Salida|U40 y U39, mezcla lineal y polo RC de salida. No se conoce dónde aplicar los capacitores reportados.|Medir impedancia, ganancia y frecuencia de corte con carga.|
 |CV|Fuentes ideales, tensiones virtuales, entrada desconecta su normalización. Una muestra de retardo por conexión.|Confirmar inventario, niveles, sumadores y cargas de los 90 puntos.|
+
+## Controles de la fotografía frontal
+
+La lectura del panel permite identificar destinos, pero no las leyes de voltaje ni la lógica de firmware. La revisión 0.1.2 propone resets de fase al desbordar el maestro, FM lineal normalizada, modulación de reloj exponencial y múltiplos ideales con una muestra por ruta. Los finales de envolvente se aproximan con un pulso de 5 ms al terminar la descarga. El S&H captura ruido al inicio de cada ciclo. Los controles de secuencia operan sobre cuatro patrones de ocho pasos. Estas decisiones se deben cotejar con barridos de CV, resets y capturas de gate de una unidad real.
+
+## Referencias de presets
+
+El [registro de Clásicos](Research/Sources/CLASSICS.md) separa la información histórica consultada de los ajustes propios de síntesis.

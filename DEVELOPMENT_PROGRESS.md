@@ -11,3 +11,11 @@
 ## Panel suministrado
 
 Se conservaron las coordenadas originales de 1648 × 928 en Assets/Graphics/Panel.svg. Solo se retiraron los dos textos de marca. La imagen incrustada de 3296 × 1856 se genera con Inkscape para conservar tipografías y degradados entre plataformas. El editor anterior permanece como vista avanzada. El motor y los identificadores de estado no cambian.
+
+## Versión 0.1.2
+
+Se reemplazó la interfaz de dos vistas por un único frontal con 49 teclas, ruedas, 74 conectores, 2 faders y controles de interpretación. El SVG sin marcas se conserva como referencia histórica. El generador de la ilustración frontal también produce las coordenadas del editor.
+
+Se ampliaron el motor a 28 fuentes y 46 destinos, la sincronización de los VCO y las opciones de modulación. Hay cuatro patrones de ocho pasos con grabación desde la pantalla, silencio, ligadura y repetición. El estado mantiene el orden de los parámetros originales y el rango de automatización de los cables mediante selectores auxiliares para las fuentes nuevas.
+
+La franja permite cambiar de banco y categoría, marcar favoritos y guardar sin abrir ventanas. Se añadieron doce sonidos independientes de los doce de fábrica y de Init. [Validación y medidas](VALIDATION_REPORT.md) recoge las pruebas ejecutadas, incluidas las de compatibilidad y gestos.

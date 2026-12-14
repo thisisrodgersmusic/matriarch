@@ -1,6 +1,6 @@
-# Compilación 0.1
+# Compilación 0.1.2
 
-- Verificados en Linux x86_64 con CMake 3.31.6, Ninja 1.13.2 y JUCE 8.0.6 los destinos Standalone y VST3. JUCE generó el manifiesto VST3. Se probó el procesador y se inspeccionó la captura del editor, sin DAW, pantalla interactiva ni dispositivo de audio. La apertura y guardado mediante diálogo de archivos queda sin prueba interactiva.
-- Scripts/Build/cloud.sh prepara dependencias de usuario fuera del checkout. Se ejecutó dos veces. APT emitió advertencias de permisos de limpieza de su caché global. No se requirió instalación global. Scripts/Build/verify.sh configura, compila y ejecuta CTest. No hay servicios persistentes.
-- .github/workflows/mac.yml prepara compilación universal, CTest, verificación lipo, pkgbuild y auval. Scripts/Packaging/mac.sh pasó bash -n. No se ha ejecutado el flujo de GitHub Actions ni se han obtenido artefactos Apple. Quedan pendientes pluginval para AU y VST3, prueba en Logic Pro, instalación limpia del PKG, firma, notarización y revisión de licencias.
-- Los commits locales y el borrador del entorno se gestionan por separado. La publicación del entorno no equivale a enviar commits a GitHub.
+- Linux x86_64 con CMake 3.31.6, Ninja 1.13.2 y JUCE 8.0.6. Se compilaron Standalone y VST3, se generó el manifiesto y pasaron las seis pruebas de CTest con `bash Scripts/Build/verify.sh`. La prueba adicional de interacción y captura se ejecutó con `build-cloud/host Documentation/Panel.png`. La regresión de tonos se ejecutó con Python y NumPy.
+- `Scripts/Build/cloud.sh` prepara dependencias de usuario fuera del checkout. Sin servicios persistentes. La imagen y la disposición de los controles están incluidas en la compilación.
+- [Universal macOS](https://github.com/thisisrodgersmusic/matriarch/actions/workflows/mac.yml) ejecuta la compilación universal, CTest, verificación de ambas arquitecturas, creación del PKG, comprobación de su contenido y auval. Consulta el resultado del trabajo asociado al commit. El artefacto puede subirse incluso si falla auval.
+- Quedan pendientes prueba interactiva en Logic Pro, pluginval, instalación limpia, firma de distribución, notarización y revisión de licencias.

@@ -1,541 +1,603 @@
 #include "PluginProcessor.h"
+#include "UI/PresetBrowser/Browser.h"
 #include <BinaryData.h>
+
 namespace {
 using namespace juce;
-using PointF = Point<float>;
-constexpr uint32 paints[] = {0xffb29264, 0xff97bbc4, 0xff97bbc4, 0xffe59250,
-                             0xff9aa985, 0xffdfb864, 0xffaf92b1, 0xffbac4be};
-struct Dial : LookAndFeel_V4 {
-  void drawRotarySlider(Graphics &g, int x, int y, int w, int h, float pos,
-                        float start, float stop, Slider &) override {
-    float r = jmin(w, h) * .38f;
-    PointF c(x + w * .5f, y + h * .5f);
-    g.setColour(Colour(0xff202124));
-    for (int i = 0; i <= 10; i++) {
-      auto a = std::lerp(start, stop, i * .1f);
-      g.drawLine({c.getPointOnCircumference(r + 2, a),
-                  c.getPointOnCircumference(r + (i % 5 ? 4 : 6), a)},
-                 1.3f);
+using Pt = Point<float>;
+
+constexpr int width = 1712, height = 752;
+int keyFor(const String &name) {
+  for (int i = 0; i < lab::count; i++)
+    if (name == lab::specs[i].id)
+      return i;
+  return -1;
+}
+struct Control {
+  String type, name, label;
+  Pt p;
+  float r, angle;
+  int key, alt, port = -1, alternate = -1;
+  bool output = false;
+  explicit Control(const var &data)
+      : type(data["type"].toString()), name(data["name"].toString()),
+        label(data["caption"].toString()),
+        p(float(data["x"]), float(data["y"])), r(data["r"]),
+        angle(data["angle"]), key(keyFor(name)),
+        alt(keyFor(data["alt"].toString())) {
+    if (type == "jack") {
+      output = name.startsWithChar('+');
+      int size = output ? lab::sources : lab::targets;
+      auto names = output ? lab::outputs : lab::inputs;
+      for (int i = 0; i < size; i++)
+        if (name.substring(1) == names[i])
+          port = i;
+      if (output && data.hasProperty("alternate"))
+        for (int i = 0; i < lab::sources; ++i)
+          if (data["alternate"].toString() == lab::outputs[i])
+            alternate = i;
+      jassert(port >= 0);
     }
-    g.setColour(Colours::black.withAlpha(.35f));
-    g.fillEllipse(c.x - r, c.y - r + 2, 2 * r, 2 * r);
-    g.setColour(Colour(0xff171717));
-    g.fillEllipse(c.x - r, c.y - r, 2 * r, 2 * r);
-    g.setGradientFill(ColourGradient(Colour(0xff63605a), c.x, c.y - r,
-                                     Colour(0xff101111), c.x, c.y + r, false));
-    g.fillEllipse(c.x - r + 3, c.y - r + 3, 2 * r - 6, 2 * r - 6);
-    g.setColour(Colours::ivory);
-    float a = std::lerp(start, stop, pos);
-    g.drawLine({c.getPointOnCircumference(3.f, a),
-                c.getPointOnCircumference(r - 1, a)},
-               2.6f);
+  }
+  bool contains(Pt a) const {
+    auto d = a - p;
+    if (type == "slider" || type == "wheel")
+      return std::abs(d.x) < r && std::abs(d.y) < 76;
+    if (type == "pad")
+      return std::max(std::abs(d.x), std::abs(d.y)) < r;
+    return type != "led" &&
+           d.getDistanceFromOrigin() < r + (type == "knob" ? 4 : 0);
   }
 };
-class Panel final : public Component,
-                    private MidiKeyboardState::Listener,
-                    private Timer {
-  Processor &proc;
-  MidiKeyboardState keys;
-  MidiKeyboardComponent keyboard{keys,
-                                 MidiKeyboardComponent::horizontalKeyboard};
-  ComboBox bank;
-  TextButton hide{"Cables"};
-  TextButton open{"Open"}, save{"Save as"};
-  std::unique_ptr<FileChooser> chooser;
-  Label hint;
-  void filePreset(bool writing) {
-    chooser = std::make_unique<FileChooser>(
-        writing ? "Save patch" : "Open patch", File{}, "*.mlab");
-    int flags = writing ? FileBrowserComponent::saveMode |
-                              FileBrowserComponent::warnAboutOverwriting
-                        : FileBrowserComponent::openMode |
-                              FileBrowserComponent::canSelectFiles;
-    chooser->launchAsync(flags, [this, writing](const FileChooser &browser) {
-      auto file = browser.getResult();
-      if (file == File{})
-        return;
-      MemoryBlock data;
-      bool ok = false;
-      if (writing) {
-        proc.getStateInformation(data);
-        ok = file.replaceWithData(data.getData(), data.getSize());
-      } else if (file.getSize() > 0 && file.getSize() < 1024 * 1024 &&
-                 file.loadFileAsData(data)) {
-        auto xml = AudioProcessor::getXmlFromBinary(data.getData(),
-                                                    int(data.getSize()));
-        if (xml && xml->hasTagName("MatriarchV1")) {
-          proc.setStateInformation(data.getData(), int(data.getSize()));
-          ok = true;
-        }
-      }
-      hint.setText(ok ? file.getFileName() : String("Patch file error"),
-                   dontSendNotification);
-    });
-  }
-  Dial dial;
-  Slider knobs[lab::count];
-  using Link = AudioProcessorValueTreeState::SliderAttachment;
-  std::unique_ptr<Link> links[lab::count];
-  int from = -1;
-  PointF end;
-  static PointF socket(int i, bool out) {
-    return {24.f + (1232.f * i) / (out ? lab::sources - 1 : lab::targets - 1),
-            out ? 88.f : 145.f};
-  }
-  static int hit(PointF p, bool out) {
-    for (int i = 0; i < (out ? lab::sources : lab::targets); i++)
-      if (p.getDistanceFrom(socket(i, out)) < 14)
-        return i;
-    return -1;
-  }
-  void handleNoteOn(MidiKeyboardState *, int, int n, float v) override {
-    proc.keyboard[n] = jmax(1, roundToInt(127 * v));
-  }
-  void handleNoteOff(MidiKeyboardState *, int, int n, float) override {
-    proc.keyboard[n] = 0;
-  }
-  void timerCallback() override { repaint(0, 55, 1280, 112); }
-  void mouseDown(const MouseEvent &e) override {
-    if (e.position.y < 52 && e.position.x < 320) {
-      back();
-      return;
-    }
-    from = hit(e.position, true);
-    end = e.position;
-    int i = hit(end, false);
-    if (i >= 0)
-      proc.set(lab::count + i, 0);
-  }
-  void mouseDrag(const MouseEvent &e) override {
-    end = e.position;
-    repaint();
-  }
-  void mouseUp(const MouseEvent &e) override {
-    int i = hit(e.position, false);
-    if (i >= 0 && from >= 0)
-      proc.set(lab::count + i, float(from + 1));
-    from = -1;
-    repaint();
-  }
-  void mouseMove(const MouseEvent &e) override {
-    auto i = hit(e.position, false);
-    int src = i >= 0 ? proc.patch().wires[i] : 0;
-    hint.setText(src ? String(lab::outputs[src - 1]) + "  >  " + lab::inputs[i]
-                     : "OUT to IN   /   Click input to unplug",
-                 dontSendNotification);
-  }
+void glow(Graphics &g, Pt p, float radius, Colour c) {
+  g.setGradientFill(
+      ColourGradient(c, p, c.withAlpha(0.f), p.translated(radius, 0), true));
+  g.fillEllipse(p.x - radius, p.y - radius, radius * 2, radius * 2);
+}
+void paintLine(Graphics &g, Pt a, Pt b, float w, Colour c) {
+  g.setColour(c);
+  Path line;
+  line.startNewSubPath(a);
+  line.lineTo(b);
+  g.strokePath(
+      line, PathStrokeType(w, PathStrokeType::curved, PathStrokeType::rounded));
+}
 
-public:
-  std::function<void()> back;
-  void savePatch() { filePreset(true); }
-  void openPatch() { filePreset(false); }
-  Panel(Processor &p) : proc(p) {
-    setSize(1280, 720);
-    addAndMakeVisible(bank);
-    bank.setBounds(348, 11, 226, 30);
-    for (int i = 0; i < int(std::size(lab::names)); i++)
-      bank.addItem(lab::names[i], i + 1);
-    bank.setTextWhenNothingSelected("Load preset");
-    bank.onChange = [this] {
-      if (bank.getSelectedId())
-        proc.load(bank.getSelectedId() - 1);
-      bank.setSelectedId(0, dontSendNotification);
-    };
-    addAndMakeVisible(hide);
-    hide.setBounds(590, 11, 96, 30);
-    hide.setClickingTogglesState(true);
-    addAndMakeVisible(hint);
-    hint.setBounds(880, 11, 390, 30);
-    addAndMakeVisible(open);
-    addAndMakeVisible(save);
-    open.setBounds(696, 11, 75, 30);
-    save.setBounds(778, 11, 89, 30);
-    open.onClick = [this] { filePreset(false); };
-    save.onClick = [this] { filePreset(true); };
-    hint.setText("OUT to IN   /   Click input to unplug", dontSendNotification);
-    for (int i = 0; i < lab::count; i++) {
-      auto &s = knobs[i];
-      addAndMakeVisible(s);
-      int x = 16 + i / 8 * 156 + i % 2 * 77, y = 192 + i % 8 / 2 * 90;
-      s.setBounds(x, y + 16, 76, 71);
-      s.setSliderStyle(Slider::RotaryHorizontalVerticalDrag);
-      s.setRotaryParameters(float(lab::pi * 7 / 6), float(lab::pi * 17 / 6),
-                            true);
-      s.setTextBoxStyle(Slider::TextBoxBelow, false, 64, 17);
-      s.setColour(Slider::rotarySliderFillColourId, Colours::ivory);
-      s.setColour(Slider::rotarySliderOutlineColourId, Colours::black);
-      s.setColour(Slider::thumbColourId, Colours::black);
-      s.setColour(Slider::textBoxTextColourId, Colours::black);
-      s.setColour(Slider::textBoxOutlineColourId, Colours::transparentBlack);
-      links[i] = std::make_unique<Link>(proc.state, Processor::id(i), s);
-      s.setLookAndFeel(&dial);
-      s.textFromValueFunction = [i](double d) -> String {
-        int n = roundToInt(d);
-        if (i == lab::mode)
-          return StringArray{"Keys", "Arp", "Seq"}[n];
-        if (i == lab::voices)
-          return String(1 << n);
-        if (i == lab::topology)
-          return StringArray{"Series", "Parallel", "Stereo"}[n];
-        if (i == lab::quality)
-          return StringArray{"Eco", "Std", "High"}[n];
-        if (i == lab::ampMode)
-          return StringArray{"Env", "Split", "Drone"}[n];
-        if (i >= lab::wave1 && i <= lab::wave4 && (i - lab::wave1) % 4 == 0)
-          return StringArray{"Tri", "Saw", "Square", "Pulse"}[n];
-        if (i >= lab::step1 && n == -25)
-          return "Rest";
-        return String(d, lab::specs[i].step ? 0 : std::abs(d) >= 100 ? 1 : 3);
-      };
-      s.updateText();
+// Geometry matches the 29 white and 20 black keys on the reference keybed.
+Rectangle<float> keyRect(int n) {
+  constexpr float w = 1422.f / 29;
+  constexpr int white[] = {0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6};
+  int i = white[n % 12] + n / 12 * 7;
+  float x = 234 + w * i;
+  if (n % 12 == 1 || n % 12 == 3 || n % 12 == 6 || n % 12 == 8 || n % 12 == 10)
+    return {x - 14, 444, 28, 193};
+  return {x, 444, w, 294};
+}
+int noteAt(Pt pt) {
+  for (int pass : {0, 1})
+    for (int i = 0; i < 49; i++) {
+      auto k = keyRect(i);
+      if ((k.getWidth() < 30) == (pass == 0) && k.contains(pt))
+        return i + 36;
     }
-    keys.addListener(this);
-    addAndMakeVisible(keyboard);
-    keyboard.setBounds(16, 562, 1248, 158);
-    keyboard.setAvailableRange(36, 84);
-    keyboard.setKeyWidth(1248.f / 29);
-    keyboard.setScrollButtonsVisible(false);
-    startTimerHz(25);
-  }
-  ~Panel() override {
-    keys.removeListener(this);
-    for (auto &k : proc.keyboard)
-      k = 0;
-  }
-  void paint(Graphics &g) override {
-    g.fillAll(Colour(0xff1c2021));
-    g.setColour(Colours::ivory);
-    g.setFont(FontOptions(24, Font::bold));
-    g.drawText("<  BACK", 22, 0, 310, 52, Justification::centredLeft);
-    g.setFont(FontOptions(12, Font::bold));
-    for (int i = 0; i < 8; i++) {
-      int x = 16 + 156 * i;
-      g.setColour(Colour(paints[i]));
-      g.fillRect(x, 168, 155, 384);
-      g.setColour(Colours::black);
-      g.drawText(String::fromUTF8(lab::panels[i]), x, 168, 155, 24,
-                 Justification::centred);
-    }
-    for (int i = 0; i < lab::count; i++) {
-      auto r = knobs[i].getBounds();
-      g.drawText(Processor::id(i).toUpperCase(), r.getX(), r.getY() - 16, 76,
-                 16, Justification::centred);
-    }
-    for (bool out : {true, false})
-      for (int i = 0; i < (out ? lab::sources : lab::targets); i++) {
-        auto pt = socket(i, out);
-        g.setColour(out ? Colours::orange : Colours::ivory);
-        g.drawFittedText(out ? lab::outputs[i] : lab::inputs[i], int(pt.x) - 23,
-                         int(pt.y) - 30, 46, 16, Justification::centred, 1);
-        g.fillEllipse(pt.x - 9, pt.y - 9, 18, 18);
-        g.setColour(Colours::black);
-        g.fillEllipse(pt.x - 6, pt.y - 6, 12, 12);
-      }
-    auto cable = [&](int src, PointF to) {
-      auto a = socket(src, true);
-      Path path;
-      path.startNewSubPath(a);
-      path.cubicTo(a.x, 104, to.x, 92, to.x, to.y);
-      g.setColour(Colour::fromHSV(float(src % 7) / 7, .77f, 1, .94f));
-      g.strokePath(path, PathStrokeType(4));
-    };
-    auto patch = proc.patch();
-    if (!hide.getToggleState())
-      for (int i = 0; i < lab::targets; i++)
-        if (patch.wires[i])
-          cable(patch.wires[i] - 1, socket(i, false));
-    if (from >= 0)
-      cable(from, end);
-  }
-};
-// Logical coordinates are the untouched SVG viewBox. All interaction is
-// layered above the embedded render so no system font substitution occurs.
-class Face final : public Component {
-  Processor &proc;
-  Panel &advanced;
-  // Source numbers are the one-based IDs stored in Patch::wires.
-  struct Jack {
-    float x;
-    int id;
-  };
-  static constexpr Jack sends[] = {
-      {166, 1},     {207.5f, 2}, {422, 8},      {463.5f, 14}, {505, 15},
-      {553.5f, 9},  {595, 10},   {636.5f, 11},  {678, 12},    {941, 16},
-      {982.5f, 17}, {1031, 14},  {1072.5f, 15}, {1418.5f, 20}};
-  static constexpr Jack returns[] = {{76, 0},      {117.5f, 1},  {726.5f, 8},
-                                     {768, 9},     {809.5f, 10}, {851, 11},
-                                     {899.5f, 12}, {1121, 17},   {1162.5f, 18}};
-  Jack dragging{0, 0};
-  void cables(Graphics &g) {
-    auto draw = [&](Jack start, PointF end) {
-      Path path;
-      path.startNewSubPath(start.x, 109);
-      float sag = 55 + std::abs(end.x - start.x) * .11f;
-      path.cubicTo(start.x, 109 + sag, end.x, end.y + sag, end.x, end.y);
-      g.setColour(Colours::black.withAlpha(.6f));
-      g.strokePath(path, PathStrokeType(7));
-      g.setColour(Colour::fromHSV((start.id % 7) / 7.f, .8f, 1, 1));
-      g.strokePath(path, PathStrokeType(4));
-    };
-    auto patch = proc.patch();
-    for (auto in : returns)
-      for (auto out : sends)
-        if (patch.wires[in.id] == out.id) {
-          draw(out, {in.x, 109});
-          break;
-        }
-    if (dragging.id)
-      draw(dragging, pos);
-  }
+  return -1;
+}
 
+class Face final : public Component, private Timer {
+  Processor &proc;
+  ui::Browser browser;
   Image art = ImageCache::getFromMemory(BinaryData::Panel_png,
                                         BinaryData::Panel_pngSize);
-  struct Control {
-    float x, y;
-    int key;
-  };
-  static constexpr Control knobs[] = {
-      {95, 260, lab::rate},          {95, 367, lab::modDepth},
-      {95, 528, lab::noise},         {259, 269, lab::tempo},
-      {367, 229, lab::tune1},        {479, 229, lab::tune2},
-      {591, 229, lab::tune3},        {702, 229, lab::tune4},
-      {367, 386, lab::pwm},          {479, 386, lab::pwm},
-      {591, 386, lab::pwm},          {702, 386, lab::pwm},
-      {811, 211, lab::level1},       {811, 295, lab::level2},
-      {811, 379, lab::level3},       {811, 463, lab::level4},
-      {811, 547, lab::noise},        {925, 231, lab::cutoff},
-      {1045.5f, 231, lab::spacing},  {925, 336, lab::res1},
-      {1045.5f, 336, lab::res2},     {925, 441, lab::contour},
-      {1045.5f, 441, lab::contour},  {1162.5f, 216, lab::fAttack},
-      {1162.5f, 315, lab::fDecay},   {1162.5f, 414, lab::fSustain},
-      {1162.5f, 513, lab::fRelease}, {1270.5f, 216, lab::aAttack},
-      {1270.5f, 315, lab::aDecay},   {1270.5f, 414, lab::aSustain},
-      {1270.5f, 513, lab::aRelease}, {1387.5f, 234, lab::time},
-      {1387.5f, 338, lab::feedback}, {1387.5f, 442, lab::mix},
-      {1528.5f, 399, lab::atten1}};
-  static constexpr Control switches[] = {
-      {259, 203, lab::mode},  {367, 322, lab::wave1}, {479, 322, lab::wave2},
-      {591, 322, lab::wave3}, {702, 322, lab::wave4}, {367, 581, lab::oct1},
-      {479, 581, lab::oct2},  {591, 581, lab::oct3},  {702, 581, lab::oct4}};
+  std::vector<Control> controls;
+  std::array<const Control *, lab::sources> outs{};
+  std::array<const Control *, lab::targets> ins{};
+  const Control *drag = nullptr;
+  const Control *over = nullptr;
+  Pt cursor;
   RangedAudioParameter *active = nullptr;
+  int editing = -1;
   float initial = 0;
-  PointF pos;
-  int held = -1;
-  bool playing = false;
-  lab::Patch undo, redo;
-  bool canUndo = false, canRedo = false;
+  int held = -1, lastNote = 48, playNote = -1, writeAt = 0;
+  bool playing = false, hold = false, record = false, alternateCable = false;
+  double lastTap = 0, lastDelayTap = 0;
+  uint64_t latched = 0;
+  lab::Patch cached;
+  uint64_t lit = 0;
+  int step = -1;
+  float pitch = 0, mod = 0, signal = 0;
+
+  struct Snapshot {
+    lab::Patch patch;
+    Processor::Selection selected;
+  };
+  std::optional<Snapshot> undo, redo;
+  Snapshot state() const { return {proc.patch(), proc.selection()}; }
   void remember() {
-    undo = proc.patch();
-    canUndo = true;
-    canRedo = false;
+    undo = state();
+    redo.reset();
   }
-  void restore(const lab::Patch &p) {
-    for (int i = 0; i < lab::count; i++)
-      proc.set(i, float(p.value[i]));
-    for (int i = 0; i < lab::targets; i++)
-      proc.set(lab::count + i, float(p.wires[i]));
-  }
-  static int note(PointF pt) {
-    if (!Rectangle<float>(378, 685, 1226, 227).contains(pt))
-      return -1;
-    constexpr int offsets[] = {0, 2, 4, 5, 7, 9, 11};
-    float key = (pt.x - 378) / 49.04f;
-    int white = jlimit(0, 24, int(key));
-    int boundary = roundToInt(key);
-    if (pt.y < 824 && boundary > 0 && boundary < 25 && boundary % 7 != 0 &&
-        boundary % 7 != 3 && std::abs(key - boundary) * 49.04f < 15)
-      return 36 + 12 * (boundary / 7) + offsets[boundary % 7] - 1;
-    return 36 + 12 * (white / 7) + offsets[white % 7];
-  }
-  void play(int n) {
-    if (held == n)
+  void recall(std::optional<Snapshot> &from, std::optional<Snapshot> &to) {
+    if (!from)
       return;
-    if (held >= 0)
+    to = state();
+    proc.apply(from->patch);
+    proc.select(from->selected);
+    from.reset();
+    browser.sync();
+    repaint();
+  }
+  const Control *hit(Pt p) const {
+    for (auto &c : controls)
+      if (c.contains(p))
+        return &c;
+    return nullptr;
+  }
+  void timerCallback() override {
+    if (!isShowing())
+      return;
+    browser.update();
+    auto patch = proc.patch();
+    auto notes = proc.litKeys.load();
+    auto s = proc.sequenceStep.load();
+    float x = proc.pitchControl.position.load(),
+          y = proc.modControl.position.load(), l = proc.lfoSignal.load();
+    if (patch.value[lab::mode] != 2)
+      record = false;
+    if (cached.value != patch.value || cached.wires != patch.wires) {
+      cached = patch;
+      repaint();
+    }
+    if (lit != notes || pitch != x || mod != y) {
+      lit = notes;
+      pitch = x;
+      mod = y;
+      repaint(40, 432, 1625, 312);
+    }
+    if (s != step) {
+      step = s;
+      repaint(45, 119, 133, 258);
+    }
+    if (std::abs(signal - l) > .04f) {
+      signal = l;
+      repaint(242, 168, 30, 26);
+    }
+  }
+  void key(int n) {
+    if (n == held)
+      return;
+    if (held >= 0 && held != playNote && !hold)
       proc.keyboard[held] = 0;
     held = n;
-    if (n >= 0)
+    if (n >= 0) {
+      lastNote = n;
       proc.keyboard[n] = 110;
-    repaint();
+      if (hold)
+        latched |= uint64_t(1) << (n - 36);
+      if (record) {
+        remember();
+        int bank = int(proc.patch().value[lab::sequencer]);
+        proc.set(lab::firstStep(bank) + writeAt, n - 60);
+        writeAt = (writeAt + 1) % 8;
+      }
+    }
+    repaint(231, 442, 1429, 300);
+  }
+  void clearLatch() {
+    for (int i = 0; i < 49; i++)
+      if ((latched >> i) & 1)
+        if (i + 36 != held && i + 36 != playNote)
+          proc.keyboard[i + 36] = 0;
+    latched = 0;
+  }
+  void wheel(Pt pt) {
+    if (drag->name == "pitch")
+      proc.pitchControl.request =
+          jlimit(0, 16383, roundToInt(8192 * (1 + (drag->p.y - pt.y) / 60)));
+    else
+      proc.modControl.request =
+          jlimit(0, 127, roundToInt(127 * (.5f + (drag->p.y - pt.y) / 121)));
   }
   void release() {
     if (active)
       active->endChangeGesture();
+    if (drag && drag->name == "pitch")
+      proc.pitchControl.request = 8192;
     active = nullptr;
+    editing = -1;
+    drag = nullptr;
+    alternateCable = false;
     playing = false;
-    play(-1);
+    key(-1);
+    browser.setReadout({});
     repaint();
   }
-  void presets() {
-    PopupMenu menu;
-    for (int i = 0; i < int(std::size(lab::names)); i++)
-      menu.addItem(i + 1, lab::names[i]);
-    menu.addSeparator();
-    menu.addItem(100, "Open...");
-    menu.showMenuAsync(PopupMenu::Options().withTargetScreenArea(
-                           localAreaToGlobal(Rectangle<int>(636, 6, 313, 30))),
-                       [self = SafePointer<Face>(this)](int choice) {
-                         if (self == nullptr || !choice)
-                           return;
-                         self->remember();
-                         if (choice == 100)
-                           self->advanced.openPatch();
-                         else
-                           self->proc.load(choice - 1);
-                         self->repaint();
-                       });
+  void pad(const Control &c) {
+    auto p = proc.patch();
+    if (c.name == "hold") {
+      hold = !hold;
+      if (!hold)
+        clearLatch();
+    } else if (c.name == "play") {
+      if (playNote >= 0) {
+        int n = playNote;
+        playNote = -1;
+        if (n != held && !(latched & (uint64_t(1) << (n - 36))))
+          proc.keyboard[n] = 0;
+      } else {
+        playNote = lastNote;
+        proc.keyboard[playNote] = 105;
+      }
+    } else if (c.name == "tap" || c.name == "delayTap") {
+      bool delay = c.name == "delayTap";
+      double &prev = delay ? lastDelayTap : lastTap;
+      double now = Time::getMillisecondCounterHiRes(),
+             seconds = (now - prev) / 1000;
+      if (prev > 0 && seconds > .04 && seconds < 2.1) {
+        remember();
+        proc.set(delay ? lab::time : lab::tempo,
+                 float(delay ? seconds : 60 / seconds));
+      }
+      prev = now;
+    } else if (c.key >= 0) {
+      remember();
+      proc.set(c.key, 1 - p.value[c.key]);
+    } else {
+      remember();
+      int bank = int(p.value[lab::sequencer]);
+      int which = record ? writeAt : jmax(0, step);
+      if (c.name == "rest") {
+        auto k = lab::firstStep(bank) + which;
+        proc.set(k, p.value[k] == -25 ? 0 : -25);
+        if (record)
+          writeAt = (writeAt + 1) % 8;
+      } else {
+        auto k = (c.name == "tie" ? lab::ties1 : lab::ratchets1) + bank - 1;
+        proc.set(k, int(p.value[k]) ^ (1 << which));
+      }
+    }
+  }
+  void flip(const Control &c) {
+    remember();
+    auto p = proc.patch();
+    int value = int(p.value[c.key]);
+    if (c.key == lab::mode) {
+      if (record) {
+        record = false;
+        value = 0;
+      } else if (value == 2) {
+        record = true;
+        writeAt = 0;
+      } else
+        ++value;
+    } else if (c.key == lab::topology)
+      value = value == 0 ? 2 : value == 2 ? 1 : 0;
+    else
+      value = value >= lab::specs[c.key].high ? int(lab::specs[c.key].low)
+                                              : value + 1;
+    proc.set(c.key, value);
+  }
+  void show(const Control *c) {
+    if (!c) {
+      browser.setReadout({});
+      return;
+    }
+    String name = c->label.isEmpty() ? c->name : c->label;
+    int k = editing >= 0 ? editing : c->key;
+    if (k >= 0) {
+      double v = proc.patch().value[k];
+      String val = String(v, lab::specs[k].step ? 0 : 2);
+      if (k == lab::cutoff || k == lab::rate || k == lab::auxRate)
+        val += " Hz";
+      if (k == lab::tempo)
+        val += " BPM";
+      if (k == lab::voices)
+        val = String(1 << int(v));
+      if (k == lab::lfoShape)
+        val = StringArray{"SINE",   "TRI",    "SAW UP", "SAW DOWN",
+                          "SQUARE", "STAIRS", "S/H"}[int(v)];
+      if (k == lab::mode)
+        val = record ? "REC" : StringArray{"KEYS", "ARP", "SEQ"}[int(v)];
+      if (k == lab::topology)
+        val = StringArray{"SERIES", "PARALLEL", "STEREO"}[int(v)];
+      if (c->name.startsWith("wave"))
+        val = StringArray{"TRI", "SAW", "SQUARE", "PULSE"}[int(v)];
+      if (c->name.startsWith("oct") && k == c->key)
+        val = String(8 << 2 >> (int(v) + 2)) + "'";
+      name =
+          (k != c->key ? Processor::id(k).toUpperCase() : name) + "   " + val;
+      if (!active && c->alt >= 0)
+        name += "   /  Alt: " + Processor::id(c->alt);
+    }
+    if (c->type == "jack") {
+      name = (c->output ? "OUT   " : "IN   ") + c->name.substring(1);
+      if (c->alternate >= 0) {
+        auto extra = String(lab::outputs[c->alternate]);
+        name =
+            alternateCable ? "OUT   " + extra : name + "   /   Alt: " + extra;
+      }
+      if (!c->output && c->port >= 0) {
+        auto source = proc.patch().wires[c->port];
+        if (source > 0 && source <= lab::sources)
+          name += String("   <   ") + lab::outputs[source - 1];
+      }
+    }
+    browser.setReadout(name);
+  }
+  void cable(Graphics &g, Pt a, Pt b, int id) {
+    Path path;
+    path.startNewSubPath(a);
+    float sag = jlimit(38.f, 158.f, 38.f + .18f * std::abs(b.x - a.x));
+    path.cubicTo(a.translated(0, sag), b.translated(0, sag), b);
+    Colour colour = Colour::fromHSV(float(id % 7) / 7.f, .81f, .97f, 1);
+    g.setColour(Colours::black.withAlpha(.43f));
+    g.strokePath(path, PathStrokeType(8), AffineTransform::translation(1, 3));
+    g.setColour(colour.darker(.72f));
+    g.strokePath(path, PathStrokeType(7));
+    g.setColour(colour);
+    g.strokePath(path, PathStrokeType(4.6f));
+    g.setColour(colour.brighter(.65f));
+    g.strokePath(path, PathStrokeType(1), AffineTransform::translation(-1, 0));
+    for (auto end : {a, b}) {
+      paintLine(g, end, end.translated(0, 11), 10, colour.darker(.4f));
+      paintLine(g, end.translated(-1, 0), end.translated(-1, 9), 4, colour);
+    }
+  }
+  void renderControl(Graphics &g, const Control &c, const lab::Patch &patch) {
+    auto p = c.p;
+    float x = p.x, y = p.y;
+    auto &v = patch.value;
+    if (&c == over || &c == drag) {
+      g.setColour(Colours::white.withAlpha(.8f));
+      if (c.type == "jack" || c.type == "knob")
+        g.drawEllipse(x - c.r - 1, y - c.r - 1, 2 * c.r + 2, 2 * c.r + 2, 1.4f);
+    }
+    if (c.type == "knob") {
+      float norm = proc.state.getParameter(Processor::id(c.key))->getValue();
+      auto angle = degreesToRadians((norm - .5f) * c.angle);
+      auto a = p.getPointOnCircumference(c.r * .60f, angle),
+           b = p.getPointOnCircumference(c.r * 1.12f, angle);
+      paintLine(g, a, b, 4.8f, Colour(0xff181818));
+      paintLine(g, a, b, 2.6f, Colour(0xfffff9e6));
+    } else if (c.type == "slider") {
+      float h = y + 65 - 130 * v[c.key];
+      g.setColour(Colours::black.withAlpha(.5f));
+      g.fillRoundedRectangle(x - 27, h - 6, 56, 19, 4);
+      g.setGradientFill(ColourGradient(Colour(0xff888686), x, h - 8,
+                                       Colour(0xff151619), x, h + 5, false));
+      g.fillRoundedRectangle(x - 26, h - 8, 52, 16, 2);
+      g.setColour(Colour(0xff121213));
+      g.fillRect(x - 25, h - 5, 50.f, 9.f);
+      paintLine(g, {x - 23, h}, {x + 23, h}, 2, Colours::ivory);
+    } else if (c.type == "toggle") {
+      int value = int(v[c.key]);
+      float direction = c.key == lab::topology ? (value == 0   ? -1
+                                                  : value == 1 ? 1
+                                                               : 0)
+                        : c.key == lab::mode
+                            ? (record       ? 1
+                               : value == 2 ? 0
+                                            : -1)
+                            : value - lab::specs[c.key].low - 1;
+      auto b = p.translated(direction * 11, -3);
+      paintLine(g, p.translated(1, 1), b.translated(1, 2), 8,
+                Colours::black.withAlpha(.46f));
+      paintLine(g, p, b, 7, Colour(0xffaaa7a3));
+      paintLine(g, p.translated(0, -1), b.translated(0, -1), 4, Colours::ivory);
+    } else if (c.type == "led") {
+      float value = c.name == "lfo"     ? .5f + signal * .5f
+                    : c.name == "clock" ? float(step >= 0)
+                    : c.name == "delay" ? float(v[lab::mix])
+                                        : float(v[lab::sync]);
+      if (value > 0) {
+        glow(g, p, 11, Colour(0xffff2507).withAlpha(value * .72f));
+        g.setColour(Colour(0xffff693d).withAlpha(value));
+        g.fillEllipse(x - 2.6f, y - 2.6f, 5.2f, 5.2f);
+      }
+    } else if (c.type == "pad") {
+      bool on = &c == drag;
+      if (c.key >= 0)
+        on |= v[c.key] != 0;
+      if (c.name == "play")
+        on |= playNote >= 0;
+      if (c.name == "hold")
+        on |= hold;
+      auto bank = int(v[lab::sequencer]);
+      int which = record ? writeAt : jmax(0, step);
+      if (c.name == "rest")
+        on |= v[lab::firstStep(bank) + which] == -25;
+      if (c.name == "tie" || c.name == "ratchet")
+        on |=
+            int(v[(c.name == "tie" ? lab::ties1 : lab::ratchets1) + bank - 1]) &
+            (1 << which);
+      if (on) {
+        glow(g, p, 25, Colours::white.withAlpha(.62f));
+        g.setColour(Colours::ivory);
+        g.drawRoundedRectangle(x - 16, y - 16, 32, 32, 4, 1.6f);
+      }
+    } else if (c.type == "wheel") {
+      float t = c.name == "pitch" ? (1 - pitch) * .5f : 1 - mod;
+      float X = x + 5 - 56 * t * (1 - t) - 8 * t, Y = y - 60 + 120 * t;
+      paintLine(g, {X - 3, Y + 1}, {X + 15, Y + 1}, 10, Colour(0xff172322));
+      paintLine(g, {X - 3, Y}, {X + 13, Y}, 7, Colour(0xffc3e8eb));
+    }
   }
 
 public:
-  std::function<void()> showAdvanced;
-  Face(Processor &p, Panel &panel) : proc(p), advanced(panel) {
-    setSize(1648, 928);
+  explicit Face(Processor &processor) : proc(processor), browser(proc) {
+    setSize(width, height);
+    setWantsKeyboardFocus(true);
+    auto root = JSON::parse(String::fromUTF8(
+        BinaryData::panel_layout_json, BinaryData::panel_layout_jsonSize));
+    if (auto *layout = root["controls"].getArray())
+      for (auto &data : *layout)
+        controls.emplace_back(data);
+    for (auto &c : controls)
+      if (c.port >= 0) {
+        if (c.output) {
+          if (c.alternate >= 0)
+            outs[c.alternate] = &c;
+          if (!outs[c.port])
+            outs[c.port] = &c;
+        } else
+          ins[c.port] = &c;
+      }
+    addAndMakeVisible(browser);
+    browser.remember = [this] {
+      remember();
+      record = false;
+      hold = false;
+      clearLatch();
+      if (playNote >= 0)
+        proc.keyboard[playNote] = 0;
+      playNote = -1;
+      repaint();
+    };
+    startTimerHz(25);
   }
-  ~Face() override { release(); }
+  ~Face() override {
+    stopTimer();
+    release();
+    for (auto &k : proc.keyboard)
+      k = 0;
+  }
   void paint(Graphics &g) override {
+    g.fillAll(Colour(0xff101114));
     g.setImageResamplingQuality(Graphics::highResamplingQuality);
     g.drawImage(art, getLocalBounds().toFloat());
-    cables(g);
-    if (held >= 0) {
-      g.setColour(Colours::orange.withAlpha(.8f));
-      g.fillEllipse(pos.x - 6, pos.y - 6, 12, 12);
+    auto patch = proc.patch();
+    for (auto &c : controls)
+      renderControl(g, c, patch);
+    for (int i = 0; i < lab::targets; i++) {
+      int src = patch.wires[i] - 1;
+      if (src >= 0 && src < lab::sources && ins[i] && outs[src])
+        cable(g, outs[src]->p, ins[i]->p, src);
     }
-    if (active) {
-      auto box = Rectangle<int>(jlimit(0, 1498, int(pos.x) - 75),
-                                int(pos.y) - 59, 150, 24);
-      g.setColour(Colours::black.withAlpha(.9f));
-      g.fillRoundedRectangle(box.toFloat(), 4);
-      g.setColour(Colours::white);
-      g.drawText(active->getName(16) + "  " +
-                     active->getCurrentValueAsText().substring(0, 7),
-                 box, Justification::centred);
+    if (drag && drag->port >= 0)
+      cable(g, drag->p, cursor, drag->port);
+    for (int i = 0; i < 49; i++)
+      if ((lit >> i) & 1 || proc.keyboard[36 + i]) {
+        auto k = keyRect(i);
+        if (k.getWidth() > 30)
+          k.removeFromTop(193);
+        g.setGradientFill(ColourGradient(Colour(0x072fabd8), k.getCentreX(),
+                                         k.getY(), Colour(0xc85bcfea),
+                                         k.getCentreX(), k.getBottom(), false));
+        g.fillRoundedRectangle(k.reduced(1), 3);
+      }
+  }
+  void mouseMove(const MouseEvent &e) override {
+    auto h = hit(e.position);
+    if (h != over) {
+      over = h;
+      show(h);
+      repaint();
+      setMouseCursor(!h ? MouseCursor::NormalCursor
+                     : h->type == "knob" || h->type == "slider"
+                         ? MouseCursor::UpDownResizeCursor
+                         : MouseCursor::PointingHandCursor);
     }
+  }
+  void mouseExit(const MouseEvent &) override {
+    over = nullptr;
+    if (!drag)
+      show(nullptr);
+    repaint();
   }
   void mouseDown(const MouseEvent &e) override {
+    if (e.mods.isPopupMenu())
+      return;
     auto pt = e.position;
-    pos = pt;
-    if (e.mods.isPopupMenu() || (pt.y < 42 && pt.x > 1515)) {
-      showAdvanced();
-      return;
-    }
-    if (pt.y < 42) {
-      if (pt.x >= 635 && pt.x < 950)
-        presets();
-      else if (std::abs(pt.x - 984) < 18)
-        advanced.savePatch();
-      else if (std::abs(pt.x - 1034) < 17 && canUndo) {
-        redo = proc.patch();
-        restore(undo);
-        repaint();
-        canUndo = false;
-        canRedo = true;
-      } else if (std::abs(pt.x - 1070) < 17 && canRedo) {
-        undo = proc.patch();
-        restore(redo);
-        repaint();
-        canRedo = false;
-        canUndo = true;
-      }
-      return;
-    }
-    if (std::abs(pt.y - 109) < 15) {
-      for (auto out : sends)
-        if (std::abs(pt.x - out.x) < 15) {
-          dragging = out;
-          return;
-        }
-      for (auto in : returns)
-        if (std::abs(pt.x - in.x) < 15) {
-          remember();
-          proc.set(lab::count + in.id, 0);
-          repaint();
-          return;
-        }
-    }
-    if (note(pt) >= 0) {
+    cursor = pt;
+    if (noteAt(pt) >= 0) {
       playing = true;
-      play(note(pt));
+      key(noteAt(pt));
       return;
     }
-    for (auto c : knobs)
-      if (pt.getDistanceFrom({c.x, c.y}) <= 30) {
-        remember();
-        pos = {c.x, c.y};
-        active = proc.state.getParameter(Processor::id(c.key));
-        initial = active->getValue();
-        active->beginChangeGesture();
-        if (e.getNumberOfClicks() == 2)
-          active->setValueNotifyingHost(active->getDefaultValue());
-        repaint();
-        return;
-      }
-    for (auto c : switches)
-      if (pt.getDistanceFrom({c.x, c.y}) <= 16) {
-        remember();
-        auto s = lab::specs[c.key];
-        auto value = undo.value[c.key];
-        proc.set(c.key, float(value >= s.high ? s.low : value + 1));
-        return;
-      }
-    if (pt.y < 135 || pt.y > 680 || pt.x > 1450)
-      showAdvanced();
+    drag = hit(pt);
+    if (!drag)
+      return;
+    auto &c = *drag;
+    alternateCable = e.mods.isAltDown();
+    if (c.type == "pad")
+      pad(c);
+    else if (c.type == "toggle")
+      flip(c);
+    else if (c.type == "wheel")
+      wheel(pt);
+    else if (c.type == "knob" || c.type == "slider") {
+      remember();
+      editing = e.mods.isAltDown() && c.alt >= 0 ? c.alt : c.key;
+      active = proc.state.getParameter(Processor::id(editing));
+      initial = active->getValue();
+      active->beginChangeGesture();
+      if (e.getNumberOfClicks() == 2)
+        active->setValueNotifyingHost(active->getDefaultValue());
+      else if (c.type == "slider")
+        mouseDrag(e);
+    }
+    show(&c);
+    repaint();
   }
   void mouseDrag(const MouseEvent &e) override {
-    if (dragging.id) {
-      pos = e.position;
-      repaint();
+    cursor = e.position;
+    if (playing)
+      key(noteAt(cursor));
+    if (!drag)
       return;
-    }
-    if (playing) {
-      pos = e.position;
-      play(note(pos));
-    }
+    if (drag->type == "wheel")
+      wheel(cursor);
     if (active) {
-      active->setValueNotifyingHost(
-          jlimit(0.f, 1.f,
-                 initial - e.getDistanceFromDragStartY() /
-                               (e.mods.isShiftDown() ? 1500.f : 180.f)));
-      repaint();
+      float norm = drag->type == "slider"
+                       ? .5f + (drag->p.y - cursor.y) / 130.f
+                       : initial - e.getDistanceFromDragStartY() /
+                                       (e.mods.isShiftDown() ? 1500.f : 160.f);
+      active->setValueNotifyingHost(jlimit(0.f, 1.f, norm));
+      show(drag);
     }
+    repaint();
   }
   void mouseUp(const MouseEvent &e) override {
-    if (dragging.id && std::abs(e.position.y - 109) < 15) {
-      for (auto in : returns)
-        if (std::abs(e.position.x - in.x) < 15) {
-          remember();
-          proc.set(lab::count + in.id, dragging.id);
-          break;
-        }
+    if (drag && drag->port >= 0) {
+      auto *to = hit(e.position);
+      if (to && to->port >= 0 && to->output != drag->output) {
+        auto out = drag->output ? drag : to;
+        auto in = drag->output ? to : drag;
+        remember();
+        int source =
+            alternateCable && out->alternate >= 0 ? out->alternate : out->port;
+        proc.set(lab::count + in->port, source + 1);
+      } else if (to == drag && !drag->output) {
+        remember();
+        proc.set(lab::count + drag->port, 0);
+      }
     }
-    dragging = {};
     release();
+  }
+  bool keyPressed(const KeyPress &k) override {
+    if (k.getModifiers().isCommandDown() && k.getKeyCode() == 'Z') {
+      if (k.getModifiers().isShiftDown())
+        recall(redo, undo);
+      else
+        recall(undo, redo);
+      return true;
+    }
+    return false;
   }
 };
 class Editor final : public AudioProcessorEditor {
-  Panel panel;
   Face face;
 
 public:
-  Editor(Processor &p) : AudioProcessorEditor(p), panel(p), face(p, panel) {
-    addChildComponent(panel);
+  Editor(Processor &p) : AudioProcessorEditor(p), face(p) {
     addAndMakeVisible(face);
-    panel.back = [this] {
-      panel.setVisible(false);
-      face.setVisible(true);
-    };
-    face.showAdvanced = [this] {
-      face.setVisible(false);
-      panel.setVisible(true);
-    };
     setResizable(true, false);
-    setResizeLimits(824, 464, 3296, 1856);
-    getConstrainer()->setFixedAspectRatio(1648. / 928);
-    setSize(1236, 696);
+    setResizeLimits(width / 2, height / 2, width * 2, height * 2);
+    getConstrainer()->setFixedAspectRatio(double(width) / height);
+    setSize(width * 3 / 4, height * 3 / 4);
   }
   void resized() override {
-    panel.setTransform(
-        AffineTransform::scale(getWidth() / 1280.f, getHeight() / 720.f));
-    face.setTransform(
-        AffineTransform::scale(getWidth() / 1648.f, getHeight() / 928.f));
+    face.setTransform(AffineTransform::scale(float(getWidth()) / width,
+                                             float(getHeight()) / height));
   }
 };
 } // namespace

@@ -1,20 +1,39 @@
 #pragma once
-#include "../Parameters/Params.h"
+#include "Classics.h"
 namespace lab {
-inline constexpr const char *names[] = {"Init",
-                                        "Analog Bass",
-                                        "Saturated Bass",
-                                        "Classic Moog Lead",
-                                        "Indie Dance Bass",
-                                        "Melodic Techno Lead",
-                                        "Acid Sequence",
-                                        "Analog Pluck",
-                                        "Paraphonic Chords",
-                                        "Stereo Pads",
-                                        "Dark Drone",
-                                        "Modular FM",
-                                        "BBD Atmospheres"};
+inline constexpr const char *factoryNames[] = {"Init",
+                                               "Analog Bass",
+                                               "Saturated Bass",
+                                               "Classic Analog Lead",
+                                               "Indie Dance Bass",
+                                               "Melodic Techno Lead",
+                                               "Acid Sequence",
+                                               "Analog Pluck",
+                                               "Paraphonic Chords",
+                                               "Stereo Pads",
+                                               "Dark Drone",
+                                               "Modular FM",
+                                               "BBD Atmospheres"};
+inline constexpr int factoryCount = std::size(factoryNames);
+inline constexpr int bankSize = factoryCount + std::size(classics);
+inline constexpr auto names = [] {
+  std::array<const char *, bankSize> all{};
+  for (int i = 0; i < bankSize; i++)
+    all[i] =
+        i < factoryCount ? factoryNames[i] : classics[i - factoryCount].title;
+  return all;
+}();
+inline const char *category(int i) {
+  constexpr const char *factoryCategories[] = {
+      "Init", "Bass", "Bass", "Lead", "Bass", "Lead", "Sequence",
+      "Keys", "Keys", "Pad",  "FX",   "FX",   "FX"};
+  static_assert(std::size(factoryCategories) == factoryCount);
+  return i < factoryCount ? factoryCategories[i]
+                          : classics[i - factoryCount].category;
+}
 inline Patch preset(int index) {
+  if (index >= factoryCount)
+    return classic(index - factoryCount);
   Patch p;
   auto &v = p.value;
   switch (index) {
