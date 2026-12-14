@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "mode",
+    "x": 16,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "mode",
+    "states": "value",
+    "tooltip": "ARP / SEQ / mode"
+  },
+  {
+    "id": "tempo",
+    "x": 93,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      30.0,
+      300.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 120.0,
+    "dsp": "tempo",
+    "states": "value",
+    "tooltip": "ARP / SEQ / tempo"
+  },
+  {
+    "id": "gate",
+    "x": 16,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.05,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.7,
+    "dsp": "gate",
+    "states": "value",
+    "tooltip": "ARP / SEQ / gate"
+  },
+  {
+    "id": "voices",
+    "x": 93,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "voices",
+    "states": "value",
+    "tooltip": "ARP / SEQ / voices"
+  },
+  {
+    "id": "glide",
+    "x": 16,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "glide",
+    "states": "value",
+    "tooltip": "ARP / SEQ / glide"
+  },
+  {
+    "id": "retrig",
+    "x": 93,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "retrig",
+    "states": "value",
+    "tooltip": "ARP / SEQ / retrig"
+  },
+  {
+    "id": "rate",
+    "x": 16,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.05,
+      30.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 4.0,
+    "dsp": "rate",
+    "states": "value",
+    "tooltip": "ARP / SEQ / rate"
+  },
+  {
+    "id": "vibrato",
+    "x": 93,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "vibrato",
+    "states": "value",
+    "tooltip": "ARP / SEQ / vibrato"
+  },
+  {
+    "id": "wave1",
+    "x": 172,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      3.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "wave1",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / wave1"
+  },
+  {
+    "id": "oct1",
+    "x": 249,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -2.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "oct1",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / oct1"
+  },
+  {
+    "id": "tune1",
+    "x": 172,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -100.0,
+      100.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "tune1",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / tune1"
+  },
+  {
+    "id": "level1",
+    "x": 249,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.7,
+    "dsp": "level1",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / level1"
+  },
+  {
+    "id": "wave2",
+    "x": 172,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      3.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "wave2",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / wave2"
+  },
+  {
+    "id": "oct2",
+    "x": 249,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -2.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "oct2",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / oct2"
+  },
+  {
+    "id": "tune2",
+    "x": 172,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -100.0,
+      100.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 3.0,
+    "dsp": "tune2",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / tune2"
+  },
+  {
+    "id": "level2",
+    "x": 249,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.5,
+    "dsp": "level2",
+    "states": "value",
+    "tooltip": "OSCILLATORS 1 \u00b7 2 / level2"
+  },
+  {
+    "id": "wave3",
+    "x": 328,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      3.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "wave3",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / wave3"
+  },
+  {
+    "id": "oct3",
+    "x": 405,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -2.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "oct3",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / oct3"
+  },
+  {
+    "id": "tune3",
+    "x": 328,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -100.0,
+      100.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 6.0,
+    "dsp": "tune3",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / tune3"
+  },
+  {
+    "id": "level3",
+    "x": 405,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.3,
+    "dsp": "level3",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / level3"
+  },
+  {
+    "id": "wave4",
+    "x": 328,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      3.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "wave4",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / wave4"
+  },
+  {
+    "id": "oct4",
+    "x": 405,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -2.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "oct4",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / oct4"
+  },
+  {
+    "id": "tune4",
+    "x": 328,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -100.0,
+      100.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 9.0,
+    "dsp": "tune4",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / tune4"
+  },
+  {
+    "id": "level4",
+    "x": 405,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.3,
+    "dsp": "level4",
+    "states": "value",
+    "tooltip": "OSCILLATORS 3 \u00b7 4 / level4"
+  },
+  {
+    "id": "noise",
+    "x": 484,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "noise",
+    "states": "value",
+    "tooltip": "MIXER / noise"
+  },
+  {
+    "id": "drive",
+    "x": 561,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.1,
+      4.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "drive",
+    "states": "value",
+    "tooltip": "MIXER / drive"
+  },
+  {
+    "id": "atten1",
+    "x": 484,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -1.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "atten1",
+    "states": "value",
+    "tooltip": "MIXER / atten1"
+  },
+  {
+    "id": "atten2",
+    "x": 561,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -1.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "atten2",
+    "states": "value",
+    "tooltip": "MIXER / atten2"
+  },
+  {
+    "id": "atten3",
+    "x": 484,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -1.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "atten3",
+    "states": "value",
+    "tooltip": "MIXER / atten3"
+  },
+  {
+    "id": "modDepth",
+    "x": 561,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      5.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "modDepth",
+    "states": "value",
+    "tooltip": "MIXER / modDepth"
+  },
+  {
+    "id": "pwm",
+    "x": 484,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      0.45
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "pwm",
+    "states": "value",
+    "tooltip": "MIXER / pwm"
+  },
+  {
+    "id": "auxRate",
+    "x": 561,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.05,
+      40.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "auxRate",
+    "states": "value",
+    "tooltip": "MIXER / auxRate"
+  },
+  {
+    "id": "cutoff",
+    "x": 640,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      20.0,
+      20000.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 900.0,
+    "dsp": "cutoff",
+    "states": "value",
+    "tooltip": "FILTERS / cutoff"
+  },
+  {
+    "id": "res1",
+    "x": 717,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.3,
+    "dsp": "res1",
+    "states": "value",
+    "tooltip": "FILTERS / res1"
+  },
+  {
+    "id": "res2",
+    "x": 640,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.3,
+    "dsp": "res2",
+    "states": "value",
+    "tooltip": "FILTERS / res2"
+  },
+  {
+    "id": "spacing",
+    "x": 717,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -3.0,
+      3.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.1,
+    "dsp": "spacing",
+    "states": "value",
+    "tooltip": "FILTERS / spacing"
+  },
+  {
+    "id": "topology",
+    "x": 640,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 2.0,
+    "dsp": "topology",
+    "states": "value",
+    "tooltip": "FILTERS / topology"
+  },
+  {
+    "id": "contour",
+    "x": 717,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -6.0,
+      6.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 2.0,
+    "dsp": "contour",
+    "states": "value",
+    "tooltip": "FILTERS / contour"
+  },
+  {
+    "id": "tracking",
+    "x": 640,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.3,
+    "dsp": "tracking",
+    "states": "value",
+    "tooltip": "FILTERS / tracking"
+  },
+  {
+    "id": "velocity",
+    "x": 717,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.6,
+    "dsp": "velocity",
+    "states": "value",
+    "tooltip": "FILTERS / velocity"
+  },
+  {
+    "id": "fAttack",
+    "x": 796,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.001,
+      8.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.01,
+    "dsp": "fAttack",
+    "states": "value",
+    "tooltip": "ENVELOPES / fAttack"
+  },
+  {
+    "id": "fDecay",
+    "x": 873,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.001,
+      8.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.3,
+    "dsp": "fDecay",
+    "states": "value",
+    "tooltip": "ENVELOPES / fDecay"
+  },
+  {
+    "id": "fSustain",
+    "x": 796,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.5,
+    "dsp": "fSustain",
+    "states": "value",
+    "tooltip": "ENVELOPES / fSustain"
+  },
+  {
+    "id": "fRelease",
+    "x": 873,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.001,
+      8.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.4,
+    "dsp": "fRelease",
+    "states": "value",
+    "tooltip": "ENVELOPES / fRelease"
+  },
+  {
+    "id": "aAttack",
+    "x": 796,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.001,
+      8.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.01,
+    "dsp": "aAttack",
+    "states": "value",
+    "tooltip": "ENVELOPES / aAttack"
+  },
+  {
+    "id": "aDecay",
+    "x": 873,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.001,
+      8.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.3,
+    "dsp": "aDecay",
+    "states": "value",
+    "tooltip": "ENVELOPES / aDecay"
+  },
+  {
+    "id": "aSustain",
+    "x": 796,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.5,
+    "dsp": "aSustain",
+    "states": "value",
+    "tooltip": "ENVELOPES / aSustain"
+  },
+  {
+    "id": "aRelease",
+    "x": 873,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.001,
+      8.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.4,
+    "dsp": "aRelease",
+    "states": "value",
+    "tooltip": "ENVELOPES / aRelease"
+  },
+  {
+    "id": "time",
+    "x": 952,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.02,
+      1.5
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.32,
+    "dsp": "time",
+    "states": "value",
+    "tooltip": "STEREO DELAY / time"
+  },
+  {
+    "id": "feedback",
+    "x": 1029,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.15
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.35,
+    "dsp": "feedback",
+    "states": "value",
+    "tooltip": "STEREO DELAY / feedback"
+  },
+  {
+    "id": "mix",
+    "x": 952,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.1,
+    "dsp": "mix",
+    "states": "value",
+    "tooltip": "STEREO DELAY / mix"
+  },
+  {
+    "id": "spread",
+    "x": 1029,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -0.8,
+      0.8
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.15,
+    "dsp": "spread",
+    "states": "value",
+    "tooltip": "STEREO DELAY / spread"
+  },
+  {
+    "id": "ping",
+    "x": 952,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "ping",
+    "states": "value",
+    "tooltip": "STEREO DELAY / ping"
+  },
+  {
+    "id": "ampMode",
+    "x": 1029,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "ampMode",
+    "states": "value",
+    "tooltip": "STEREO DELAY / ampMode"
+  },
+  {
+    "id": "volume",
+    "x": 952,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.55,
+    "dsp": "volume",
+    "states": "value",
+    "tooltip": "STEREO DELAY / volume"
+  },
+  {
+    "id": "quality",
+    "x": 1029,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      0.0,
+      2.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 1.0,
+    "dsp": "quality",
+    "states": "value",
+    "tooltip": "STEREO DELAY / quality"
+  },
+  {
+    "id": "step1",
+    "x": 1108,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "step1",
+    "states": "value",
+    "tooltip": "SEQUENCE / step1"
+  },
+  {
+    "id": "step2",
+    "x": 1185,
+    "y": 192,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 7.0,
+    "dsp": "step2",
+    "states": "value",
+    "tooltip": "SEQUENCE / step2"
+  },
+  {
+    "id": "step3",
+    "x": 1108,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 12.0,
+    "dsp": "step3",
+    "states": "value",
+    "tooltip": "SEQUENCE / step3"
+  },
+  {
+    "id": "step4",
+    "x": 1185,
+    "y": 282,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 3.0,
+    "dsp": "step4",
+    "states": "value",
+    "tooltip": "SEQUENCE / step4"
+  },
+  {
+    "id": "step5",
+    "x": 1108,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 0.0,
+    "dsp": "step5",
+    "states": "value",
+    "tooltip": "SEQUENCE / step5"
+  },
+  {
+    "id": "step6",
+    "x": 1185,
+    "y": 372,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 10.0,
+    "dsp": "step6",
+    "states": "value",
+    "tooltip": "SEQUENCE / step6"
+  },
+  {
+    "id": "step7",
+    "x": 1108,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 7.0,
+    "dsp": "step7",
+    "states": "value",
+    "tooltip": "SEQUENCE / step7"
+  },
+  {
+    "id": "step8",
+    "x": 1185,
+    "y": 462,
+    "width": 76,
+    "height": 88,
+    "type": "rotary",
+    "range": [
+      -25.0,
+      24.0
+    ],
+    "rotation": [
+      -150,
+      150
+    ],
+    "initial": 3.0,
+    "dsp": "step8",
+    "states": "value",
+    "tooltip": "SEQUENCE / step8"
+  }
+]
