@@ -1,11 +1,21 @@
 #include "PluginProcessor.h"
+#include "Presets/Format.h"
+#include <set>
 #include <sstream>
 static juce::AudioProcessorValueTreeState::ParameterLayout layout() {
   juce::AudioProcessorValueTreeState::ParameterLayout result;
   auto control = [&](lab::Spec s, int version) {
+    // A 2^22 span keeps adjacent seed values distinct across JUCE float
+    // normalization and the parameter tree’s relative equality threshold.
+    if (s.high == 4194305 && s.step == 1) {
+      result.add(std::make_unique<juce::AudioParameterInt>(
+          juce::ParameterID{s.id, version}, s.id, 1, int(s.high),
+          int(s.initial)));
+      return;
+    }
     juce::NormalisableRange<float> range(float(s.low), float(s.high),
                                          float(s.step));
-    if (s.low > 0 && s.high / s.low >= 100)
+    if (s.step == 0 && s.low > 0 && s.high / s.low >= 100)
       range.setSkewForCentre(float(std::sqrt(s.low * s.high)));
     result.add(std::make_unique<juce::AudioParameterFloat>(
         juce::ParameterID{s.id, version}, s.id, range, float(s.initial)));
@@ -14,23 +24,35 @@ static juce::AudioProcessorValueTreeState::ParameterLayout layout() {
     auto name = Processor::id(lab::count + i);
     result.add(std::make_unique<juce::AudioParameterInt>(
         juce::ParameterID{name, version}, name, 0,
-        version == 1 ? lab::oldSources : lab::sources, 0));
+        version == 1   ? lab::oldSources
+        : version == 2 ? lab::v2Sources
+                       : lab::sources,
+        0));
   };
   for (int i = 0; i < lab::oldCount; i++)
     control(lab::specs[i], 1);
   for (int i = 0; i < lab::oldTargets; i++)
     cable(i, 1);
-  for (int i = lab::oldCount; i < lab::count; i++)
+  for (int i = lab::oldCount; i < lab::v2Count; i++)
     control(lab::specs[i], 2);
-  for (int i = lab::oldTargets; i < lab::targets; i++)
+  for (int i = lab::oldTargets; i < lab::v2Targets; i++)
     cable(i, 2);
   // Keep the original 0..22 automation range on the first 27 jacks.
   // The additional sources are active only if the primary cable is off.
   for (int i = 0; i < lab::oldTargets; ++i) {
     auto name = Processor::id(lab::count + lab::targets + i);
     result.add(std::make_unique<juce::AudioParameterInt>(
-        juce::ParameterID{name, 2}, name, 0, lab::sources - lab::oldSources,
+        juce::ParameterID{name, 2}, name, 0, lab::v2Sources - lab::oldSources,
         0));
+  }
+  for (int i = lab::v2Count; i < lab::count; ++i)
+    control(lab::specs[i], 3);
+  for (int i = lab::v2Targets; i < lab::targets; ++i)
+    cable(i, 3);
+  for (int i = 0; i < lab::v2Targets; ++i) {
+    auto name = Processor::id(lab::count + lab::targets + lab::oldTargets + i);
+    result.add(std::make_unique<juce::AudioParameterInt>(
+        juce::ParameterID{name, 3}, name, 0, lab::sources - lab::v2Sources, 0));
   }
   return result;
 }
@@ -51,34 +73,86 @@ lab::Patch Processor::patch() const {
     if (!p.wires[i])
       if (int extra = int(raw[extension + i]->load()))
         p.wires[i] = lab::oldSources + extra;
+  for (int i = 0; i < lab::v2Targets; ++i)
+    if (!p.wires[i])
+      if (int extra = int(raw[rear + i]->load()))
+        p.wires[i] = lab::v2Sources + extra;
+  for (int i = 0; i < lab::targets; ++i)
+    p.colors[i] = cableColors[i].load();
   return p;
 }
 void Processor::set(int i, float value) {
+  ++graphVersion;
+  assign(i, value);
+  ++graphVersion;
+}
+void Processor::assign(int i, float value) {
+  if (i >= lab::count && i < lab::count + lab::v2Targets) {
+    int extra = rear + i - lab::count;
+    if (value > lab::v2Sources) {
+      assign(extra, value - lab::v2Sources);
+      value = 0;
+    } else if (raw[extra]->load() != 0)
+      assign(extra, 0);
+  }
   if (i >= lab::count && i < lab::count + lab::oldTargets) {
     auto extra = extension + i - lab::count;
     if (value > lab::oldSources) {
-      set(extra, value - lab::oldSources);
+      assign(extra, value - lab::oldSources);
       value = 0;
     } else if (raw[extra]->load() != 0)
-      set(extra, 0);
+      assign(extra, 0);
   }
   auto *param = state.getParameter(id(i));
   param->beginChangeGesture();
   param->setValueNotifyingHost(param->convertTo0to1(value));
   param->endChangeGesture();
 }
-void Processor::load(int index) {
+void Processor::applySound(lab::Patch p, bool restoreUnit) {
+  if (!restoreUnit) {
+    p.value[lab::unitSeed] = raw[lab::unitSeed]->load();
+    p.value[lab::recalibrate] = raw[lab::recalibrate]->load();
+  }
+  apply(p);
+}
+bool Processor::restoreReferenceUnit() {
+  auto selected = selection();
+  auto ref = selected.referenceUnit;
+  if (ref < 1 || ref > 4194305)
+    return false;
+  set(lab::unitSeed, float(ref));
+  set(lab::recalibrate, float(selected.referenceCalibration));
+  return true;
+}
+void Processor::applyPreset(const lab::Patch &p, const juce::String &name,
+                            bool restoreUnit) {
+  applySound(p, restoreUnit);
+  select({-1,
+          name,
+          patch(),
+          int(p.value[lab::unitSeed]),
+          {},
+          int(p.value[lab::recalibrate])});
+}
+void Processor::load(int index, bool restoreUnit) {
   if (index < 0 || index >= int(std::size(lab::names)))
     return;
-  apply(lab::preset(index));
-  select({index, lab::names[index], patch()});
+  auto p = lab::preset(index);
+  applySound(p, restoreUnit);
+  select({index,
+          juce::String::fromUTF8(lab::names[index]),
+          patch(),
+          int(p.value[lab::unitSeed]),
+          {},
+          int(p.value[lab::recalibrate])});
 }
 bool Processor::Selection::changed(const lab::Patch &p) const {
-  if (p.wires != saved.wires)
+  if (p.wires != saved.wires || p.colors != saved.colors)
     return true;
   for (int i = 0; i < lab::count; i++)
     if (std::abs(p.value[i] - saved.value[i]) >
-        1e-6 * (lab::specs[i].high - lab::specs[i].low))
+        (lab::specs[i].step ? .49
+                            : 1e-6 * (lab::specs[i].high - lab::specs[i].low)))
       return true;
   return false;
 }
@@ -92,16 +166,30 @@ void Processor::select(const Selection &data) {
   ++revision;
 }
 void Processor::apply(const lab::Patch &p) {
-  for (int i = 0; i < lab::count; i++)
-    set(i, float(p.value[i]));
-  for (int i = 0; i < lab::targets; i++)
-    set(lab::count + i, float(p.wires[i]));
+  ++graphVersion;
+  for (int i = 0; i < lab::count; ++i)
+    assign(i, float(p.value[i]));
+  for (int i = 0; i < lab::targets; ++i) {
+    assign(lab::count + i, float(p.wires[i]));
+    setColor(i, p.colors[i]);
+  }
+  ++graphVersion;
 }
 void Processor::getStateInformation(juce::MemoryBlock &dest) {
   auto xml = state.copyState().createXml();
   auto data = selection();
   xml->setAttribute("preset", data.name);
   xml->setAttribute("bank", data.factory);
+  xml->setAttribute("schema", 3);
+  xml->setAttribute("unitAlgorithm", 1);
+  xml->setAttribute("referenceCalibration", data.referenceCalibration);
+  xml->setAttribute("referenceUnit", data.referenceUnit);
+  xml->setAttribute("sourceKey", data.sourceKey);
+  xml->setAttribute("uiWidth", uiWidth.load());
+  xml->setAttribute("showRear", showRear.load());
+  xml->setAttribute("hideWires", hideWires.load());
+  for (int i = 0; i < lab::targets; ++i)
+    xml->setAttribute("color_" + juce::String(i), cableColors[i].load());
   copyXmlToBinary(*xml, dest);
 }
 // Validate external files before applying anything. Fill omitted v2 parameters
@@ -110,11 +198,29 @@ static bool validate(juce::XmlElement &xml, Processor &proc, lab::Patch &p) {
   if (!xml.hasTagName("MatriarchV1"))
     return false;
   constexpr int extension = lab::count + lab::targets;
-  for (int i = 0; i < extension + lab::oldTargets; ++i) {
+  constexpr int rear = extension + lab::oldTargets;
+  int schema = xml.getIntAttribute("schema", 1);
+  if (schema < 1 || schema > 3 || xml.getIntAttribute("unitAlgorithm", 1) != 1)
+    return false;
+  std::set<juce::String> seen;
+  for (auto *child : xml.getChildIterator())
+    if (!child->hasTagName("PARAM") ||
+        !seen.insert(child->getStringAttribute("id")).second)
+      return false;
+  if (schema == 3 && seen.size() != rear + lab::v2Targets)
+    return false;
+  for (int i = 0; i < lab::targets; ++i) {
+    int c = xml.getIntAttribute("color_" + juce::String(i), 0);
+    if (c < 0 || c > 8)
+      return false;
+    p.colors[i] = c;
+  }
+  for (int i = 0; i < rear + lab::v2Targets; ++i) {
     auto name = Processor::id(i);
     auto *child = xml.getChildByAttribute("id", name);
-    if (!child && ((i >= lab::oldCount && i < lab::count) ||
-                   i >= lab::count + lab::oldTargets)) {
+    if (!child && schema < 3 &&
+        ((i >= lab::oldCount && i < lab::count) ||
+         i >= lab::count + lab::oldTargets)) {
       child = xml.createNewChildElement("PARAM");
       child->setAttribute("id", name);
       child->setAttribute("value", i < lab::count ? lab::specs[i].initial : 0.);
@@ -142,7 +248,10 @@ static bool validate(juce::XmlElement &xml, Processor &proc, lab::Patch &p) {
       p.value[i] = v;
     else if (i < extension)
       p.wires[i - lab::count] = int(v);
-    else if (v && !p.wires[i - extension])
+    else if (i >= rear) {
+      if (v && !p.wires[i - rear])
+        p.wires[i - rear] = lab::v2Sources + int(v);
+    } else if (v && !p.wires[i - extension])
       p.wires[i - extension] = lab::oldSources + int(v);
   }
   return true;
@@ -151,29 +260,57 @@ void Processor::setStateInformation(const void *data, int bytes) {
   lab::Patch p;
   if (auto xml = getXmlFromBinary(data, bytes);
       xml && validate(*xml, *this, p)) {
+    ++graphVersion;
     state.replaceState(juce::ValueTree::fromXml(*xml));
+    for (int i = 0; i < lab::targets; ++i)
+      setColor(i, p.colors[i]);
+    ++graphVersion;
+    uiWidth = std::clamp(xml->getIntAttribute("uiWidth", 1284), 856, 3424);
+    showRear = xml->getBoolAttribute("showRear");
+    hideWires = xml->getBoolAttribute("hideWires");
     auto n = xml->getIntAttribute("bank", -1);
+    if (xml->getIntAttribute("schema", 1) < 3 && n >= 13 && n <= 24)
+      n += 116;
+    int ref = std::clamp(xml->getIntAttribute("referenceUnit", 1), 1, 4194305);
+    int calibration = xml->getBoolAttribute("referenceCalibration");
     if (n >= 0 && n < int(std::size(lab::names)))
-      select({n, lab::names[n], lab::preset(n)});
+      select({n,
+              juce::String::fromUTF8(lab::names[n]),
+              lab::preset(n),
+              ref,
+              {},
+              calibration});
     else
-      select({-1, xml->getStringAttribute("preset", "Session"), patch()});
+      select({-1, xml->getStringAttribute("preset", "Session"), patch(), ref,
+              xml->getStringAttribute("sourceKey"), calibration});
   }
 }
 bool Processor::writePreset(const juce::File &file,
                             const juce::String &category) {
-  Selection data{-1, file.getFileNameWithoutExtension(), patch()};
-  auto xml = state.copyState().createXml();
-  xml->setAttribute("preset", data.name);
-  xml->setAttribute("bank", -1);
-  xml->setAttribute("category", category);
-  juce::MemoryBlock bytes;
-  copyXmlToBinary(*xml, bytes);
-  if (!file.replaceWithData(bytes.getData(), bytes.getSize()))
+  native::Preset data;
+  if (file.existsAsFile() && native::read(file, data).failed())
     return false;
-  select(data);
+  data.name = file.getFileNameWithoutExtension();
+  data.category = category;
+  data.patch = patch();
+  if (native::write(file, data).failed())
+    return false;
+  select({-1,
+          data.name,
+          data.patch,
+          int(data.patch.value[lab::unitSeed]),
+          {},
+          int(data.patch.value[lab::recalibrate])});
   return true;
 }
-bool Processor::readPreset(const juce::File &file) {
+bool Processor::readPreset(const juce::File &file, bool restoreUnit) {
+  if (file.hasFileExtension("matriarch")) {
+    native::Preset data;
+    if (native::read(file, data).failed())
+      return false;
+    applyPreset(data.patch, data.name, restoreUnit);
+    return true;
+  }
   juce::MemoryBlock bytes;
   if (file.getSize() <= 0 || file.getSize() >= 1024 * 1024 ||
       !file.loadFileAsData(bytes))
@@ -182,8 +319,7 @@ bool Processor::readPreset(const juce::File &file) {
   lab::Patch p;
   if (!xml || !validate(*xml, *this, p))
     return false;
-  apply(p);
-  select({-1, file.getFileNameWithoutExtension(), patch()});
+  applyPreset(p, file.getFileNameWithoutExtension(), restoreUnit);
   return true;
 }
 void Processor::midi(const juce::MidiMessage &m) {
@@ -198,13 +334,25 @@ void Processor::midi(const juce::MidiMessage &m) {
     engine.pressure = m.getChannelPressureValue() / 127.;
   else if (m.isControllerOfType(1))
     engine.wheel = m.getControllerValue() / 127.;
+  else if (m.isControllerOfType(11))
+    engine.expression = m.getControllerValue() / 127.;
   else if (m.isControllerOfType(64))
     engine.keys.sustain(m.getControllerValue() >= 64);
 }
 template <class T>
 void Processor::render(juce::AudioBuffer<T> &b, juce::MidiBuffer &m) {
   juce::ScopedNoDenormals guard;
-  auto params = patch();
+  // A change of preset may update several hundred parameters. Never wait
+  // for the controller on the audio thread or play a partially loaded graph.
+  auto version = graphVersion.load();
+  if (!(version & 1u)) {
+    auto candidate = patch();
+    if (graphVersion.load() == version)
+      audioPatch = candidate;
+  }
+  auto params = audioPatch;
+  if (!params.value[lab::deterministic])
+    params.value[lab::dynamicSeed] = performanceSeed;
   if (auto value = pitchControl.request.exchange(Wheel::idle);
       value != Wheel::idle)
     engine.bend = (value - 8192) / 8192.;
