@@ -20,6 +20,7 @@ jobs:
           killall -9 AudioComponentRegistrar || true
           auval -v aumu Mtrc Rdgs
       - uses: actions/upload-artifact@v4
+        if: success() || failure()
         with:
           name: universal-lab
           path: Matriarch-Lab-unsigned.pkg
