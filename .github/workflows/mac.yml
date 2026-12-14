@@ -10,7 +10,22 @@ jobs:
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
       - run: cmake --build build --parallel 3
-      - run: ctest --test-dir build --output-on-failure
+      - name: Run tests and report failed checks
+        working-directory: build
+        run: |
+          if ! ctest --output-on-failure; then
+            while IFS=: read -r number test; do
+              case "$test" in
+                components|modules|render|host|response|routing)
+                  code=0
+                  "./$test" > "$RUNNER_TEMP/failed-test.log" 2>&1 || code=$?
+                  details=$(tail -c 1000 "$RUNNER_TEMP/failed-test.log" | tr '\r\n' ' ')
+                  echo "::error title=CTest $number ($test)::Repeat exit $code. $details"
+                  ;;
+              esac
+            done < Testing/Temporary/LastTestsFailed.log
+            exit 1
+          fi
       - run: bash Scripts/Packaging/mac.sh
       - name: Validate instrument with auval
         run: |
@@ -20,7 +35,6 @@ jobs:
           killall -9 AudioComponentRegistrar || true
           auval -v aumu Mtrc Rdgs
       - uses: actions/upload-artifact@v4
-        if: success() || failure()
         with:
           name: universal-lab
           path: Matriarch-Lab-unsigned.pkg

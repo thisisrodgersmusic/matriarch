@@ -124,12 +124,20 @@ static bool validate(juce::XmlElement &xml, Processor &proc, lab::Patch &p) {
     std::istringstream input(child->getStringAttribute("value").toStdString());
     input.imbue(std::locale::classic());
     double v;
-    if (!(input >> v) || !input.eof() || !std::isfinite(v))
+    if (!(input >> v) || input.peek() != std::char_traits<char>::eof() ||
+        !std::isfinite(v))
       return false;
     auto range = proc.state.getParameter(name)->getNormalisableRange();
-    if (float(v) < range.start || float(v) > range.end ||
-        (range.interval > 0 && v != std::round(v)))
+    // A decimal round trip of a float can move a value by one ULP.
+    if (float(v) < std::nextafter(range.start, -INFINITY) ||
+        float(v) > std::nextafter(range.end, INFINITY))
       return false;
+    if (range.interval > 0) {
+      if (std::abs(v - std::round(v)) > 1e-6)
+        return false;
+      v = std::round(v);
+    }
+    v = std::clamp(v, double(range.start), double(range.end));
     if (i < lab::count)
       p.value[i] = v;
     else if (i < extension)

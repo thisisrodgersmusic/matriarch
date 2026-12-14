@@ -14,11 +14,17 @@ int main(int argc, char **argv) {
   synth.setStateInformation(data.getData(), int(data.getSize()));
   auto after = synth.patch();
   if (after.wires != before.wires || after.wires[0] != 20 ||
-      after.value[lab::step1] != -12)
+      after.value[lab::step1] != -12) {
+    std::cerr << "state wire " << after.wires[0] << " step "
+              << after.value[lab::step1] << "\n";
     return 2;
+  }
   for (int i = 0; i < lab::count; i++)
-    if (std::abs(after.value[i] - before.value[i]) > .001)
+    if (std::abs(after.value[i] - before.value[i]) > .001) {
+      std::cerr << lab::specs[i].id << " changed from " << before.value[i]
+                << " to " << after.value[i] << "\n";
       return 3;
+    }
   // Reconstruct the old state shape without extension controls or routing.
   auto oldState = std::make_unique<juce::XmlElement>("MatriarchV1");
   auto full = Processor::getXmlFromBinary(data.getData(), int(data.getSize()));
@@ -43,8 +49,12 @@ int main(int argc, char **argv) {
   synth.setStateInformation(legacy.getData(), int(legacy.getSize()));
   if (synth.patch().wires != before.wires ||
       synth.patch().value[lab::sync] != 0 ||
-      synth.patch().value[lab::sequencer] != 1)
+      synth.patch().value[lab::sequencer] != 1) {
+    std::cerr << "legacy wire " << synth.patch().wires[0] << " sync "
+              << synth.patch().value[lab::sync] << " bank "
+              << synth.patch().value[lab::sequencer] << "\n";
     return 12;
+  }
   synth.set(lab::mix, 0);
   synth.prepareToPlay(48000, 512);
   juce::AudioBuffer<double> audio(2, 512);
@@ -93,8 +103,12 @@ int main(int argc, char **argv) {
   if (!synth.readPreset(fresh.entries[users[0]].file) ||
       synth.patch().wires != edited.wires ||
       synth.selection().name != "Test Pad" ||
-      synth.patch().value[lab::seq3Step2] != -5)
+      synth.patch().value[lab::seq3Step2] != -5) {
+    std::cerr << "user name " << synth.selection().name << " step "
+              << synth.patch().value[lab::seq3Step2] << " extra "
+              << synth.patch().wires[3] << "\n";
     return 24;
+  }
   juce::MemoryBlock saved;
   synth.getStateInformation(saved);
   synth.load(1);
