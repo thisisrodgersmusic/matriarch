@@ -8,6 +8,15 @@
       "y": 58,
       "name": "-Clock",
       "r": 12,
+      "id": "-Clock",
+      "panel": "front",
+      "parameter": "patch_Clock",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "RATE / DIV IN"
     },
     {
@@ -16,6 +25,15 @@
       "y": 58,
       "name": "+Pitch",
       "r": 12,
+      "id": "+Pitch",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "CV OUT",
       "alternate": "Wheel"
     },
@@ -25,6 +43,15 @@
       "y": 92,
       "name": "+Velocity",
       "r": 12,
+      "id": "+Velocity",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VEL OUT",
       "alternate": "Pressure"
     },
@@ -34,6 +61,15 @@
       "y": 92,
       "name": "+Gate",
       "r": 12,
+      "id": "+Gate",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "GATE OUT"
     },
     {
@@ -42,6 +78,15 @@
       "y": 143,
       "name": "tempo",
       "r": 21,
+      "id": "tempo",
+      "panel": "front",
+      "parameter": "tempo",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "RATE / DIV",
       "alt": "gate",
       "angle": 270
@@ -51,7 +96,16 @@
       "x": 113,
       "y": 183,
       "name": "clock",
-      "r": 4
+      "r": 4,
+      "id": "clock",
+      "panel": "front",
+      "parameter": null,
+      "z": 2,
+      "hitbox": {
+        "shape": "circle",
+        "width": 8,
+        "height": 8
+      }
     },
     {
       "type": "toggle",
@@ -59,6 +113,15 @@
       "y": 194,
       "name": "mode",
       "r": 14,
+      "id": "mode",
+      "panel": "front",
+      "parameter": "mode",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
       "caption": "MODE"
     },
     {
@@ -67,6 +130,15 @@
       "y": 237,
       "name": "direction",
       "r": 14,
+      "id": "direction",
+      "panel": "front",
+      "parameter": "direction",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
       "caption": "DIRECTION"
     },
     {
@@ -75,6 +147,15 @@
       "y": 281,
       "name": "arpOct",
       "r": 14,
+      "id": "arpOct",
+      "panel": "front",
+      "parameter": "arpOct",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
       "caption": "OCT / BANK"
     },
     {
@@ -83,9 +164,46 @@
       "y": 237,
       "name": "sequencer",
       "r": 20,
+      "id": "sequencer",
+      "panel": "front",
+      "parameter": "sequencer",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "SEQUENCE",
       "alt": "",
-      "angle": 150
+      "angle": 99.51724652791484,
+      "angles": [
+        -50.440332031005504,
+        -15.672115255441426,
+        13.77607236772803,
+        49.076914496909325
+      ],
+      "symbols": [
+        [
+          -23,
+          -19,
+          "1"
+        ],
+        [
+          -8,
+          -28.51416991748166,
+          "2"
+        ],
+        [
+          7,
+          -28.55036041790174,
+          "3"
+        ],
+        [
+          22,
+          -19.072518664170964,
+          "4"
+        ]
+      ]
     },
     {
       "type": "pad",
@@ -93,6 +211,15 @@
       "y": 340,
       "name": "rest",
       "r": 19,
+      "id": "rest",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": "REST"
     },
     {
@@ -101,6 +228,15 @@
       "y": 340,
       "name": "tie",
       "r": 19,
+      "id": "tie",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": "TIE"
     },
     {
@@ -109,6 +245,15 @@
       "y": 340,
       "name": "ratchet",
       "r": 19,
+      "id": "ratchet",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": "RATCHET"
     },
     {
@@ -117,6 +262,15 @@
       "y": 58,
       "name": "-Rate",
       "r": 12,
+      "id": "-Rate",
+      "panel": "front",
+      "parameter": "patch_Rate",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "RATE IN"
     },
     {
@@ -125,6 +279,15 @@
       "y": 58,
       "name": "+Noise",
       "r": 12,
+      "id": "+Noise",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "NOISE OUT"
     },
     {
@@ -133,6 +296,15 @@
       "y": 92,
       "name": "-Sync",
       "r": 12,
+      "id": "-Sync",
+      "panel": "front",
+      "parameter": "patch_Sync",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "SYNC IN"
     },
     {
@@ -141,6 +313,15 @@
       "y": 92,
       "name": "+Hold",
       "r": 12,
+      "id": "+Hold",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "S / H OUT"
     },
     {
@@ -149,6 +330,15 @@
       "y": 92,
       "name": "+LFO",
       "r": 12,
+      "id": "+LFO",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "WAVE OUT"
     },
     {
@@ -157,6 +347,15 @@
       "y": 144,
       "name": "rate",
       "r": 21,
+      "id": "rate",
+      "panel": "front",
+      "parameter": "rate",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "RATE",
       "alt": "",
       "angle": 270
@@ -166,7 +365,16 @@
       "x": 257,
       "y": 184,
       "name": "lfo",
-      "r": 4
+      "r": 4,
+      "id": "lfo",
+      "panel": "front",
+      "parameter": null,
+      "z": 2,
+      "hitbox": {
+        "shape": "circle",
+        "width": 8,
+        "height": 8
+      }
     },
     {
       "type": "knob",
@@ -174,9 +382,64 @@
       "y": 237,
       "name": "lfoShape",
       "r": 20,
+      "id": "lfoShape",
+      "panel": "front",
+      "parameter": "lfoShape",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "WAVEFORM",
       "alt": "",
-      "angle": 270
+      "angle": 164.29337339604356,
+      "angles": [
+        -82.14668669802178,
+        -52.76516601842534,
+        -26.56505117707799,
+        0,
+        26.56505117707799,
+        52.76516601842534,
+        82.14668669802178
+      ],
+      "symbols": [
+        [
+          -29,
+          -4,
+          "sine"
+        ],
+        [
+          -25,
+          -19,
+          "triangle"
+        ],
+        [
+          -15,
+          -30,
+          "rising"
+        ],
+        [
+          0,
+          -34,
+          "falling"
+        ],
+        [
+          15,
+          -30,
+          "square"
+        ],
+        [
+          25,
+          -19,
+          "steps"
+        ],
+        [
+          29,
+          -4,
+          "sample"
+        ]
+      ]
     },
     {
       "type": "knob",
@@ -184,6 +447,15 @@
       "y": 237,
       "name": "vibrato",
       "r": 20,
+      "id": "vibrato",
+      "panel": "front",
+      "parameter": "vibrato",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "PITCH AMT",
       "alt": "velocity",
       "angle": 270
@@ -194,6 +466,15 @@
       "y": 282,
       "name": "pitchAssign",
       "r": 14,
+      "id": "pitchAssign",
+      "panel": "front",
+      "parameter": "pitchAssign",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
       "caption": "PITCH MOD ASSIGN"
     },
     {
@@ -202,6 +483,15 @@
       "y": 339,
       "name": "modDepth",
       "r": 20,
+      "id": "modDepth",
+      "panel": "front",
+      "parameter": "modDepth",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "CUTOFF AMT",
       "alt": "",
       "angle": 270
@@ -212,6 +502,15 @@
       "y": 339,
       "name": "pwm",
       "r": 20,
+      "id": "pwm",
+      "panel": "front",
+      "parameter": "pwm",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "PULSE WIDTH AMT",
       "alt": "",
       "angle": 270
@@ -222,6 +521,15 @@
       "y": 58,
       "name": "-Mult1",
       "r": 12,
+      "id": "-Mult1",
+      "panel": "front",
+      "parameter": "patch_Mult1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -230,6 +538,15 @@
       "y": 92,
       "name": "+Mult1",
       "r": 12,
+      "id": "+Mult1",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -238,6 +555,15 @@
       "y": 58,
       "name": "+Mult1",
       "r": 12,
+      "id": "+Mult1_2",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -246,6 +572,15 @@
       "y": 92,
       "name": "+Mult1",
       "r": 12,
+      "id": "+Mult1_3",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -254,6 +589,15 @@
       "y": 144,
       "name": "atten1",
       "r": 20,
+      "id": "atten1",
+      "panel": "front",
+      "parameter": "atten1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "ATTENUATOR",
       "alt": "",
       "angle": 270
@@ -264,6 +608,15 @@
       "y": 190,
       "name": "-AttIn1",
       "r": 12,
+      "id": "-AttIn1",
+      "panel": "front",
+      "parameter": "patch_AttIn1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "INPUT"
     },
     {
@@ -272,6 +625,15 @@
       "y": 190,
       "name": "+Att1",
       "r": 12,
+      "id": "+Att1",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OUTPUT"
     },
     {
@@ -280,6 +642,15 @@
       "y": 221,
       "name": "-AttCV1",
       "r": 12,
+      "id": "-AttCV1",
+      "panel": "front",
+      "parameter": "patch_AttCV1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "CV IN"
     },
     {
@@ -288,6 +659,15 @@
       "y": 280,
       "name": "atten2",
       "r": 20,
+      "id": "atten2",
+      "panel": "front",
+      "parameter": "atten2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "ATTENUATOR",
       "alt": "",
       "angle": 270
@@ -298,6 +678,15 @@
       "y": 326,
       "name": "-AttIn2",
       "r": 12,
+      "id": "-AttIn2",
+      "panel": "front",
+      "parameter": "patch_AttIn2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "INPUT"
     },
     {
@@ -306,6 +695,15 @@
       "y": 326,
       "name": "+Att2",
       "r": 12,
+      "id": "+Att2",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OUTPUT"
     },
     {
@@ -314,6 +712,15 @@
       "y": 357,
       "name": "-AttCV2",
       "r": 12,
+      "id": "-AttCV2",
+      "panel": "front",
+      "parameter": "patch_AttCV2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "CV IN"
     },
     {
@@ -322,6 +729,15 @@
       "y": 58,
       "name": "-Pitch1",
       "r": 12,
+      "id": "-Pitch1",
+      "panel": "front",
+      "parameter": "patch_Pitch1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PITCH IN"
     },
     {
@@ -330,6 +746,15 @@
       "y": 58,
       "name": "+VCO1",
       "r": 12,
+      "id": "+VCO1",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "WAVE OUT"
     },
     {
@@ -338,6 +763,15 @@
       "y": 92,
       "name": "-PWM1",
       "r": 12,
+      "id": "-PWM1",
+      "panel": "front",
+      "parameter": "patch_PWM1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PWM IN"
     },
     {
@@ -346,6 +780,15 @@
       "y": 92,
       "name": "-FM1",
       "r": 12,
+      "id": "-FM1",
+      "panel": "front",
+      "parameter": "patch_FM1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "LIN FM IN"
     },
     {
@@ -354,9 +797,52 @@
       "y": 144,
       "name": "oct1",
       "r": 20,
+      "id": "oct1",
+      "panel": "front",
+      "parameter": "oct1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OCTAVE",
       "alt": "tune1",
-      "angle": 151
+      "angle": 142.91106441833693,
+      "angles": [
+        -71.45553220916847,
+        -36.43135340870482,
+        0,
+        36.43135340870482,
+        71.45553220916847
+      ],
+      "symbols": [
+        [
+          -29.061453003547957,
+          -9.74891264626644,
+          "32'"
+        ],
+        [
+          -18.393505559203014,
+          -24.919782481926223,
+          "16'"
+        ],
+        [
+          0,
+          -30.8,
+          "8'"
+        ],
+        [
+          18.393505559203014,
+          -24.919782481926223,
+          "4'"
+        ],
+        [
+          29.061453003547957,
+          -9.74891264626644,
+          "2'"
+        ]
+      ]
     },
     {
       "type": "pad",
@@ -364,6 +850,15 @@
       "y": 237,
       "name": "sync",
       "r": 19,
+      "id": "sync",
+      "panel": "front",
+      "parameter": "sync",
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": ""
     },
     {
@@ -372,9 +867,46 @@
       "y": 339,
       "name": "wave1",
       "r": 20,
+      "id": "wave1",
+      "panel": "front",
+      "parameter": "wave1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "WAVEFORM",
       "alt": "",
-      "angle": 145
+      "angle": 76.39737035203686,
+      "angles": [
+        -38.19868517601843,
+        -13.055247223796604,
+        13.055247223796604,
+        38.19868517601843
+      ],
+      "symbols": [
+        [
+          -24,
+          -30.5,
+          "triangle"
+        ],
+        [
+          -8,
+          -34.5,
+          "rising"
+        ],
+        [
+          8,
+          -34.5,
+          "square"
+        ],
+        [
+          24,
+          -30.5,
+          "pulse"
+        ]
+      ]
     },
     {
       "type": "jack",
@@ -382,6 +914,15 @@
       "y": 58,
       "name": "-Pitch2",
       "r": 12,
+      "id": "-Pitch2",
+      "panel": "front",
+      "parameter": "patch_Pitch2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PITCH IN"
     },
     {
@@ -390,6 +931,15 @@
       "y": 58,
       "name": "+VCO2",
       "r": 12,
+      "id": "+VCO2",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "WAVE OUT"
     },
     {
@@ -398,6 +948,15 @@
       "y": 92,
       "name": "-PWM2",
       "r": 12,
+      "id": "-PWM2",
+      "panel": "front",
+      "parameter": "patch_PWM2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PWM IN"
     },
     {
@@ -406,6 +965,15 @@
       "y": 92,
       "name": "-FM2",
       "r": 12,
+      "id": "-FM2",
+      "panel": "front",
+      "parameter": "patch_FM2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "LIN FM IN"
     },
     {
@@ -414,9 +982,52 @@
       "y": 144,
       "name": "oct2",
       "r": 20,
+      "id": "oct2",
+      "panel": "front",
+      "parameter": "oct2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OCTAVE",
       "alt": "",
-      "angle": 151
+      "angle": 142.91106441833693,
+      "angles": [
+        -71.45553220916847,
+        -36.43135340870482,
+        0,
+        36.43135340870482,
+        71.45553220916847
+      ],
+      "symbols": [
+        [
+          -29.061453003547957,
+          -9.74891264626644,
+          "32'"
+        ],
+        [
+          -18.393505559203014,
+          -24.919782481926223,
+          "16'"
+        ],
+        [
+          0,
+          -30.8,
+          "8'"
+        ],
+        [
+          18.393505559203014,
+          -24.919782481926223,
+          "4'"
+        ],
+        [
+          29.061453003547957,
+          -9.74891264626644,
+          "2'"
+        ]
+      ]
     },
     {
       "type": "knob",
@@ -424,6 +1035,15 @@
       "y": 237,
       "name": "tune2",
       "r": 20,
+      "id": "tune2",
+      "panel": "front",
+      "parameter": "tune2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "FREQUENCY",
       "alt": "",
       "angle": 270
@@ -433,7 +1053,16 @@
       "x": 525.5,
       "y": 280,
       "name": "sync1",
-      "r": 4
+      "r": 4,
+      "id": "sync1",
+      "panel": "front",
+      "parameter": null,
+      "z": 2,
+      "hitbox": {
+        "shape": "circle",
+        "width": 8,
+        "height": 8
+      }
     },
     {
       "type": "knob",
@@ -441,9 +1070,46 @@
       "y": 339,
       "name": "wave2",
       "r": 20,
+      "id": "wave2",
+      "panel": "front",
+      "parameter": "wave2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "WAVEFORM",
       "alt": "",
-      "angle": 145
+      "angle": 76.39737035203686,
+      "angles": [
+        -38.19868517601843,
+        -13.055247223796604,
+        13.055247223796604,
+        38.19868517601843
+      ],
+      "symbols": [
+        [
+          -24,
+          -30.5,
+          "triangle"
+        ],
+        [
+          -8,
+          -34.5,
+          "rising"
+        ],
+        [
+          8,
+          -34.5,
+          "square"
+        ],
+        [
+          24,
+          -30.5,
+          "pulse"
+        ]
+      ]
     },
     {
       "type": "jack",
@@ -451,6 +1117,15 @@
       "y": 58,
       "name": "-Pitch3",
       "r": 12,
+      "id": "-Pitch3",
+      "panel": "front",
+      "parameter": "patch_Pitch3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PITCH IN"
     },
     {
@@ -459,6 +1134,15 @@
       "y": 58,
       "name": "+VCO3",
       "r": 12,
+      "id": "+VCO3",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "WAVE OUT"
     },
     {
@@ -467,6 +1151,15 @@
       "y": 92,
       "name": "-PWM3",
       "r": 12,
+      "id": "-PWM3",
+      "panel": "front",
+      "parameter": "patch_PWM3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PWM IN"
     },
     {
@@ -475,6 +1168,15 @@
       "y": 92,
       "name": "-FM3",
       "r": 12,
+      "id": "-FM3",
+      "panel": "front",
+      "parameter": "patch_FM3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "LIN FM IN"
     },
     {
@@ -483,9 +1185,52 @@
       "y": 144,
       "name": "oct3",
       "r": 20,
+      "id": "oct3",
+      "panel": "front",
+      "parameter": "oct3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OCTAVE",
       "alt": "",
-      "angle": 151
+      "angle": 142.91106441833693,
+      "angles": [
+        -71.45553220916847,
+        -36.43135340870482,
+        0,
+        36.43135340870482,
+        71.45553220916847
+      ],
+      "symbols": [
+        [
+          -29.061453003547957,
+          -9.74891264626644,
+          "32'"
+        ],
+        [
+          -18.393505559203014,
+          -24.919782481926223,
+          "16'"
+        ],
+        [
+          0,
+          -30.8,
+          "8'"
+        ],
+        [
+          18.393505559203014,
+          -24.919782481926223,
+          "4'"
+        ],
+        [
+          29.061453003547957,
+          -9.74891264626644,
+          "2'"
+        ]
+      ]
     },
     {
       "type": "knob",
@@ -493,6 +1238,15 @@
       "y": 237,
       "name": "tune3",
       "r": 20,
+      "id": "tune3",
+      "panel": "front",
+      "parameter": "tune3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "FREQUENCY",
       "alt": "",
       "angle": 270
@@ -502,7 +1256,16 @@
       "x": 599,
       "y": 280,
       "name": "sync2",
-      "r": 4
+      "r": 4,
+      "id": "sync2",
+      "panel": "front",
+      "parameter": null,
+      "z": 2,
+      "hitbox": {
+        "shape": "circle",
+        "width": 8,
+        "height": 8
+      }
     },
     {
       "type": "knob",
@@ -510,9 +1273,46 @@
       "y": 339,
       "name": "wave3",
       "r": 20,
+      "id": "wave3",
+      "panel": "front",
+      "parameter": "wave3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "WAVEFORM",
       "alt": "",
-      "angle": 145
+      "angle": 76.39737035203686,
+      "angles": [
+        -38.19868517601843,
+        -13.055247223796604,
+        13.055247223796604,
+        38.19868517601843
+      ],
+      "symbols": [
+        [
+          -24,
+          -30.5,
+          "triangle"
+        ],
+        [
+          -8,
+          -34.5,
+          "rising"
+        ],
+        [
+          8,
+          -34.5,
+          "square"
+        ],
+        [
+          24,
+          -30.5,
+          "pulse"
+        ]
+      ]
     },
     {
       "type": "jack",
@@ -520,6 +1320,15 @@
       "y": 58,
       "name": "-Pitch4",
       "r": 12,
+      "id": "-Pitch4",
+      "panel": "front",
+      "parameter": "patch_Pitch4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PITCH IN"
     },
     {
@@ -528,6 +1337,15 @@
       "y": 58,
       "name": "+VCO4",
       "r": 12,
+      "id": "+VCO4",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "WAVE OUT"
     },
     {
@@ -536,6 +1354,15 @@
       "y": 92,
       "name": "-PWM4",
       "r": 12,
+      "id": "-PWM4",
+      "panel": "front",
+      "parameter": "patch_PWM4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "PWM IN"
     },
     {
@@ -544,6 +1371,15 @@
       "y": 92,
       "name": "-FM4",
       "r": 12,
+      "id": "-FM4",
+      "panel": "front",
+      "parameter": "patch_FM4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "LIN FM IN"
     },
     {
@@ -552,9 +1388,52 @@
       "y": 144,
       "name": "oct4",
       "r": 20,
+      "id": "oct4",
+      "panel": "front",
+      "parameter": "oct4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OCTAVE",
       "alt": "",
-      "angle": 151
+      "angle": 142.91106441833693,
+      "angles": [
+        -71.45553220916847,
+        -36.43135340870482,
+        0,
+        36.43135340870482,
+        71.45553220916847
+      ],
+      "symbols": [
+        [
+          -29.061453003547957,
+          -9.74891264626644,
+          "32'"
+        ],
+        [
+          -18.393505559203014,
+          -24.919782481926223,
+          "16'"
+        ],
+        [
+          0,
+          -30.8,
+          "8'"
+        ],
+        [
+          18.393505559203014,
+          -24.919782481926223,
+          "4'"
+        ],
+        [
+          29.061453003547957,
+          -9.74891264626644,
+          "2'"
+        ]
+      ]
     },
     {
       "type": "knob",
@@ -562,6 +1441,15 @@
       "y": 237,
       "name": "tune4",
       "r": 20,
+      "id": "tune4",
+      "panel": "front",
+      "parameter": "tune4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "FREQUENCY",
       "alt": "",
       "angle": 270
@@ -571,7 +1459,16 @@
       "x": 672.5,
       "y": 280,
       "name": "sync3",
-      "r": 4
+      "r": 4,
+      "id": "sync3",
+      "panel": "front",
+      "parameter": null,
+      "z": 2,
+      "hitbox": {
+        "shape": "circle",
+        "width": 8,
+        "height": 8
+      }
     },
     {
       "type": "knob",
@@ -579,9 +1476,46 @@
       "y": 339,
       "name": "wave4",
       "r": 20,
+      "id": "wave4",
+      "panel": "front",
+      "parameter": "wave4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "WAVEFORM",
       "alt": "",
-      "angle": 145
+      "angle": 76.39737035203686,
+      "angles": [
+        -38.19868517601843,
+        -13.055247223796604,
+        13.055247223796604,
+        38.19868517601843
+      ],
+      "symbols": [
+        [
+          -24,
+          -30.5,
+          "triangle"
+        ],
+        [
+          -8,
+          -34.5,
+          "rising"
+        ],
+        [
+          8,
+          -34.5,
+          "square"
+        ],
+        [
+          24,
+          -30.5,
+          "pulse"
+        ]
+      ]
     },
     {
       "type": "jack",
@@ -589,6 +1523,15 @@
       "y": 76,
       "name": "-Noise",
       "r": 12,
+      "id": "-Noise",
+      "panel": "front",
+      "parameter": "patch_Noise",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "NOISE IN"
     },
     {
@@ -597,6 +1540,15 @@
       "y": 76,
       "name": "+Mixer",
       "r": 12,
+      "id": "+Mixer",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OUTPUT"
     },
     {
@@ -605,6 +1557,15 @@
       "y": 144,
       "name": "noise",
       "r": 21,
+      "id": "noise",
+      "panel": "front",
+      "parameter": "noise",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "NOISE",
       "alt": "drive",
       "angle": 270
@@ -615,6 +1576,15 @@
       "y": 58,
       "name": "-Mix1",
       "r": 12,
+      "id": "-Mix1",
+      "panel": "front",
+      "parameter": "patch_Mix1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OSC 1 IN"
     },
     {
@@ -623,6 +1593,15 @@
       "y": 237,
       "name": "level1",
       "r": 20,
+      "id": "level1",
+      "panel": "front",
+      "parameter": "level1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OSCILLATOR 1",
       "alt": "",
       "angle": 270
@@ -633,6 +1612,15 @@
       "y": 58,
       "name": "-Mix2",
       "r": 12,
+      "id": "-Mix2",
+      "panel": "front",
+      "parameter": "patch_Mix2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OSC 2 IN"
     },
     {
@@ -641,6 +1629,15 @@
       "y": 237,
       "name": "level2",
       "r": 20,
+      "id": "level2",
+      "panel": "front",
+      "parameter": "level2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OSCILLATOR 2",
       "alt": "",
       "angle": 270
@@ -651,6 +1648,15 @@
       "y": 92,
       "name": "-Mix3",
       "r": 12,
+      "id": "-Mix3",
+      "panel": "front",
+      "parameter": "patch_Mix3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OSC 3 IN"
     },
     {
@@ -659,6 +1665,15 @@
       "y": 339,
       "name": "level3",
       "r": 20,
+      "id": "level3",
+      "panel": "front",
+      "parameter": "level3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OSCILLATOR 3",
       "alt": "",
       "angle": 270
@@ -669,6 +1684,15 @@
       "y": 92,
       "name": "-Mix4",
       "r": 12,
+      "id": "-Mix4",
+      "panel": "front",
+      "parameter": "patch_Mix4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OSC 4 IN"
     },
     {
@@ -677,6 +1701,15 @@
       "y": 339,
       "name": "level4",
       "r": 20,
+      "id": "level4",
+      "panel": "front",
+      "parameter": "level4",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "OSCILLATOR 4",
       "alt": "",
       "angle": 270
@@ -687,6 +1720,15 @@
       "y": 58,
       "name": "-FilterIn",
       "r": 12,
+      "id": "-FilterIn",
+      "panel": "front",
+      "parameter": "patch_FilterIn",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCF 1 IN"
     },
     {
@@ -695,6 +1737,15 @@
       "y": 58,
       "name": "-Filter2",
       "r": 12,
+      "id": "-Filter2",
+      "panel": "front",
+      "parameter": "patch_Filter2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCF 2 IN"
     },
     {
@@ -703,6 +1754,15 @@
       "y": 58,
       "name": "+FilterL",
       "r": 12,
+      "id": "+FilterL",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCF 1 OUT",
       "alternate": "DelayL"
     },
@@ -712,6 +1772,15 @@
       "y": 58,
       "name": "+FilterR",
       "r": 12,
+      "id": "+FilterR",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCF 2 OUT",
       "alternate": "DelayR"
     },
@@ -721,6 +1790,15 @@
       "y": 92,
       "name": "-Cut1",
       "r": 12,
+      "id": "-Cut1",
+      "panel": "front",
+      "parameter": "patch_Cut1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "CUTOFF 1 IN"
     },
     {
@@ -729,6 +1807,15 @@
       "y": 92,
       "name": "-Cut2",
       "r": 12,
+      "id": "-Cut2",
+      "panel": "front",
+      "parameter": "patch_Cut2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "CUTOFF 2 IN"
     },
     {
@@ -737,6 +1824,15 @@
       "y": 92,
       "name": "-EnvAmt",
       "r": 12,
+      "id": "-EnvAmt",
+      "panel": "front",
+      "parameter": "patch_EnvAmt",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "ENV AMT IN"
     },
     {
@@ -745,6 +1841,15 @@
       "y": 152,
       "name": "cutoff",
       "r": 28,
+      "id": "cutoff",
+      "panel": "front",
+      "parameter": "cutoff",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64
+      },
       "caption": "CUTOFF",
       "alt": "",
       "angle": 270
@@ -755,6 +1860,15 @@
       "y": 194,
       "name": "res1",
       "r": 21,
+      "id": "res1",
+      "panel": "front",
+      "parameter": "res1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "RESONANCE 1",
       "alt": "",
       "angle": 270
@@ -765,6 +1879,15 @@
       "y": 194,
       "name": "res2",
       "r": 21,
+      "id": "res2",
+      "panel": "front",
+      "parameter": "res2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "RESONANCE 2",
       "alt": "",
       "angle": 270
@@ -775,6 +1898,15 @@
       "y": 237,
       "name": "topology",
       "r": 14,
+      "id": "topology",
+      "panel": "front",
+      "parameter": "topology",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
       "caption": ""
     },
     {
@@ -783,6 +1915,15 @@
       "y": 280,
       "name": "spacing",
       "r": 21,
+      "id": "spacing",
+      "panel": "front",
+      "parameter": "spacing",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "SPACING",
       "alt": "",
       "angle": 270
@@ -793,6 +1934,15 @@
       "y": 280,
       "name": "contour",
       "r": 21,
+      "id": "contour",
+      "panel": "front",
+      "parameter": "contour",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "ENVELOPE AMT",
       "alt": "",
       "angle": 270
@@ -803,6 +1953,15 @@
       "y": 339,
       "name": "tracking",
       "r": 21,
+      "id": "tracking",
+      "panel": "front",
+      "parameter": "tracking",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "KB TRACKING",
       "alt": "",
       "angle": 270
@@ -813,6 +1972,15 @@
       "y": 58,
       "name": "-Mult2",
       "r": 12,
+      "id": "-Mult2",
+      "panel": "front",
+      "parameter": "patch_Mult2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -821,6 +1989,15 @@
       "y": 92,
       "name": "+Mult2",
       "r": 12,
+      "id": "+Mult2",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -829,6 +2006,15 @@
       "y": 58,
       "name": "+Mult2",
       "r": 12,
+      "id": "+Mult2_2",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -837,6 +2023,15 @@
       "y": 92,
       "name": "+Mult2",
       "r": 12,
+      "id": "+Mult2_3",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": ""
     },
     {
@@ -845,6 +2040,15 @@
       "y": 144,
       "name": "atten3",
       "r": 20,
+      "id": "atten3",
+      "panel": "front",
+      "parameter": "atten3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "ATTENUATOR",
       "alt": "",
       "angle": 270
@@ -855,6 +2059,15 @@
       "y": 190,
       "name": "-AttIn3",
       "r": 12,
+      "id": "-AttIn3",
+      "panel": "front",
+      "parameter": "patch_AttIn3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "INPUT"
     },
     {
@@ -863,6 +2076,15 @@
       "y": 190,
       "name": "+Att3",
       "r": 12,
+      "id": "+Att3",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "OUTPUT"
     },
     {
@@ -871,6 +2093,15 @@
       "y": 221,
       "name": "-AttCV3",
       "r": 12,
+      "id": "-AttCV3",
+      "panel": "front",
+      "parameter": "patch_AttCV3",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "CV IN"
     },
     {
@@ -879,6 +2110,15 @@
       "y": 280,
       "name": "auxRate",
       "r": 20,
+      "id": "auxRate",
+      "panel": "front",
+      "parameter": "auxRate",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "LFO RATE",
       "alt": "",
       "angle": 270
@@ -889,6 +2129,15 @@
       "y": 324,
       "name": "-AuxRate",
       "r": 12,
+      "id": "-AuxRate",
+      "panel": "front",
+      "parameter": "patch_AuxRate",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "RATE IN"
     },
     {
@@ -897,6 +2146,15 @@
       "y": 324,
       "name": "+Aux",
       "r": 12,
+      "id": "+Aux",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "TRI OUT"
     },
     {
@@ -905,6 +2163,15 @@
       "y": 355,
       "name": "+AuxSquare",
       "r": 12,
+      "id": "+AuxSquare",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "SQUARE OUT"
     },
     {
@@ -913,6 +2180,15 @@
       "y": 58,
       "name": "-FGate",
       "r": 12,
+      "id": "-FGate",
+      "panel": "front",
+      "parameter": "patch_FGate",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "TRIGGER IN"
     },
     {
@@ -921,6 +2197,15 @@
       "y": 58,
       "name": "+FilterEG",
       "r": 12,
+      "id": "+FilterEG",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "ENV OUT"
     },
     {
@@ -929,6 +2214,15 @@
       "y": 92,
       "name": "+End1",
       "r": 12,
+      "id": "+End1",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "END ENV OUT"
     },
     {
@@ -937,6 +2231,15 @@
       "y": 143,
       "name": "fAttack",
       "r": 20,
+      "id": "fAttack",
+      "panel": "front",
+      "parameter": "fAttack",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "ATTACK",
       "alt": "",
       "angle": 270
@@ -947,6 +2250,15 @@
       "y": 242,
       "name": "fDecay",
       "r": 20,
+      "id": "fDecay",
+      "panel": "front",
+      "parameter": "fDecay",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "DECAY",
       "alt": "",
       "angle": 270
@@ -957,6 +2269,15 @@
       "y": 339,
       "name": "fRelease",
       "r": 20,
+      "id": "fRelease",
+      "panel": "front",
+      "parameter": "fRelease",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "RELEASE",
       "alt": "",
       "angle": 270
@@ -967,6 +2288,15 @@
       "y": 229,
       "name": "fSustain",
       "r": 29,
+      "id": "fSustain",
+      "panel": "front",
+      "parameter": "fSustain",
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 58,
+        "height": 152
+      },
       "caption": "SUSTAIN"
     },
     {
@@ -975,6 +2305,15 @@
       "y": 58,
       "name": "-AGate",
       "r": 12,
+      "id": "-AGate",
+      "panel": "front",
+      "parameter": "patch_AGate",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "TRIGGER IN"
     },
     {
@@ -983,6 +2322,15 @@
       "y": 58,
       "name": "+AmpEG",
       "r": 12,
+      "id": "+AmpEG",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "ENV OUT"
     },
     {
@@ -991,6 +2339,15 @@
       "y": 92,
       "name": "+End2",
       "r": 12,
+      "id": "+End2",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "END ENV OUT"
     },
     {
@@ -999,6 +2356,15 @@
       "y": 143,
       "name": "aAttack",
       "r": 20,
+      "id": "aAttack",
+      "panel": "front",
+      "parameter": "aAttack",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "ATTACK",
       "alt": "",
       "angle": 270
@@ -1009,6 +2375,15 @@
       "y": 242,
       "name": "aDecay",
       "r": 20,
+      "id": "aDecay",
+      "panel": "front",
+      "parameter": "aDecay",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "DECAY",
       "alt": "",
       "angle": 270
@@ -1019,6 +2394,15 @@
       "y": 339,
       "name": "aRelease",
       "r": 20,
+      "id": "aRelease",
+      "panel": "front",
+      "parameter": "aRelease",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "RELEASE",
       "alt": "",
       "angle": 270
@@ -1029,6 +2413,15 @@
       "y": 229,
       "name": "aSustain",
       "r": 29,
+      "id": "aSustain",
+      "panel": "front",
+      "parameter": "aSustain",
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 58,
+        "height": 152
+      },
       "caption": "SUSTAIN"
     },
     {
@@ -1037,6 +2430,15 @@
       "y": 73,
       "name": "-DelayFB",
       "r": 12,
+      "id": "-DelayFB",
+      "panel": "front",
+      "parameter": "patch_DelayFB",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "FB CV"
     },
     {
@@ -1045,6 +2447,15 @@
       "y": 55,
       "name": "-Delay1",
       "r": 12,
+      "id": "-Delay1",
+      "panel": "front",
+      "parameter": "patch_Delay1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "DELAY 1 IN"
     },
     {
@@ -1053,6 +2464,15 @@
       "y": 55,
       "name": "-Delay2",
       "r": 12,
+      "id": "-Delay2",
+      "panel": "front",
+      "parameter": "patch_Delay2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "DELAY 2 IN"
     },
     {
@@ -1061,6 +2481,15 @@
       "y": 73,
       "name": "-DelayMix",
       "r": 12,
+      "id": "-DelayMix",
+      "panel": "front",
+      "parameter": "patch_DelayMix",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "MIX IN"
     },
     {
@@ -1069,6 +2498,15 @@
       "y": 90,
       "name": "-Time1",
       "r": 12,
+      "id": "-Time1",
+      "panel": "front",
+      "parameter": "patch_Time1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "TIME 1 IN"
     },
     {
@@ -1077,6 +2515,15 @@
       "y": 90,
       "name": "-Time2",
       "r": 12,
+      "id": "-Time2",
+      "panel": "front",
+      "parameter": "patch_Time2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "TIME 2 IN"
     },
     {
@@ -1085,6 +2532,15 @@
       "y": 143,
       "name": "time",
       "r": 21,
+      "id": "time",
+      "panel": "front",
+      "parameter": "time",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "TIME",
       "alt": "",
       "angle": 270
@@ -1094,7 +2550,16 @@
       "x": 1510,
       "y": 184,
       "name": "delay",
-      "r": 4
+      "r": 4,
+      "id": "delay",
+      "panel": "front",
+      "parameter": null,
+      "z": 2,
+      "hitbox": {
+        "shape": "circle",
+        "width": 8,
+        "height": 8
+      }
     },
     {
       "type": "knob",
@@ -1102,6 +2567,15 @@
       "y": 210,
       "name": "spread",
       "r": 20,
+      "id": "spread",
+      "panel": "front",
+      "parameter": "spread",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "SPACING",
       "alt": "",
       "angle": 270
@@ -1112,6 +2586,15 @@
       "y": 210,
       "name": "feedback",
       "r": 20,
+      "id": "feedback",
+      "panel": "front",
+      "parameter": "feedback",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "FEEDBACK",
       "alt": "",
       "angle": 270
@@ -1122,6 +2605,15 @@
       "y": 280,
       "name": "mix",
       "r": 20,
+      "id": "mix",
+      "panel": "front",
+      "parameter": "mix",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48
+      },
       "caption": "MIX",
       "alt": "",
       "angle": 270
@@ -1132,6 +2624,15 @@
       "y": 339,
       "name": "delayTap",
       "r": 19,
+      "id": "delayTap",
+      "panel": "front",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": "SYNC / TAP"
     },
     {
@@ -1140,6 +2641,15 @@
       "y": 339,
       "name": "ping",
       "r": 19,
+      "id": "ping",
+      "panel": "front",
+      "parameter": "ping",
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": "PING PONG"
     },
     {
@@ -1148,6 +2658,15 @@
       "y": 55,
       "name": "-Vca1",
       "r": 12,
+      "id": "-Vca1",
+      "panel": "front",
+      "parameter": "patch_Vca1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCA 1 IN"
     },
     {
@@ -1156,6 +2675,15 @@
       "y": 55,
       "name": "-Vca2",
       "r": 12,
+      "id": "-Vca2",
+      "panel": "front",
+      "parameter": "patch_Vca2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCA 2 IN"
     },
     {
@@ -1164,6 +2692,15 @@
       "y": 89,
       "name": "-Amp1",
       "r": 12,
+      "id": "-Amp1",
+      "panel": "front",
+      "parameter": "patch_Amp1",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCA 1 CV IN"
     },
     {
@@ -1172,6 +2709,15 @@
       "y": 89,
       "name": "-Amp2",
       "r": 12,
+      "id": "-Amp2",
+      "panel": "front",
+      "parameter": "patch_Amp2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24
+      },
       "caption": "VCA 2 CV IN"
     },
     {
@@ -1180,6 +2726,15 @@
       "y": 143,
       "name": "volume",
       "r": 21,
+      "id": "volume",
+      "panel": "front",
+      "parameter": "volume",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 50,
+        "height": 50
+      },
       "caption": "MAIN VOLUME",
       "alt": "quality",
       "angle": 270
@@ -1190,6 +2745,15 @@
       "y": 211,
       "name": "ampMode",
       "r": 14,
+      "id": "ampMode",
+      "panel": "front",
+      "parameter": "ampMode",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
       "caption": "VCA MODE"
     },
     {
@@ -1198,6 +2762,15 @@
       "y": 279,
       "name": "voices",
       "r": 14,
+      "id": "voices",
+      "panel": "front",
+      "parameter": "voices",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28
+      },
       "caption": "VOICE MODE"
     },
     {
@@ -1206,6 +2779,15 @@
       "y": 339,
       "name": "retrig",
       "r": 19,
+      "id": "retrig",
+      "panel": "front",
+      "parameter": "retrig",
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": "MULTI TRIG"
     },
     {
@@ -1214,6 +2796,15 @@
       "y": 487,
       "name": "glide",
       "r": 22,
+      "id": "glide",
+      "panel": "keyboard",
+      "parameter": "glide",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 52,
+        "height": 52
+      },
       "caption": "GLIDE",
       "alt": "",
       "angle": 270
@@ -1224,6 +2815,15 @@
       "y": 490,
       "name": "play",
       "r": 19,
+      "id": "play",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": ""
     },
     {
@@ -1232,6 +2832,15 @@
       "y": 490,
       "name": "hold",
       "r": 19,
+      "id": "hold",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": ""
     },
     {
@@ -1240,21 +2849,384 @@
       "y": 490,
       "name": "tap",
       "r": 19,
+      "id": "tap",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "rect",
+        "width": 38,
+        "height": 38
+      },
       "caption": ""
     },
     {
       "type": "wheel",
-      "x": 98,
-      "y": 609,
+      "x": 112,
+      "y": 605,
       "name": "pitch",
-      "r": 20
+      "r": 20,
+      "id": "pitch",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "width": 40,
+        "height": 136,
+        "shape": "rect"
+      }
     },
     {
       "type": "wheel",
-      "x": 172,
-      "y": 609,
+      "x": 163.8,
+      "y": 605,
       "name": "mod",
-      "r": 20
+      "r": 20,
+      "id": "mod",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "width": 40,
+        "height": 136,
+        "shape": "rect"
+      }
+    },
+    {
+      "type": "action",
+      "x": 79,
+      "y": 713,
+      "name": "rear",
+      "r": 14,
+      "id": "rear",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "width": 55,
+        "height": 30,
+        "shape": "rect"
+      }
+    },
+    {
+      "type": "action",
+      "x": 137,
+      "y": 713,
+      "name": "hide",
+      "r": 14,
+      "id": "hide",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "width": 55,
+        "height": 30,
+        "shape": "rect"
+      }
+    },
+    {
+      "type": "action",
+      "x": 195,
+      "y": 713,
+      "name": "clear",
+      "r": 14,
+      "id": "clear",
+      "panel": "keyboard",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "width": 55,
+        "height": 30,
+        "shape": "rect"
+      }
+    },
+    {
+      "type": "jack",
+      "x": 294,
+      "y": 563,
+      "name": "+ClockOut",
+      "r": 21,
+      "id": "rear_+ClockOut",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "CLOCK",
+      "caption": "CLOCK"
+    },
+    {
+      "type": "jack",
+      "x": 375,
+      "y": 563,
+      "name": "-Reset",
+      "r": 21,
+      "id": "rear_-Reset",
+      "panel": "rear",
+      "parameter": "patch_Reset",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "CLOCK",
+      "caption": "RESET"
+    },
+    {
+      "type": "jack",
+      "x": 456,
+      "y": 563,
+      "name": "-Run",
+      "r": 21,
+      "id": "rear_-Run",
+      "panel": "rear",
+      "parameter": "patch_Run",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "CLOCK",
+      "caption": "ON/OFF"
+    },
+    {
+      "type": "jack",
+      "x": 537,
+      "y": 563,
+      "name": "-ClockIn",
+      "r": 21,
+      "id": "rear_-ClockIn",
+      "panel": "rear",
+      "parameter": "patch_ClockIn",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "CLOCK",
+      "caption": "CLOCK"
+    },
+    {
+      "type": "jack",
+      "x": 642,
+      "y": 563,
+      "name": "+KBGate",
+      "r": 21,
+      "id": "rear_+KBGate",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "KEYBOARD",
+      "caption": "GATE"
+    },
+    {
+      "type": "jack",
+      "x": 723,
+      "y": 563,
+      "name": "+Pressure",
+      "r": 21,
+      "id": "rear_+Pressure",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "KEYBOARD",
+      "caption": "AFTERTOUCH"
+    },
+    {
+      "type": "jack",
+      "x": 804,
+      "y": 563,
+      "name": "+KBVelocity",
+      "r": 21,
+      "id": "rear_+KBVelocity",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "KEYBOARD",
+      "caption": "VELOCITY"
+    },
+    {
+      "type": "jack",
+      "x": 885,
+      "y": 563,
+      "name": "+KBCV",
+      "r": 21,
+      "id": "rear_+KBCV",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "KEYBOARD",
+      "caption": "KB CV"
+    },
+    {
+      "type": "jack",
+      "x": 966,
+      "y": 563,
+      "name": "+Wheel",
+      "r": 21,
+      "id": "rear_+Wheel",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "KEYBOARD",
+      "caption": "MOD WHL"
+    },
+    {
+      "type": "jack",
+      "x": 1047,
+      "y": 563,
+      "name": "+Expression",
+      "r": 21,
+      "id": "rear_+Expression",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "KEYBOARD",
+      "caption": "EXP CV"
+    },
+    {
+      "type": "jack",
+      "x": 1152,
+      "y": 563,
+      "name": "-Feedback2",
+      "r": 21,
+      "id": "rear_-Feedback2",
+      "panel": "rear",
+      "parameter": "patch_Feedback2",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "STEREO DELAY",
+      "caption": "FB 2 CV"
+    },
+    {
+      "type": "jack",
+      "x": 1233,
+      "y": 563,
+      "name": "-DelaySync",
+      "r": 21,
+      "id": "rear_-DelaySync",
+      "panel": "rear",
+      "parameter": "patch_DelaySync",
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "STEREO DELAY",
+      "caption": "SYNC"
+    },
+    {
+      "type": "jack",
+      "x": 1314,
+      "y": 563,
+      "name": "+DelayR",
+      "r": 21,
+      "id": "rear_+DelayR",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "STEREO DELAY",
+      "caption": "RIGHT"
+    },
+    {
+      "type": "jack",
+      "x": 1395,
+      "y": 563,
+      "name": "+DelayL",
+      "r": 21,
+      "id": "rear_+DelayL",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "STEREO DELAY",
+      "caption": "LEFT"
+    },
+    {
+      "type": "jack",
+      "x": 1500,
+      "y": 563,
+      "name": "+EuroR",
+      "r": 21,
+      "id": "rear_+EuroR",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "EURORACK",
+      "caption": "RIGHT"
+    },
+    {
+      "type": "jack",
+      "x": 1581,
+      "y": 563,
+      "name": "+EuroL",
+      "r": 21,
+      "id": "rear_+EuroL",
+      "panel": "rear",
+      "parameter": null,
+      "z": 1,
+      "hitbox": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42
+      },
+      "section": "EURORACK",
+      "caption": "LEFT"
     }
   ]
 }

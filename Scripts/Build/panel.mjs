@@ -64,7 +64,18 @@ function socket(){
 // Coordinates in the supplied front photograph; crop the white margins.
 const width=1712, height=752, left=168, top=258
 const layout={width,height,controls:[]}
-const target=(type,x,y,name,r,extra={})=>layout.controls.push({type,x:x-left,y:y-top,name,r,...extra})
+function target(type,x,y,name,r,extra={}){
+ const radius=r+(type==='knob'?4:0)
+ const tall=type==='slider'||type==='wheel'
+ const panel=extra.panel??(y>=700?'keyboard':'front')
+ const occurrence=layout.controls.filter(c=>c.name===name).length+1
+ const id=(panel==='rear'?'rear_':'')+(occurrence>1?name+'_'+occurrence:name)
+ const parameter=['knob','slider','toggle'].includes(type)||['retrig','ping','sync'].includes(name) ? name :
+   type==='jack'&&name.startsWith('-')?'patch_'+name.slice(1):null
+ layout.controls.push({type,x:x-left,y:y-top,name,r,id,panel,parameter,z:type==='led'?2:1,
+   hitbox:{shape:tall||type==='pad'?'rect':'circle',width:radius*2,height:tall?152:radius*2},
+   ...extra})
+}
 const finish=materials+
  grad('charcoal','45474c:0 38393d:.16 292a2d:.92 242327:1')+
  grad('case','636469:0 232328:.02 141519:.04 333336:.55 1c1c20:.58 121216:.99 35353a:1')+
@@ -101,10 +112,12 @@ function caption(x,y,word,bg,pt=10){
  text(x,y,word,pt,bg?dark:ink)
 }
 function knob(x,y,r,word,id,opts={}){
- let n=opts.n??11
+ // Measure rotations clockwise from noon, using the actual symbol centres.
+ const angles=opts.symbols?.map(([dx,dy])=>Math.atan2(dx,-dy)*180/Math.PI)
+ const n=angles?.length??opts.n??11
  draw+=group(x,y,repeat(n,i=>{
-   let angle=(i/(n-1)-.5)*(opts.angle??270)
-   return group(0,0,line(0,-r-2,0,-r-(i%5===0?8:5.5),ink,i%5===0?1.45:.9),angle)
+   let angle=angles?.[i]??(i/(n-1)-.5)*(opts.angle??270)
+   return group(0,0,line(0,-r-2,0,-r-(angles?4:i%5===0?8:5.5),ink,!angles&&i%5===0?1.45:.9),angle)
  }))
  if(opts.arc)draw+=`<path d="M${x-r-3} ${y} a${r+3} ${r+3} 0 0 1 ${2*r+6} 0" stroke="${ink}" stroke-width=".7" fill="none"/>`
  if(opts.center){
@@ -112,7 +125,7 @@ function knob(x,y,r,word,id,opts={}){
  }
  draw+=use('pot',x,y,r/28)
  if(word)caption(x,y+r+(opts.dy??14),word,opts.bg,word.length>13?9:9.6)
- target('knob',x,y,id,r,{caption:word,alt:opts.alt??'',angle:opts.angle??270})
+ target('knob',x,y,id,r,{caption:word,alt:opts.alt??'',angle:angles?angles.at(-1)-angles[0]:opts.angle??270,angles,symbols:opts.symbols})
 }
 function toggle(x,y,word,id,legends=''){
  draw+=use('nut',x,y,.64)
@@ -140,8 +153,23 @@ function att(x,y,n){
  jack(x-17,y+46,'INPUT','-AttIn'+n); jack(x+17,y+46,'OUTPUT','+Att'+n)
  jack(x,y+77,'CV IN','-AttCV'+n)
 }
-function waves(x,y){
- draw+=group(x,y,`<path d="M-28 5 l4 -7 4 7 M-12 1 l8 -7 v7 M4 1 v-7 h5 v7 h5 M20 5 v-7 h2 v7 h6" stroke="${ink}" stroke-width="1.25" fill="none"/>`)
+const wavePaths={
+ sine:'M-5 0 q2.5 -6 5 0 t5 0',
+ triangle:'M-4 3.5 l4 -7 4 7',
+ rising:'M-4 3.5 l8 -7 v7',
+ falling:'M-4 3.5 v-7 l8 7',
+ square:'M-5 3.5 v-7 h5 v7 h5',
+ pulse:'M-4 3.5 v-7 h2 v7 h6',
+ steps:'M-5 3 h3 v-3 h3 v-3 h4',
+ sample:'M-5 2 h2 v-5 h3 v6 h2 v-4 h3'
+}
+const vcoSymbols=[[-24,-30.5,'triangle'],[-8,-34.5,'rising'],[8,-34.5,'square'],[24,-30.5,'pulse']]
+const modSymbols=[[-29,-4,'sine'],[-25,-19,'triangle'],[-15,-30,'rising'],[0,-34,'falling'],[15,-30,'square'],[25,-19,'steps'],[29,-4,'sample']]
+function waves(x,y,symbols){
+ for(const [dx,dy,kind] of symbols)draw+=group(x+dx,y+dy,`<path d="${wavePaths[kind]}" stroke="${ink}" stroke-width="1.25" fill="none"/>`)
+}
+function numerals(x,y,points,pt){
+ for(const [dx,dy,word] of points)text(x+dx,y+dy+pt*.35,word,pt)
 }
 // Black folded chassis and rear jack collars
 for(const x of [1176,1544,1575,1656,1715])draw+=rect(x-17,265,34,10,2,'#131317')+rect(x-11,261,22,6,3,'rail')
@@ -155,14 +183,15 @@ knob(274,401,21,'RATE / DIV','tempo',{alt:'gate'});led(281,441,'clock')
 toggle(244,452,'MODE','mode','ARP    SEQ    REC')
 toggle(244,495,'DIRECTION','direction','FWD   F/B   RND')
 toggle(244,539,'OCT / BANK','arpOct','1     2     3')
-knob(317,495,20,'SEQUENCE','sequencer',{n:4,angle:150})
-for(let i=0;i<4;i++)text(294+i*15,479-Math.sin(i*1.045)*11,''+(i+1),8.5)
+const seqSymbols=Array.from({length:4},(_,i)=>[-23+i*15,-19-Math.sin(i*1.045)*11,''+(i+1)])
+knob(317,495,20,'SEQUENCE','sequencer',{symbols:seqSymbols})
+numerals(317,495,seqSymbols,8.5)
 pad(248,598,'#25dfed','REST','rest');pad(285,598,green,'TIE','tie');pad(322,598,yellow,'RATCHET','ratchet')
 panel(351,145,'charcoal','MODULATION')
 jack(395,316,'RATE IN','-Rate');jack(449,316,'NOISE OUT','+Noise')
 jack(370,350,'SYNC IN','-Sync');jack(423,350,'S / H OUT','+Hold');jack(477,350,'WAVE OUT','+LFO')
 knob(421,402,21,'RATE','rate');led(425,442,'lfo')
-knob(386,495,20,'WAVEFORM','lfoShape',{n:7});waves(386,462)
+knob(386,495,20,'WAVEFORM','lfoShape',{symbols:modSymbols});waves(386,495,modSymbols)
 knob(458,495,20,'PITCH AMT','vibrato',{bg:blue,alt:'velocity'})
 toggle(425,540,'PITCH MOD ASSIGN','pitchAssign','1 &amp; 3    ALL    2 &amp; 4')
 knob(386,597,20,'CUTOFF AMT','modDepth',{bg:green,dy:11})
@@ -176,15 +205,16 @@ for(let i=0;i<4;i++){
  text(x,313,''+n,10)
  jack(x-17,316,'PITCH IN','-Pitch'+n);jack(x+17,316,'WAVE OUT','+VCO'+n)
  jack(x-17,350,'PWM IN','-PWM'+n);jack(x+17,350,'LIN FM IN','-FM'+n)
- knob(x,402,20,'OCTAVE','oct'+n,{angle:151,n:5,alt:i?'':'tune1'})
- for(let j=0;j<5;j++){let a=(j-2)*.66;text(x+30*Math.sin(a),402-28*Math.cos(a),[32,16,8,4,2][j]+"'",7.9)}
+ const octSymbols=[32,16,8,4,2].map((feet,j)=>[30*Math.sin((j-2)*.66),-28*Math.cos((j-2)*.66)-2.8,feet+"'"])
+ knob(x,402,20,'OCTAVE','oct'+n,{symbols:octSymbols,alt:i?'':'tune1'})
+ numerals(x,402,octSymbols,7.9)
  if(!i){pad(x,495,'#fc2828','','sync');text(x,527,'SYNC',9.4);text(x,536,'ENABLE',9.4)}
  else{
   knob(x,495,20,'FREQUENCY','tune'+n,{center:true,arc:true})
   led(x+1,538,'sync'+i)
   text(x-20,541,''+i,9);draw+=line(x-16,538,x-5,538,dark,.9)
  }
- knob(x,597,20,'WAVEFORM','wave'+n,{n:4,angle:145,dy:11});waves(x,565)
+ knob(x,597,20,'WAVEFORM','wave'+n,{symbols:vcoSymbols,dy:11});waves(x,597,vcoSymbols)
 }
 panel(883,138,'charcoal','MIXER')
 jack(903,334,'NOISE IN','-Noise');jack(1001,334,'OUTPUT','+Mixer')
@@ -267,14 +297,29 @@ for(let i=0;i<3;i++){
  text(x,782,['PLAY','HOLD','TAP'][i],9.5)
  text(x,723,['[ &lt; ]','[ SHIFT ]','[ &gt; ]'][i],8,cream)
 }
+// The rollers, rear sockets and cable buttons are drawn at native scale by JUCE.
 for(let i=0;i<2;i++){
- let x=271+i*74
- draw+=group(x,804,rect(-10,-3,24,130,3,'#0b0b0b')+
- '<path d="M-1 0H14Q-15 66 5 126H-9Q-29 60-1 0Z" fill="#66797c"/>'+
- '<path d="M-1 0H12Q-18 63 4 126H-9Q-29 60-1 0Z" fill="url(#rib)"/>'+
- repeat(42,j=>{let X=-1-56*(j/42)*(1-j/42)-j*.19;return line(X,j*3,X+12,j*3,'#1a4845',.78,.56)}))
- caption(x-5,942,i?'MOD':'PITCH',blue,10)
- target('wheel',x-5,867,i?'mod':'pitch',20)
+ const name=i?'mod':'pitch'
+ target('wheel',left+112+i*51.8,top+605,name,20,{hitbox:{width:40,height:136,shape:'rect'}})
+}
+for(const [i,name] of ['rear','hide','clear'].entries()){
+ target('action',left+79+i*58,top+713,name,14,{hitbox:{width:55,height:30,shape:'rect'}})
+}
+// Group order follows the 16-point back-panel diagram. Keep the low-voltage
+// virtual jacks separate from physical MIDI, power and headphone connections.
+const rear=[
+ ['CLOCK', [['+ClockOut','CLOCK'],['-Reset','RESET'],['-Run','ON/OFF'],['-ClockIn','CLOCK']]],
+ ['KEYBOARD', [['+KBGate','GATE'],['+Pressure','AFTERTOUCH'],['+KBVelocity','VELOCITY'],['+KBCV','KB CV'],['+Wheel','MOD WHL'],['+Expression','EXP CV']]],
+ ['STEREO DELAY', [['-Feedback2','FB 2 CV'],['-DelaySync','SYNC'],['+DelayR','RIGHT'],['+DelayL','LEFT']]],
+ ['EURORACK', [['+EuroR','RIGHT'],['+EuroL','LEFT']]]
+]
+let xx=294
+for(const [section,jacks] of rear){
+ for(const [name,caption] of jacks){
+  target('jack',left+xx,top+563,name,21,{panel:'rear',section,caption})
+  xx+=81
+ }
+ xx+=24
 }
 draw+=rect(218,287,1609,346,1,'grain',.65)+rect(214,691,183,300,3,'grain',.65)
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${left} ${top} ${width} ${height}" width="${width}" height="${height}"><defs>${finish}</defs>${draw}</svg>`

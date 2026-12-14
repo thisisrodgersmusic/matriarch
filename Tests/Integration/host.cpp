@@ -3,6 +3,14 @@
 int main(int argc, char **argv) {
   juce::ScopedJuceInitialiser_GUI juceRuntime;
   Processor synth;
+  for (int n : {2, 128, 7351, 938609, 2905436, 4194303, 4194304, 4194305, 1}) {
+    synth.set(lab::unitSeed, n);
+    if (synth.patch().value[lab::unitSeed] != n) {
+      std::cerr << "Seed lost precision at " << n << " stored "
+                << int(synth.patch().value[lab::unitSeed]) << "\n";
+      return 67;
+    }
+  }
   synth.load(11);
   synth.set(lab::step1, -12);
   auto before = synth.patch();
@@ -41,6 +49,7 @@ int main(int argc, char **argv) {
       20)
     return 10;
   juce::MemoryBlock legacy;
+  oldState->setAttribute("bank", 15);
   Processor::copyXmlToBinary(*oldState, legacy);
   synth.set(lab::sync, 1);
   synth.set(lab::count, lab::sources);
@@ -55,6 +64,8 @@ int main(int argc, char **argv) {
               << synth.patch().value[lab::sequencer] << "\n";
     return 12;
   }
+  if (synth.selection().name != "Jump")
+    return 13;
   synth.set(lab::mix, 0);
   synth.prepareToPlay(48000, 512);
   juce::AudioBuffer<double> audio(2, 512);
@@ -79,8 +90,8 @@ int main(int argc, char **argv) {
   PresetLibrary lib(root);
   lib.refresh();
   using L = PresetLibrary;
-  if (lib.filter(L::Factory, 0, {}).size() != 13 ||
-      lib.filter(L::Classics, 0, {}).size() != 12 ||
+  if (lib.filter(L::Factory, 0, {}).size() != 128 ||
+      lib.filter(L::Classics, 0, {}).size() != 128 ||
       lib.filter(L::Classics, 3, "halen").size() != 1 ||
       !lib.filter(L::Favorites, 0, {}).empty())
     return 20;
@@ -89,6 +100,11 @@ int main(int argc, char **argv) {
   synth.load(lab::factoryCount + 3);
   synth.set(lab::seq3Step2, -5);
   synth.set(lab::count + 3, lab::sources);
+  synth.set(lab::unitSeed, 54321);
+  synth.set(lab::recalibrate, 1);
+  synth.setColor(3, 6);
+  synth.set(lab::count + 50, 29);
+  synth.setColor(50, 7);
   auto edited = synth.patch();
   if (!lib.save(synth, "Test Pad", 5, false) ||
       lib.save(synth, "Test Pad", 5, false) ||
@@ -100,6 +116,10 @@ int main(int argc, char **argv) {
   if (fresh.filter(L::Favorites, 0, {}).size() != 2 || users.size() != 1)
     return 23;
   synth.load(0);
+  if (synth.patch().value[lab::unitSeed] != 54321)
+    return 52;
+  synth.set(lab::unitSeed, 523);
+  synth.set(lab::recalibrate, 0);
   if (!synth.readPreset(fresh.entries[users[0]].file) ||
       synth.patch().wires != edited.wires ||
       synth.selection().name != "Test Pad" ||
@@ -109,14 +129,40 @@ int main(int argc, char **argv) {
               << synth.patch().wires[3] << "\n";
     return 24;
   }
+  if (synth.patch().value[lab::unitSeed] != 523 ||
+      synth.patch().colors != edited.colors || !synth.restoreReferenceUnit() ||
+      synth.patch().value[lab::unitSeed] != 54321 ||
+      synth.patch().value[lab::recalibrate] != 1)
+    return 53;
+  synth.uiWidth = 2140;
+  synth.showRear = true;
+  synth.hideWires = true;
   juce::MemoryBlock saved;
   synth.getStateInformation(saved);
   synth.load(1);
+  synth.uiWidth = 1284;
+  synth.showRear = false;
+  synth.hideWires = false;
   synth.setStateInformation(saved.getData(), int(saved.getSize()));
   if (synth.selection().name != "Test Pad" ||
       synth.selection().changed(synth.patch()))
     return 25;
-  if (!fresh.toggle(fresh.entries.back()) ||
+  if (!synth.showRear || !synth.hideWires || synth.uiWidth != 2140 ||
+      synth.patch().value[lab::unitSeed] != 54321 ||
+      synth.patch().colors != edited.colors ||
+      synth.patch().wires != edited.wires)
+    return 54;
+  synth.uiWidth = 1284;
+  synth.showRear = false;
+  synth.hideWires = false;
+  synth.set(lab::unitSeed, 1);
+  synth.set(lab::recalibrate, 0);
+  if (!lib.importFile(fresh.entries[users[0]].file, root).wasOk())
+    return 55;
+  fresh.refresh();
+  if (fresh.filter(L::Imported, 5, "pad").size() != 1)
+    return 56;
+  if (!fresh.toggle(fresh.entries[users[0]]) ||
       fresh.filter(L::Favorites, 0, {}).size() != 1)
     return 26;
   std::cout << "Factory, classic, user and favorite libraries passed\n";
@@ -124,7 +170,7 @@ int main(int argc, char **argv) {
     synth.load(lab::factoryCount + 2);
     std::unique_ptr<juce::AudioProcessorEditor> editor(synth.createEditor());
     auto *face = editor->getChildComponent(0);
-    if (!face || face->getNumChildComponents() != 1)
+    if (!face || face->getNumChildComponents() != 2)
       return 30;
     auto *rail = face->getChildComponent(0);
     auto mouse = [](juce::Component *component, float x, float y,
@@ -166,7 +212,7 @@ int main(int argc, char **argv) {
     if (synth.patch().value[lab::sync] != 1)
       return 37;
     click(rail, 50, 21); // factory
-    if (synth.selection().factory != 0)
+    if (synth.selection().factory != 1)
       return 38;
     click(rail, 150, 21); // classics
     click(rail, 572, 21); // bass
@@ -186,8 +232,79 @@ int main(int argc, char **argv) {
       return 42;
     std::cout << "Single panel, keys, patch cord, slider, sync, banks, "
                  "categories and inline editor passed\n";
-    for (int width : {856, 1284, 1712}) {
+    auto snapshot = [&](juce::String name) {
+      if (argc < 3)
+        return;
+      auto image = editor->createComponentSnapshot(editor->getLocalBounds());
+      auto file = juce::File::getCurrentWorkingDirectory()
+                      .getChildFile(argv[2])
+                      .getChildFile(name + ".png");
+      file.getParentDirectory().createDirectory();
+      juce::FileOutputStream out(file);
+      out.setPosition(0);
+      out.truncate();
+      juce::PNGImageFormat().writeImageToStream(image, out);
+    };
+    editor->setSize(1712, 752);
+    click(rail, 790, 21);
+    if (rail->getHeight() <= 43)
+      return 57;
+    snapshot("Browser");
+    click(rail, 790, 21);
+    click(rail, 1535, 21);
+    if (!face->findChildWithID("settings")->isVisible())
+      return 58;
+    snapshot("Settings");
+    click(rail, 1535, 21);
+    click(face, 79, 713);
+    if (!synth.showRear)
+      return 59;
+    auto connect = [&](int x, int y, int X, int Y) {
+      face->mouseDown(mouse(face, x, y));
+      face->mouseDrag(mouse(face, X, Y));
+      face->mouseUp(mouse(face, X, Y));
+    };
+    connect(294, 563, 1233, 563);
+    connect(723, 563, 906, 92);
+    connect(468, 58, 1152, 563);
+    if (synth.patch().wires[50] != 29 || synth.patch().wires[13] != 5 ||
+        synth.patch().wires[49] != 9)
+      return 60;
+    snapshot("Rear");
+    click(face, 137, 713);
+    if (!synth.hideWires || synth.patch().wires[50] != 29)
+      return 61;
+    click(face, 137, 713);
+    click(face, 195, 713);
+    if (synth.patch().wires[50])
+      return 62;
+    click(face, 79, 713);
+    face->mouseDown(mouse(face, 112, 548));
+    if (synth.pitchControl.request <= 8192)
+      return 63;
+    face->mouseUp(mouse(face, 112, 548));
+    if (synth.pitchControl.request != 8192)
+      return 64;
+    click(face, 164, 552);
+    if (synth.modControl.request < 95)
+      return 65;
+    synth.prepareToPlay(48000, 512);
+    midi.addEvent(juce::MidiMessage::pitchWheel(1, 4096), 3);
+    midi.addEvent(juce::MidiMessage::controllerEvent(1, 1, 127), 7);
+    synth.processBlock(audio, midi);
+    if (synth.modControl.position != 1 || synth.pitchControl.position != -.5f)
+      return 66;
+    synth.releaseResources();
+    for (int step = 0; step < 4; ++step) {
+      for (int i = 0; i < 4; ++i)
+        synth.set(lab::wave1 + 4 * i, step);
+      snapshot("Wave" + juce::String(step));
+    }
+    synth.load(lab::factoryCount + 2);
+    for (int width : {856, 1284, 2140, 2568, 2996, 3424, 1712}) {
       editor->setSize(width, width * 752 / 1712);
+      if (width == 856 || width == 3424)
+        snapshot("Panel" + juce::String(width));
       auto shot = editor->createComponentSnapshot(editor->getLocalBounds());
       auto colour = [&](int x, int y) {
         return shot.getPixelAt(x * width / 1712, y * width / 1712);

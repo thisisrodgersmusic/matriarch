@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "UI/PresetBrowser/Browser.h"
+#include "UI/Settings.h"
 #include <BinaryData.h>
 
 namespace {
@@ -18,13 +19,26 @@ struct Control {
   Pt p;
   float r, angle;
   int key, alt, port = -1, alternate = -1;
-  bool output = false;
+  bool output = false, rear = false, first = false, rect = false;
+  String section;
+  float width = 0;
+  Colour hue;
+  Point<float> half;
+  std::vector<float> angles;
   explicit Control(const var &data)
       : type(data["type"].toString()), name(data["name"].toString()),
         label(data["caption"].toString()),
         p(float(data["x"]), float(data["y"])), r(data["r"]),
         angle(data["angle"]), key(keyFor(name)),
         alt(keyFor(data["alt"].toString())) {
+    rear = data["panel"].toString() == "rear";
+    section = data["section"].toString();
+    auto box = data["hitbox"];
+    rect = box["shape"].toString() == "rect";
+    half = {float(box["width"]) * .5f, float(box["height"]) * .5f};
+    if (auto *a = data["angles"].getArray())
+      for (auto &angle : *a)
+        angles.push_back(degreesToRadians(float(angle)));
     if (type == "jack") {
       output = name.startsWithChar('+');
       int size = output ? lab::sources : lab::targets;
@@ -41,12 +55,10 @@ struct Control {
   }
   bool contains(Pt a) const {
     auto d = a - p;
-    if (type == "slider" || type == "wheel")
-      return std::abs(d.x) < r && std::abs(d.y) < 76;
-    if (type == "pad")
-      return std::max(std::abs(d.x), std::abs(d.y)) < r;
-    return type != "led" &&
-           d.getDistanceFromOrigin() < r + (type == "knob" ? 4 : 0);
+    if (type == "led")
+      return false;
+    return rect ? std::abs(d.x) < half.x && std::abs(d.y) < half.y
+                : d.getDistanceFromOrigin() < half.x;
   }
 };
 void glow(Graphics &g, Pt p, float radius, Colour c) {
@@ -83,9 +95,12 @@ int noteAt(Pt pt) {
   return -1;
 }
 
-class Face final : public Component, private Timer {
+class Face final : public Component,
+                   public FileDragAndDropTarget,
+                   private Timer {
   Processor &proc;
   ui::Browser browser;
+  ui::Settings unitSettings{proc};
   Image art = ImageCache::getFromMemory(BinaryData::Panel_png,
                                         BinaryData::Panel_pngSize);
   std::vector<Control> controls;
@@ -95,7 +110,8 @@ class Face final : public Component, private Timer {
   const Control *over = nullptr;
   Pt cursor;
   RangedAudioParameter *active = nullptr;
-  int editing = -1;
+  int editing = -1, highlighted = -1;
+  bool rearVisible = false, wiresHidden = false;
   float initial = 0;
   int held = -1, lastNote = 48, playNote = -1, writeAt = 0;
   bool playing = false, hold = false, record = false, alternateCable = false;
@@ -110,25 +126,27 @@ class Face final : public Component, private Timer {
     lab::Patch patch;
     Processor::Selection selected;
   };
-  std::optional<Snapshot> undo, redo;
+  std::vector<Snapshot> undo, redo;
   Snapshot state() const { return {proc.patch(), proc.selection()}; }
   void remember() {
-    undo = state();
-    redo.reset();
+    if (undo.size() >= 48)
+      undo.erase(undo.begin());
+    undo.push_back(state());
+    redo.clear();
   }
-  void recall(std::optional<Snapshot> &from, std::optional<Snapshot> &to) {
-    if (!from)
+  void recall(std::vector<Snapshot> &from, std::vector<Snapshot> &to) {
+    if (from.empty())
       return;
-    to = state();
-    proc.apply(from->patch);
-    proc.select(from->selected);
-    from.reset();
+    to.push_back(state());
+    proc.apply(from.back().patch);
+    proc.select(from.back().selected);
+    from.pop_back();
     browser.sync();
     repaint();
   }
   const Control *hit(Pt p) const {
     for (auto &c : controls)
-      if (c.contains(p))
+      if ((!c.rear || proc.showRear.load()) && c.contains(p))
         return &c;
     return nullptr;
   }
@@ -143,7 +161,11 @@ class Face final : public Component, private Timer {
           y = proc.modControl.position.load(), l = proc.lfoSignal.load();
     if (patch.value[lab::mode] != 2)
       record = false;
-    if (cached.value != patch.value || cached.wires != patch.wires) {
+    if (cached.value != patch.value || cached.wires != patch.wires ||
+        cached.colors != patch.colors || rearVisible != proc.showRear.load() ||
+        wiresHidden != proc.hideWires.load()) {
+      rearVisible = proc.showRear.load();
+      wiresHidden = proc.hideWires.load();
       cached = patch;
       repaint();
     }
@@ -308,6 +330,10 @@ class Face final : public Component, private Timer {
       if (!active && c->alt >= 0)
         name += "   /  Alt: " + Processor::id(c->alt);
     }
+    if (c->type == "action")
+      name = c->name == "rear"   ? "Front / Rear"
+             : c->name == "hide" ? "Mostrar / ocultar cables"
+                                 : "Quitar todos los cables";
     if (c->type == "jack") {
       name = (c->output ? "OUT   " : "IN   ") + c->name.substring(1);
       if (c->alternate >= 0) {
@@ -323,12 +349,85 @@ class Face final : public Component, private Timer {
     }
     browser.setReadout(name);
   }
-  void cable(Graphics &g, Pt a, Pt b, int id) {
+  // A passive multiple shares one signal across the three physical outlets.
+  // Preserve the specific socket used for a manual gesture while this view
+  // lives.
+  std::array<const Control *, lab::targets> socketChoice{};
+  const Control *sourceSocket(const lab::Patch &p, int index) const {
+    int src = p.wires[index] - 1;
+    if (!isPositiveAndBelow(src, lab::sources))
+      return nullptr;
+    auto *manual = socketChoice[index];
+    if (manual && manual->port == src)
+      return manual;
+    if (src == 26 || src == 27) {
+      int rotation =
+          std::count(p.wires.begin(), p.wires.begin() + index, src + 1) % 3;
+      for (auto &c : controls)
+        if (c.output && c.port == src && rotation-- == 0)
+          return &c;
+    }
+    return outs[src];
+  }
+  static Colour cableColour(int colour, int src) {
+    static constexpr uint32 palette[] = {0xffef493d, 0xffff9126, 0xffffd82a,
+                                         0xff5ee56a, 0xff33d0ee, 0xff4879ff,
+                                         0xffcb6aff, 0xffff5b9f};
+    return Colour(palette[colour > 0 && colour <= 8 ? colour - 1 : src % 8]);
+  }
+  Pt endpoint(const Control &c) const {
+    if (c.rear && !proc.showRear.load())
+      return {c.p.x, 451};
+    return c.p;
+  }
+  static Path curve(Pt a, Pt b) {
     Path path;
     path.startNewSubPath(a);
-    float sag = jlimit(38.f, 158.f, 38.f + .18f * std::abs(b.x - a.x));
-    path.cubicTo(a.translated(0, sag), b.translated(0, sag), b);
-    Colour colour = Colour::fromHSV(float(id % 7) / 7.f, .81f, .97f, 1);
+    float sag = jlimit(35.f, 146.f, 32.f + .16f * std::abs(b.x - a.x));
+    float dy = b.y - a.y;
+    if (std::abs(dy) > 190)
+      path.cubicTo(a.translated(0, dy * .63f), b.translated(0, -dy * .34f), b);
+    else
+      path.cubicTo(a.translated(0, sag), b.translated(0, sag), b);
+    return path;
+  }
+  bool visibleCable(const Control *src, const Control *dest) const {
+    return src && dest && !proc.hideWires.load() &&
+           (proc.showRear.load() || !src->rear || !dest->rear);
+  }
+  static Rectangle<float> foldedRect(const Control &c) {
+    return {c.p.x - 39, 439, 78, 25};
+  }
+  int cableAt(Pt point, const lab::Patch &p, bool foldedOnly = false) const {
+    if (proc.hideWires.load())
+      return -1;
+    float nearest = 7;
+    int result = -1;
+    for (int i = lab::targets - 1; i >= 0; --i) {
+      auto *a = sourceSocket(p, i), *b = ins[i];
+      if (!visibleCable(a, b))
+        continue;
+      if (!proc.showRear.load() && (a->rear || b->rear) &&
+          foldedRect(a->rear ? *a : *b).contains(point))
+        return i;
+      if (foldedOnly)
+        continue;
+      Pt on;
+      curve(endpoint(*a), endpoint(*b)).getNearestPoint(point, on);
+      float distance = point.getDistanceFrom(on);
+      if (distance < nearest) {
+        nearest = distance;
+        result = i;
+      }
+    }
+    return result;
+  }
+  void cable(Graphics &g, Pt a, Pt b, Colour colour, bool bright = false) {
+    auto path = curve(a, b);
+    if (bright) {
+      g.setColour(Colours::white.withAlpha(.9f));
+      g.strokePath(path, PathStrokeType(10));
+    }
     g.setColour(Colours::black.withAlpha(.43f));
     g.strokePath(path, PathStrokeType(8), AffineTransform::translation(1, 3));
     g.setColour(colour.darker(.72f));
@@ -338,10 +437,205 @@ class Face final : public Component, private Timer {
     g.setColour(colour.brighter(.65f));
     g.strokePath(path, PathStrokeType(1), AffineTransform::translation(-1, 0));
     for (auto end : {a, b}) {
-      paintLine(g, end, end.translated(0, 11), 10, colour.darker(.4f));
-      paintLine(g, end.translated(-1, 0), end.translated(-1, 9), 4, colour);
+      float dy = (end == a ? b.y - a.y : a.y - b.y) < -190 ? -10.f : 10.f;
+      paintLine(g, end, end.translated(0, dy), 10, colour.darker(.4f));
+      paintLine(g, end.translated(-1, 0), end.translated(-1, dy), 4, colour);
     }
   }
+  void drawConnections(Graphics &g, const lab::Patch &p) {
+    for (int pass = 0; pass < 2; ++pass) {
+      for (int i = 0; i < lab::targets; ++i) {
+        if ((highlighted == i) != (pass == 1))
+          continue;
+        auto *src = sourceSocket(p, i), *dest = ins[i];
+        if (!visibleCable(src, dest))
+          continue;
+        auto colour = cableColour(p.colors[i], src->port);
+        bool moving = drag == dest && drag->p.getDistanceFrom(cursor) > 5;
+        cable(g, endpoint(*src), moving ? cursor : endpoint(*dest), colour,
+              highlighted == i);
+        if (!proc.showRear.load() && (src->rear || dest->rear)) {
+          auto *rear = src->rear ? src : dest;
+          auto box = foldedRect(*rear);
+          g.setColour(Colour(0xff121314));
+          g.fillRoundedRectangle(box, 4);
+          g.setColour(colour);
+          g.drawRoundedRectangle(box, 4, 2);
+          g.setColour(Colours::white);
+          g.setFont(FontOptions(13.f, Font::bold));
+          g.drawFittedText(rear->name, box.reduced(3, 0).toNearestInt(),
+                           Justification::centred, 1);
+        }
+      }
+    }
+    if (drag && drag->port >= 0 &&
+        (drag->output || !p.wires[drag->port] || proc.hideWires.load()))
+      cable(g, drag->p, cursor, cableColour(0, drag->port));
+  }
+  void changeColour(int i, const lab::Patch &p) {
+    if (i < 0 || p.wires[i] == 0)
+      return;
+    remember();
+    int current = p.colors[i] ? p.colors[i] : 1 + (p.wires[i] - 1) % 8;
+    proc.setColor(i, 1 + current % 8);
+    repaint();
+  }
+  void dropCable(const Control *to) {
+    if (!to || to->port < 0)
+      return;
+    if (to->output != drag->output) {
+      auto *out = drag->output ? drag : to, *in = drag->output ? to : drag;
+      remember();
+      int source =
+          alternateCable && out->alternate >= 0 ? out->alternate : out->port;
+      socketChoice[in->port] = source == out->port ? out : nullptr;
+      proc.set(lab::count + in->port, source + 1);
+    } else if (!drag->output) {
+      auto patch = proc.patch();
+      int prev = drag->port;
+      if (!patch.wires[prev])
+        return;
+      remember();
+      if (to != drag) {
+        proc.set(lab::count + to->port, patch.wires[prev]);
+        proc.setColor(to->port, patch.colors[prev]);
+        socketChoice[to->port] = socketChoice[prev];
+      }
+      proc.set(lab::count + prev, 0);
+      proc.setColor(prev, 0);
+      socketChoice[prev] = nullptr;
+    }
+  }
+  // The reference roller has a 17:72 opening. The centre highlight stays
+  // fixed in space while the groove travels around the cylindrical surface.
+  void renderWheel(Graphics &g, const Control &c) {
+    const float x = c.p.x, y = c.p.y;
+    if (c.name == "pitch") {
+      g.setColour(Colour(0xff060607));
+      g.fillRoundedRectangle(x - 36, y - 74, 124.f, 159.f, 4.f);
+      g.setColour(Colour(0xff202020));
+      g.fillRoundedRectangle(x - 34, y - 72, 120.f, 155.f, 3.f);
+      g.setColour(Colour(0xff434343));
+      g.drawRoundedRectangle(x - 34, y - 72, 120.f, 155.f, 3.f, .8f);
+    }
+    g.setColour(Colours::black);
+    g.fillRoundedRectangle(x - 17, y - 67, 34.f, 134.f, 2.f);
+    auto shade = ColourGradient(Colour(0xff080808), x, y - 65,
+                                Colour(0xff070707), x, y + 65, false);
+    shade.addColour(.12, Colour(0xff242424));
+    shade.addColour(.32, Colour(0xff505050));
+    shade.addColour(.5, Colour(0xff818181));
+    shade.addColour(.7, Colour(0xff474747));
+    shade.addColour(.9, Colour(0xff202020));
+    g.setGradientFill(shade);
+    g.fillRoundedRectangle(x - 14, y - 65, 28.f, 130.f, 3.f);
+    auto sides = ColourGradient(Colour(0x9a000000), x - 14, y,
+                                Colour(0xd9000000), x + 14, y, false);
+    sides.addColour(.09, Colour(0x39ffffff));
+    sides.addColour(.19, Colour(0x00000000));
+    sides.addColour(.82, Colour(0x0c000000));
+    sides.addColour(.91, Colour(0x66ffffff));
+    g.setGradientFill(sides);
+    g.fillRoundedRectangle(x - 14, y - 65, 28.f, 130.f, 3.f);
+    auto along = c.name == "pitch" ? -pitch : 1 - 2 * mod;
+    const float groove = y + 55 * along;
+    g.setGradientFill(ColourGradient(Colour(0xff131313), x, groove - 5,
+                                     Colour(0xff040404), x, groove + 5, false));
+    g.fillRoundedRectangle(x - 14, groove - 5, 28.f, 10.f, 2.f);
+    paintLine(g, {x - 12, groove - 5}, {x + 12, groove - 5}, 1.3f,
+              Colour(0xffababab));
+    paintLine(g, {x - 12, groove + 5}, {x + 12, groove + 5}, .85f,
+              Colour(0xff616161));
+    g.setColour(Colour(0xffeeeeee));
+    g.setFont(FontOptions(12.f, Font::bold));
+    g.drawText(c.name.toUpperCase(), roundToInt(x) - 24, roundToInt(y) + 67, 48,
+               16, Justification::centred);
+  }
+
+  void rearPanel(Graphics &g) {
+    g.setGradientFill(ColourGradient(Colour(0xff28272a), 237, 444,
+                                     Colour(0xff0f1011), 237, 738, false));
+    g.fillRoundedRectangle(233, 441, 1425, 298, 5);
+    for (const auto &c : controls) {
+      if (!c.rear)
+        continue;
+      const float x = c.p.x, y = c.p.y;
+      if (c.first) {
+        auto X = x - 39;
+        g.setGradientFill(ColourGradient(Colour(0xff454649), X, 464,
+                                         Colour(0xff222225), X, 632, false));
+        g.fillRoundedRectangle(X, 464, c.width, 170, 4);
+        g.setColour(Colour(0xffb3b4b7));
+        g.drawRoundedRectangle(X, 464, c.width, 170, 4, 1.3f);
+        g.setColour(c.hue);
+        g.fillRoundedRectangle(X + 3, 467, c.width - 6, 30, 2);
+        g.setColour(Colour(0xff161819));
+        g.setFont(FontOptions(16.f, Font::bold));
+        g.drawText(c.section, roundToInt(X), 466, roundToInt(c.width), 31,
+                   Justification::centred);
+      }
+      g.setColour(c.output ? c.hue : Colours::ivory);
+      g.setFont(FontOptions(13.f, Font::bold));
+      g.drawText(c.output ? "OUT" : "IN", roundToInt(x) - 36, 508, 72, 19,
+                 Justification::centred);
+      // Reuse a high-resolution, unlabelled, front-panel jack on a dark module.
+      g.drawImage(art, roundToInt(x) - 23, roundToInt(y) - 23, 46, 46, 684, 94,
+                  48, 44);
+      if (c.output) {
+        g.setColour(Colours::ivory);
+        g.fillRoundedRectangle(x - 38, y + 29, 76.f, 21.f, 2.f);
+      }
+      g.setColour(c.output ? Colour(0xff202022) : Colours::ivory);
+      g.drawFittedText(c.label, roundToInt(x) - 37, roundToInt(y) + 29, 74, 21,
+                       Justification::centred, 1);
+    }
+    g.setColour(Colour(0xffcce0e7));
+    g.setFont(FontOptions(16.f, Font::bold));
+    g.drawText(
+        String::fromUTF8("Arrastra entre OUT e IN.   Mueve un extremo IN para "
+                         "cambiar destino.   Clic para desconectar.   Clic "
+                         "derecho para cambiar color."),
+        248, 665, 1393, 30, Justification::centred);
+  }
+  void action(Graphics &g, const Control &c) {
+    const bool adj = c.name == "rear", hide = c.name == "hide";
+    const bool on = adj    ? proc.showRear.load()
+                    : hide ? proc.hideWires.load()
+                           : false;
+    g.setColour(&c == over ? Colours::ivory
+                : on       ? Colour(0xff62d1e2)
+                           : Colour(0xff111214));
+    float x = c.p.x - 27, y = c.p.y - 13;
+    g.fillRoundedRectangle(x, y, 54.f, 26.f, 3.f);
+    g.setColour(&c == over || on ? Colour(0xff17171a) : Colour(0xffcff2fa));
+    g.setFont(FontOptions(12.5f, Font::bold));
+    auto label = adj    ? (on ? "FRONT" : "REAR")
+                 : hide ? (on ? "SHOW" : "HIDE")
+                        : "CLEAR";
+    g.drawText(label, roundToInt(x), roundToInt(y), 54, 26,
+               Justification::centred);
+  }
+  void actionPressed(const Control &c) {
+    if (c.name == "rear")
+      proc.showRear = !proc.showRear.load();
+    else if (c.name == "hide")
+      proc.hideWires = !proc.hideWires.load();
+    else {
+      auto patch = proc.patch();
+      if (std::none_of(patch.wires.begin(), patch.wires.end(),
+                       [](int x) { return x != 0; }))
+        return;
+      remember();
+      for (int i = 0; i < lab::targets; ++i)
+        if (patch.wires[i]) {
+          proc.set(lab::count + i, 0);
+          proc.setColor(i, 0);
+        }
+    }
+    highlighted = -1;
+    repaint();
+  }
+
   void renderControl(Graphics &g, const Control &c, const lab::Patch &patch) {
     auto p = c.p;
     float x = p.x, y = p.y;
@@ -354,6 +648,10 @@ class Face final : public Component, private Timer {
     if (c.type == "knob") {
       float norm = proc.state.getParameter(Processor::id(c.key))->getValue();
       auto angle = degreesToRadians((norm - .5f) * c.angle);
+      if (!c.angles.empty()) {
+        int index = roundToInt(v[c.key] - lab::specs[c.key].low);
+        angle = c.angles[jlimit(0, int(c.angles.size()) - 1, index)];
+      }
       auto a = p.getPointOnCircumference(c.r * .60f, angle),
            b = p.getPointOnCircumference(c.r * 1.12f, angle);
       paintLine(g, a, b, 4.8f, Colour(0xff181818));
@@ -414,12 +712,10 @@ class Face final : public Component, private Timer {
         g.setColour(Colours::ivory);
         g.drawRoundedRectangle(x - 16, y - 16, 32, 32, 4, 1.6f);
       }
-    } else if (c.type == "wheel") {
-      float t = c.name == "pitch" ? (1 - pitch) * .5f : 1 - mod;
-      float X = x + 5 - 56 * t * (1 - t) - 8 * t, Y = y - 60 + 120 * t;
-      paintLine(g, {X - 3, Y + 1}, {X + 15, Y + 1}, 10, Colour(0xff172322));
-      paintLine(g, {X - 3, Y}, {X + 13, Y}, 7, Colour(0xffc3e8eb));
-    }
+    } else if (c.type == "wheel")
+      renderWheel(g, c);
+    else if (c.type == "action")
+      action(g, c);
   }
 
 public:
@@ -431,11 +727,22 @@ public:
     if (auto *layout = root["controls"].getArray())
       for (auto &data : *layout)
         controls.emplace_back(data);
+    Control *group = nullptr;
+    const Colour stripes[] = {Colour(0xfff6e634), Colour(0xff59c8e4),
+                              Colour(0xffcf8bf2), Colour(0xff82e55c)};
+    int groupIndex = 0;
     for (auto &c : controls)
       if (c.port >= 0) {
+        if (c.rear) {
+          if (!group || c.section != group->section) {
+            group = &c;
+            c.first = true;
+            c.hue = stripes[groupIndex++ % 4];
+          }
+          c.hue = group->hue;
+          group->width = c.p.x - group->p.x + 78;
+        }
         if (c.output) {
-          if (c.alternate >= 0)
-            outs[c.alternate] = &c;
           if (!outs[c.port])
             outs[c.port] = &c;
         } else
@@ -452,7 +759,19 @@ public:
       playNote = -1;
       repaint();
     };
-    startTimerHz(25);
+    addChildComponent(unitSettings);
+    browser.settings = [this] {
+      unitSettings.setVisible(!unitSettings.isVisible());
+      if (unitSettings.isVisible())
+        unitSettings.toFront(true);
+    };
+    startTimerHz(30);
+  }
+  bool isInterestedInFileDrag(const StringArray &files) override {
+    return browser.isInterestedInFileDrag(files);
+  }
+  void filesDropped(const StringArray &files, int x, int y) override {
+    browser.filesDropped(files, x, y);
   }
   ~Face() override {
     stopTimer();
@@ -465,15 +784,14 @@ public:
     g.setImageResamplingQuality(Graphics::highResamplingQuality);
     g.drawImage(art, getLocalBounds().toFloat());
     auto patch = proc.patch();
+    if (proc.showRear.load())
+      rearPanel(g);
     for (auto &c : controls)
-      renderControl(g, c, patch);
-    for (int i = 0; i < lab::targets; i++) {
-      int src = patch.wires[i] - 1;
-      if (src >= 0 && src < lab::sources && ins[i] && outs[src])
-        cable(g, outs[src]->p, ins[i]->p, src);
-    }
-    if (drag && drag->port >= 0)
-      cable(g, drag->p, cursor, drag->port);
+      if (!c.rear || proc.showRear.load())
+        renderControl(g, c, patch);
+    drawConnections(g, patch);
+    if (proc.showRear.load())
+      return;
     for (int i = 0; i < 49; i++)
       if ((lit >> i) & 1 || proc.keyboard[36 + i]) {
         auto k = keyRect(i);
@@ -487,28 +805,63 @@ public:
   }
   void mouseMove(const MouseEvent &e) override {
     auto h = hit(e.position);
-    if (h != over) {
-      over = h;
-      show(h);
-      repaint();
-      setMouseCursor(!h ? MouseCursor::NormalCursor
-                     : h->type == "knob" || h->type == "slider"
-                         ? MouseCursor::UpDownResizeCursor
-                         : MouseCursor::PointingHandCursor);
+    auto p = proc.patch();
+    int wire = h ? -1 : cableAt(e.position, p);
+    if (h && h->port >= 0 && !proc.hideWires.load()) {
+      if (!h->output && p.wires[h->port])
+        wire = h->port;
+      else if (h->output) {
+        for (int i = 0; i < lab::targets; ++i)
+          if (h == sourceSocket(p, i)) {
+            wire = i;
+            break;
+          }
+      }
     }
+    if (h == over && wire == highlighted)
+      return;
+    over = h;
+    highlighted = wire;
+    if (wire >= 0) {
+      auto *source = sourceSocket(p, wire);
+      browser.setReadout(source->name.substring(1) + "  >  " +
+                         ins[wire]->name.substring(1));
+    } else
+      show(h);
+    repaint();
+    setMouseCursor(
+        !h && wire < 0 ? MouseCursor::NormalCursor
+        : h && (h->type == "knob" || h->type == "slider" || h->type == "wheel")
+            ? MouseCursor::UpDownResizeCursor
+            : MouseCursor::PointingHandCursor);
   }
   void mouseExit(const MouseEvent &) override {
     over = nullptr;
+    highlighted = -1;
     if (!drag)
       show(nullptr);
     repaint();
   }
   void mouseDown(const MouseEvent &e) override {
-    if (e.mods.isPopupMenu())
-      return;
     auto pt = e.position;
     cursor = pt;
-    if (noteAt(pt) >= 0) {
+    auto patch = proc.patch();
+    if (e.mods.isPopupMenu()) {
+      auto *c = hit(pt);
+      int wire = c && c->port >= 0 && !c->output ? c->port : cableAt(pt, patch);
+      changeColour(wire, patch);
+      return;
+    }
+    if (!proc.showRear.load()) {
+      int folded = cableAt(pt, patch, true);
+      if (folded >= 0) {
+        proc.showRear = true;
+        highlighted = folded;
+        repaint();
+        return;
+      }
+    }
+    if (!proc.showRear.load() && noteAt(pt) >= 0) {
       playing = true;
       key(noteAt(pt));
       return;
@@ -518,7 +871,9 @@ public:
       return;
     auto &c = *drag;
     alternateCable = e.mods.isAltDown();
-    if (c.type == "pad")
+    if (c.type == "action")
+      actionPressed(c);
+    else if (c.type == "pad")
       pad(c);
     else if (c.type == "toggle")
       flip(c);
@@ -557,20 +912,8 @@ public:
     repaint();
   }
   void mouseUp(const MouseEvent &e) override {
-    if (drag && drag->port >= 0) {
-      auto *to = hit(e.position);
-      if (to && to->port >= 0 && to->output != drag->output) {
-        auto out = drag->output ? drag : to;
-        auto in = drag->output ? to : drag;
-        remember();
-        int source =
-            alternateCable && out->alternate >= 0 ? out->alternate : out->port;
-        proc.set(lab::count + in->port, source + 1);
-      } else if (to == drag && !drag->output) {
-        remember();
-        proc.set(lab::count + drag->port, 0);
-      }
-    }
+    if (drag && drag->port >= 0)
+      dropCable(hit(e.position));
     release();
   }
   bool keyPressed(const KeyPress &k) override {
@@ -585,19 +928,34 @@ public:
   }
 };
 class Editor final : public AudioProcessorEditor {
+  Processor &proc;
   Face face;
 
 public:
-  Editor(Processor &p) : AudioProcessorEditor(p), face(p) {
+  Editor(Processor &p) : AudioProcessorEditor(p), proc(p), face(p) {
     addAndMakeVisible(face);
-    setResizable(true, false);
+    setResizable(true, true);
+    face.toBack();
     setResizeLimits(width / 2, height / 2, width * 2, height * 2);
     getConstrainer()->setFixedAspectRatio(double(width) / height);
-    setSize(width * 3 / 4, height * 3 / 4);
+    int preferred = jlimit(width / 2, width * 2, p.uiWidth.load());
+    if (auto *display =
+            Desktop::getInstance().getDisplays().getPrimaryDisplay()) {
+      auto area = display->userArea.reduced(12, 36);
+      preferred = jmax(width / 2, jmin(preferred, area.getWidth(),
+                                       area.getHeight() * width / height));
+    }
+    setSize(preferred, roundToInt(preferred * double(height) / width));
   }
   void resized() override {
-    face.setTransform(AffineTransform::scale(float(getWidth()) / width,
-                                             float(getHeight()) / height));
+    if (getWidth() < 1 || getHeight() < 1)
+      return;
+    float scale = jmin(float(getWidth()) / width, float(getHeight()) / height);
+    face.setTransform(AffineTransform::scale(scale).translated(
+        (getWidth() - width * scale) * .5f,
+        (getHeight() - height * scale) * .5f));
+    proc.uiWidth = roundToInt(width * scale);
+    AudioProcessorEditor::resized();
   }
 };
 } // namespace
