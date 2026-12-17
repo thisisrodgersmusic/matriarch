@@ -1,7 +1,81 @@
 #include "Presets/Library.h"
 #include <iostream>
+
+static bool presetFiles() {
+  Processor proc;
+  juce::TemporaryFile temp;
+  auto root = temp.getFile();
+  PresetLibrary lib(root);
+  lib.refresh();
+  auto desktop = root.getChildFile("Desktop");
+  if (desktop.createDirectory().failed())
+    return false;
+
+  // Test the untouched processor before load() can snap JUCE defaults.
+  auto file = desktop.getChildFile("Init.matriarch");
+  auto saveAndExport = [&](const PresetLibrary::Entry *source) {
+    auto snapshot = PresetLibrary::capture(proc, source);
+    auto name = snapshot.name;
+    auto r = native::write(file, snapshot);
+    if (r.failed()) {
+      std::cerr << name << " export failed: " << r.getErrorMessage() << "\n";
+      return false;
+    }
+    native::Preset disk;
+    if (!native::read(file, disk) || disk.name != name ||
+        disk.patch.wires != snapshot.patch.wires ||
+        disk.patch.colors != snapshot.patch.colors)
+      return false;
+    for (int k = 0; k < lab::count; ++k) {
+      const auto expected = snapshot.patch.value[k];
+      if (lab::specs[k].step ? disk.patch.value[k] != std::round(expected)
+                             : std::abs(disk.patch.value[k] - expected) > 1e-5)
+        return false;
+    }
+    // Reuse a test slot to exercise confirmed replacement without growing
+    // the catalog on every pass.
+    if (!lib.save(proc, "My Sound", 8, true) ||
+        !proc.readPreset(lib.destination("My Sound"), true) ||
+        !proc.readPreset(file, true))
+      return false;
+    return !proc.selection().changed(disk.patch);
+  };
+  if (!saveAndExport(&lib.entries[0]))
+    return false;
+  for (int i = 0; i < lab::bankSize; ++i) {
+    proc.load(i);
+    if (!saveAndExport(&lib.entries[i])) {
+      std::cerr << "File round trip failed at " << lab::names[i] << "\n";
+      return false;
+    }
+  }
+  juce::File imported;
+  if (!lib.importFile(file, imported))
+    return false;
+  lib.refresh();
+  auto matches = lib.filter(PresetLibrary::Imported, 0, {});
+  if (matches.size() != 1 || !lib.load(proc, lib.entries[matches[0]]))
+    return false;
+  if (!imported.deleteFile()) // Export must work with the live patch alone.
+    return false;
+  proc.set(lab::cutoff, 1234);
+  proc.set(lab::seq4Step8, -17);
+  proc.set(lab::count + 50, 29);
+  proc.setColor(50, 6);
+  if (!saveAndExport(&lib.entries[matches[0]]))
+    return false;
+  auto users = lib.filter(PresetLibrary::User, 0, {});
+  if (users.size() != 1 || !lib.load(proc, lib.entries[users[0]]) ||
+      !saveAndExport(&lib.entries[users[0]]))
+    return false;
+  std::cout << "Fresh Init, all programs, imported edits and User passed\n";
+  return true;
+}
+
 int main(int argc, char **argv) {
   juce::ScopedJuceInitialiser_GUI juceRuntime;
+  if (!presetFiles())
+    return 80;
   Processor synth;
   for (int n : {2, 128, 7351, 938609, 2905436, 4194303, 4194304, 4194305, 1}) {
     synth.set(lab::unitSeed, n);

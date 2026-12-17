@@ -1,5 +1,11 @@
 # Validation report
 
+## 0.2.3
+
+- The Linux host test exercised the initial processor before the first preset load, then Init and all 256 built-in sounds. It saved to a temporary User library, exported to a separate test folder and reloaded both copies. It also checked an edited import after removal of its source file and re-exported a user sound.
+- The codec test recovered steps 0, 7 and 3 from float residues of approximately −0.00000024, −0.00000048 and +0.00000191. A 3.5 step failed without replacing an existing file. An external JSON file with a fractional step was rejected. The eleven examples and three bank round trips passed.
+- These checks use actual files without automating the native Finder dialog. Individual DAW permissions for Desktop access require testing on the user's Mac.
+
 ## 0.2.2
 
 All eight Linux CTest checks passed. The Linux VST3 passed pluginval 1.0.4 at level 10 with seed 7351 and the GUI checks disabled. The project host exercised the editor separately.

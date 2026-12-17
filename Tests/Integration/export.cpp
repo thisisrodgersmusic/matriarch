@@ -227,6 +227,27 @@ Bank examples() {
   return b;
 }
 
+bool checkStepRounding() {
+  juce::TemporaryFile tmp(".matriarch");
+  auto f = tmp.getFile();
+  auto p = program(0);
+  p.patch.value[lab::step4] = 3.000001907348633;
+  p.patch.value[lab::step2] = 6.999999523162842;
+  p.patch.value[lab::step1] = -2.384185791015625e-7;
+  native::Preset loaded;
+  if (!write(f, p) || !read(f, loaded) || !same(loaded, program(0)))
+    return false;
+  auto good = f.loadFileAsString();
+  p.patch.value[lab::step4] = 3.5;
+  if (!write(f, p).getErrorMessage().contains("step4") ||
+      f.loadFileAsString() != good)
+    return false;
+  // Never round untrusted fractional values during import.
+  auto obj = JSON::parse(good);
+  obj["parameters"].getDynamicObject()->setProperty("step4", 3.0000019);
+  return f.replaceWithText(JSON::toString(obj)) && read(f, loaded).failed();
+}
+
 bool rejectInvalidFiles(const Bank &b) {
   juce::TemporaryFile tmp(".matriarchbank");
   auto &f = tmp.getFile();
@@ -235,7 +256,10 @@ bool rejectInvalidFiles(const Bank &b) {
     return f.replaceWithData(json.toRawUTF8(), json.getNumBytesAsUTF8()) &&
            read(f, copy).failed() && same(copy, b);
   };
-  auto good = JSON::toString(native::detail::encode(b), true);
+  var obj;
+  if (native::detail::encode(b, obj).failed())
+    return false;
+  auto good = JSON::toString(obj, true);
   if (!corrupt(good + " trailing") ||
       !corrupt("{\"name\":\"X\"," + good.substring(1)) ||
       !corrupt(good.dropLastCharacters(1) + ",}") ||
@@ -247,9 +271,8 @@ bool rejectInvalidFiles(const Bank &b) {
       return false;
   auto bad = b;
   bad.presets.back().patch.value[lab::wave3] = 1.5;
-  if (write(f, bad).wasOk())
+  if (!write(f, bad).getErrorMessage().contains("wave3"))
     return false;
-  auto obj = native::detail::encode(b);
   auto &last =
       obj.getDynamicObject()->getProperty("presets").getArray()->getReference(
           int(b.presets.size()) - 1);
@@ -269,6 +292,8 @@ int main(int argc, char **argv) {
   auto dir = juce::File::getCurrentWorkingDirectory().getChildFile(argv[1]);
   if (dir.createDirectory().failed())
     return 2;
+  if (!checkStepRounding())
+    return 9;
   auto refs = examples();
   for (auto &p : refs.presets)
     if (!roundTrip(dir, p, ".matriarch"))
@@ -285,7 +310,8 @@ int main(int argc, char **argv) {
   Bank factory{"Factory", {}}, classics{"Classics", {}};
   for (int i = 1; i < lab::bankSize; i++) {
     auto p = program(i);
-    if (!native::detail::encode(p).isObject() ||
+    var obj;
+    if (native::detail::encode(p, obj).failed() ||
         !native::detail::validName(p.name)) {
       std::cerr << "Invalid program " << p.name << "\n";
       return 6;

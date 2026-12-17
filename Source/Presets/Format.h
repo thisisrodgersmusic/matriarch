@@ -132,7 +132,7 @@ constexpr int formatVersion = 1, unitAlgorithm = 1;
 #ifdef JucePlugin_VersionString
 constexpr auto pluginVersion = JucePlugin_VersionString;
 #else
-constexpr auto pluginVersion = "0.2.2";
+constexpr auto pluginVersion = "0.2.3";
 #endif
 
 inline bool objectSize(const var &v, int n) {
@@ -204,7 +204,7 @@ inline String cableID(int destination) {
   return String("to-") + lab::inputs[destination];
 }
 // A single input has at most one driver. No positions are serialized.
-inline var encode(const Preset &s) {
+inline Result encode(const Preset &s, var &out) {
   auto o = header(s.name, "matriarch");
   auto *p = o.getDynamicObject();
   p->setProperty("category", s.category);
@@ -216,9 +216,14 @@ inline var encode(const Preset &s) {
   for (int i = 0; i < lab::count; i++) {
     auto spec = lab::specs[i];
     auto v = s.patch.value[i];
+    // JUCE can initialise a stepped parameter from its unsnapped float
+    // default (e.g. step4 = 3.000001907). Only correct float roundoff on
+    // output. Values read from a preset must still be exact integers.
+    if (spec.step && std::abs(v - std::round(v)) <= 1e-5)
+      v = std::round(v);
     if (!std::isfinite(v) || float(v) < float(spec.low) ||
         float(v) > float(spec.high) || (spec.step && std::round(v) != v))
-      return {};
+      return Result::fail(String("Invalid value for ") + spec.id);
     // Normalize roundoff at the float APVTS range endpoints for external
     // readers.
     v = std::clamp(v, spec.low, spec.high);
@@ -232,7 +237,7 @@ inline var encode(const Preset &s) {
     if (!wire)
       continue;
     if (wire < 1 || wire > lab::sources)
-      return {};
+      return Result::fail(String("Invalid cable for ") + lab::inputs[d]);
     int src = wire - 1;
     var edge(new DynamicObject());
     auto *c = edge.getDynamicObject();
@@ -246,12 +251,16 @@ inline var encode(const Preset &s) {
     cables.add(edge);
   }
   p->setProperty("cables", cables);
-  return o;
+  out = std::move(o);
+  return Result::ok();
 }
 inline Result decode(const var &obj, Preset &out) {
-  if (!validHeader(obj, "matriarch", 11) ||
-      !constant(obj["unitAlgorithm"], unitAlgorithm))
-    return Result::fail("Invalid name, format or unit algorithm");
+  if (!validName(obj["name"]))
+    return Result::fail("Invalid preset name");
+  if (!validHeader(obj, "matriarch", 11))
+    return Result::fail("Invalid preset format or version");
+  if (!constant(obj["unitAlgorithm"], unitAlgorithm))
+    return Result::fail("Unsupported unit algorithm");
   if (!text(obj["category"], 64) || !text(obj["author"], 128, false) ||
       !text(obj["description"], 2048, false))
     return Result::fail("Invalid preset metadata");
@@ -305,15 +314,19 @@ inline Result decode(const var &obj, Preset &out) {
   out = std::move(s);
   return Result::ok();
 }
-inline var encode(const Bank &b) {
+inline Result encode(const Bank &b, var &out) {
   if (b.presets.empty() || b.presets.size() > bankLimit)
-    return {};
-  auto o = header(b.name, "matriarchbank");
+    return Result::fail("A bank must contain 1 to 512 presets");
   Array<var> presets;
-  for (auto &s : b.presets)
-    presets.add(encode(s));
-  o.getDynamicObject()->setProperty("presets", presets);
-  return o;
+  for (auto &s : b.presets) {
+    var item;
+    if (auto r = encode(s, item); r.failed())
+      return Result::fail(s.name + " - " + r.getErrorMessage());
+    presets.add(std::move(item));
+  }
+  out = header(b.name, "matriarchbank");
+  out.getDynamicObject()->setProperty("presets", presets);
+  return Result::ok();
 }
 inline Result decode(const var &obj, Bank &out) {
   if (!validHeader(obj, "matriarchbank", 5))
@@ -356,10 +369,10 @@ template <class T> Result load(const File &f, T &out, int limit) {
   return decode(obj, out);
 }
 template <class T> Result save(const File &f, const T &in, int limit) {
-  auto obj = encode(in);
-  T check;
-  if (auto r = decode(obj, check); r.failed())
+  var obj;
+  if (auto r = encode(in, obj); r.failed())
     return r;
+  T check;
   auto data = JSON::toString(obj, false, 15).removeCharacters("\r") + "\n";
   auto n = data.getNumBytesAsUTF8();
   if (n > size_t(limit))
@@ -373,6 +386,9 @@ template <class T> Result save(const File &f, const T &in, int limit) {
     if (file.getStatus().failed() || file.getPosition() != juce::int64(n))
       return Result::fail("Could not write the entire file");
   }
+  // Check the actual UTF-8 and JSON before replacing any previous sound.
+  if (auto r = load(temp.getFile(), check, limit); r.failed())
+    return r;
   if (!temp.overwriteTargetFileWithTemporary())
     return Result::fail("Could not replace the file");
   return Result::ok();

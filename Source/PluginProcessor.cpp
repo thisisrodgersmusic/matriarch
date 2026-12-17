@@ -285,23 +285,23 @@ void Processor::setStateInformation(const void *data, int bytes) {
               xml->getStringAttribute("sourceKey"), calibration});
   }
 }
-bool Processor::writePreset(const juce::File &file,
-                            const juce::String &category) {
+juce::Result Processor::writePreset(const juce::File &file,
+                                    const juce::String &category) {
   native::Preset data;
   if (file.existsAsFile() && native::read(file, data).failed())
-    return false;
+    return juce::Result::fail("Cannot read existing preset. Use a new name");
   data.name = file.getFileNameWithoutExtension();
   data.category = category;
   data.patch = patch();
-  if (native::write(file, data).failed())
-    return false;
+  if (auto r = native::write(file, data); r.failed())
+    return r;
   select({-1,
           data.name,
           data.patch,
           int(data.patch.value[lab::unitSeed]),
           {},
           int(data.patch.value[lab::recalibrate])});
-  return true;
+  return juce::Result::ok();
 }
 bool Processor::readPreset(const juce::File &file, bool restoreUnit) {
   if (file.hasFileExtension("matriarch")) {

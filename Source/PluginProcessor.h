@@ -46,7 +46,8 @@ public:
   Selection selection() const;
   void select(const Selection &);
   void apply(const lab::Patch &);
-  bool writePreset(const juce::File &, const juce::String &category = "Other");
+  juce::Result writePreset(const juce::File &,
+                           const juce::String &category = "Other");
   bool readPreset(const juce::File &, bool restoreUnit = false);
   void applyPreset(const lab::Patch &, const juce::String &,
                    bool restoreUnit = false);

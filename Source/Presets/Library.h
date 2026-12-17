@@ -142,15 +142,20 @@ public:
       return {};
     return users.getChildFile(name + ".matriarch");
   }
-  bool save(Processor &proc, const String &name, int category, bool replace) {
+  Result save(Processor &proc, const String &name, int category, bool replace) {
     auto file = destination(name);
-    if (file == File{} || category < 1 || category >= categories.size() ||
-        (!replace && file.exists()) || !ensureFolders())
-      return false;
-    if (!proc.writePreset(file, categories[category]))
-      return false;
+    if (file == File{})
+      return Result::fail("Invalid preset name");
+    if (category < 1 || category >= categories.size())
+      return Result::fail("Choose a preset category");
+    if (!replace && file.exists())
+      return Result::fail("Preset already exists");
+    if (users.createDirectory().failed())
+      return Result::fail("Cannot create the User folder");
+    if (auto r = proc.writePreset(file, categories[category]); r.failed())
+      return r;
     refresh();
-    return true;
+    return Result::ok();
   }
 
   static Result materialize(const Entry &e, native::Preset &p) {
@@ -175,6 +180,19 @@ public:
     p = b.presets[e.bankSlot];
     return Result::ok();
   }
+  // Snapshot before the asynchronous file dialog. The sound in the editor
+  // remains exportable even if its original file has moved.
+  static native::Preset capture(const Processor &proc, const Entry *source) {
+    native::Preset p;
+    if (source && !source->legacy())
+      materialize(*source, p); // Best-effort metadata only.
+    p.name = proc.selection().name;
+    if (p.category.isEmpty())
+      p.category = "Other";
+    p.patch = proc.patch();
+    return p;
+  }
+
   Result load(Processor &proc, const Entry &e) const {
     if (e.id >= 0)
       proc.load(e.id);

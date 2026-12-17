@@ -35,3 +35,7 @@ The preset browser, file dialogs, validation errors, patching instructions and p
 ## 0.2.2
 
 Moved the preset strip above the modules. The generated control map and artwork move the front controls down 44 logical pixels. The keyboard and rear patch bay stay in place. Double-clicking ARP/SEQ Rate opens a numeric editor for the existing tempo parameter. Pitch bend uses the full 14-bit MIDI travel for ±12 semitones on all four oscillators. Existing pitch-bend performances recorded with the former ±2 range will have a wider pitch sweep. Preset values, parameter IDs and modulation wheel behavior are unchanged.
+
+## 0.2.3
+
+Save and Export Preset now round float residue within 0.00001 of an integer for stepped controls when writing files. File import remains strict. Both paths read the temporary JSON file back before replacing an existing file. Errors now distinguish invalid parameters, names, versions, routing and unit algorithms. Export captures the live sound before showing the file dialog and can recover it if the original file is gone. The default export location is the Desktop. DSP, automation IDs, factory data and file format version 1 remain unchanged.

@@ -190,8 +190,9 @@ class Browser final : public Component, private ScrollBar::Listener {
     } else if (file.exists() && name != confirm) {
       confirm = name;
       return notice("Click Replace to confirm");
-    } else if (!lib.save(proc, name, category, name == confirm))
-      return notice("Could not save the preset");
+    } else if (auto r = lib.save(proc, name, category, name == confirm);
+               r.failed())
+      return notice(r.getErrorMessage());
     cancel();
     sync();
     notice("Saved to User");
@@ -252,18 +253,12 @@ class Browser final : public Component, private ScrollBar::Listener {
       if (result.failed())
         return notice(result.getErrorMessage());
     } else if (!importing) {
-      if (auto *e = active(); e && !e->legacy()) {
-        auto result = Library::materialize(*e, preset);
-        if (result.failed())
-          return notice(result.getErrorMessage());
-      }
-      name = preset.name = proc.selection().name;
-      if (preset.category.isEmpty())
-        preset.category = "Other";
-      preset.patch = proc.patch();
+      preset = Library::capture(proc, active());
+      name = preset.name;
     }
     auto extension = String(isBank ? ".matriarchbank" : ".matriarch");
-    auto parent = File::getSpecialLocation(File::userDocumentsDirectory);
+    auto parent = File::getSpecialLocation(
+        importing ? File::userDocumentsDirectory : File::userDesktopDirectory);
     auto initial =
         importing
             ? parent
@@ -278,7 +273,7 @@ class Browser final : public Component, private ScrollBar::Listener {
     chooser->launchAsync(
         flags, [self = SafePointer<Browser>(this), op, extension,
                 preset = std::move(preset),
-                out = std::move(out)](const FileChooser &chosen) {
+                out = std::move(out)](const FileChooser &chosen) mutable {
           if (!self)
             return;
           auto f = chosen.getResult();
@@ -287,10 +282,15 @@ class Browser final : public Component, private ScrollBar::Listener {
           if (op == Import)
             return self->importFile(f);
           if (!f.hasFileExtension(extension)) {
-            f = f.withFileExtension(extension);
+            f = f.getSiblingFile(f.getFileName() + extension);
             if (f.exists())
               return self->notice("Include the extension to replace this file");
           }
+          // A valid name chosen in the dialog also identifies the sound
+          // on re-import, including a renamed copy of Init.
+          auto title = f.getFileNameWithoutExtension().trim();
+          if (op == Export && native::detail::validName(title))
+            preset.name = title;
           auto r = op == ExportBank ? native::write(f, out)
                                     : native::write(f, preset);
           self->notice(r.wasOk() ? "Exported" : r.getErrorMessage());
