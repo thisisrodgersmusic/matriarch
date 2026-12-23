@@ -1,4 +1,4 @@
-# Matriarch Lab 0.2.3
+# Matriarch Lab 0.2.4
 
 Matriarch Lab is a paraphonic software synthesizer built with C++20 and JUCE 8.0.6. The unbranded front panel follows the supplied photograph. This independent project has no manufacturer affiliation. Measurements against a physical instrument are still pending.
 
@@ -24,7 +24,7 @@ Connect a MIDI keyboard or play the 49 on-screen keys from MIDI 36 to 84. The pi
 3. Choose **Export Preset** to save the current sound, including edits, as a portable `.matriarch` file. The dialog starts on the Desktop. You can choose another folder. A valid new filename becomes the preset name on import.
 4. Click **Import** or drop a .matriarch or .matriarchbank file into the browser. **Export Bank** saves the filtered list. Both built-in banks are available immediately. To create sounds outside the plugin, follow the [Python example](Documentation/PRESET_FORMAT.md) and explore the [sample files](Documentation/Examples).
 5. On macOS, click **Open Folder** to find `~/Library/Matriarch Lab/Presets/`. The User folder holds your sounds, Imported holds individual imports and Banks holds imported banks. Legacy .mlab files remain at the root. Favorites are stored in `~/Library/Matriarch Lab/Favorites`.
-6. Open [Settings](Documentation/Settings.png) to select a scale from 50% to 200% and adjust component tolerance, drift, noise and unit identity. Changing presets preserves the current unit and calibration. **Restore reference** recalls the unit stored in the preset. Projects also save the editor view, including the rear panel. Presets omit instantaneous phases and delay tails.
+6. New instances open at 100% (1712 × 752) when space permits. The editor fits smaller screens and recalls the size saved in each project. Open [Settings](Documentation/Settings.png) to select a scale from 50% to 200% and adjust component tolerance, drift, noise and unit identity. Changing presets preserves the current unit and calibration. **Restore reference** recalls the unit stored in the preset. Projects also save the editor view, including the rear panel. Presets omit instantaneous phases and delay tails.
 
 ## Install on macOS
 

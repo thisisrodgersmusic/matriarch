@@ -1,5 +1,9 @@
 # Validation report
 
+## 0.2.4
+
+The host test checks for a 1712-unit width (100%, height 752) at startup and after loading a legacy state without a width over a 1284-unit setting. The existing round-trip test checks that a saved width of 2140 (125%) takes precedence.
+
 ## 0.2.3
 
 - The Linux host test exercised the initial processor before the first preset load, then Init and all 256 built-in sounds. It saved to a temporary User library, exported to a separate test folder and reloaded both copies. It also checked an edited import after removal of its source file and re-exported a user sound.

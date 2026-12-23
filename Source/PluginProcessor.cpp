@@ -265,7 +265,8 @@ void Processor::setStateInformation(const void *data, int bytes) {
     for (int i = 0; i < lab::targets; ++i)
       setColor(i, p.colors[i]);
     ++graphVersion;
-    uiWidth = std::clamp(xml->getIntAttribute("uiWidth", 1284), 856, 3424);
+    uiWidth = std::clamp(xml->getIntAttribute("uiWidth", defaultUiWidth),
+                         856, 3424);
     showRear = xml->getBoolAttribute("showRear");
     hideWires = xml->getBoolAttribute("hideWires");
     auto n = xml->getIntAttribute("bank", -1);

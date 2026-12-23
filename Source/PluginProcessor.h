@@ -23,7 +23,8 @@ public:
   std::array<std::atomic<int>, 128> keyboard{};
   std::array<int, 128> previous{};
   // UI snapshots. No component or string access from the render thread.
-  std::atomic<int> uiWidth{1284};
+  static constexpr int defaultUiWidth = 1712;
+  std::atomic<int> uiWidth{defaultUiWidth};
   std::atomic<bool> showRear{false}, hideWires{false};
   std::atomic<unsigned> revision{0};
   std::atomic<uint64_t> litKeys{0};

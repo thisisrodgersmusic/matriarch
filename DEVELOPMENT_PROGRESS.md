@@ -39,3 +39,7 @@ Moved the preset strip above the modules. The generated control map and artwork 
 ## 0.2.3
 
 Save and Export Preset now round float residue within 0.00001 of an integer for stepped controls when writing files. File import remains strict. Both paths read the temporary JSON file back before replacing an existing file. Errors now distinguish invalid parameters, names, versions, routing and unit algorithms. Export captures the live sound before showing the file dialog and can recover it if the original file is gone. The default export location is the Desktop. DSP, automation IDs, factory data and file format version 1 remain unchanged.
+
+## 0.2.4
+
+New instances and sessions without a stored width start at the panel's native 1712 × 752 size. The editor retains its display limits and saved widths. The host regression covers both default paths and explicit project sizes.

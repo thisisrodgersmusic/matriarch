@@ -132,7 +132,7 @@ constexpr int formatVersion = 1, unitAlgorithm = 1;
 #ifdef JucePlugin_VersionString
 constexpr auto pluginVersion = JucePlugin_VersionString;
 #else
-constexpr auto pluginVersion = "0.2.3";
+constexpr auto pluginVersion = "0.2.4";
 #endif
 
 inline bool objectSize(const var &v, int n) {

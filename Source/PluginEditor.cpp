@@ -7,7 +7,7 @@ namespace {
 using namespace juce;
 using Pt = Point<float>;
 
-constexpr int width = 1712, height = 752;
+constexpr int width = Processor::defaultUiWidth, height = 752;
 int keyFor(const String &name) {
   for (int i = 0; i < lab::count; i++)
     if (name == lab::specs[i].id)

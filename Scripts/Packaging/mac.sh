@@ -10,7 +10,7 @@ done
 ditto "$src/AU/Matriarch Lab.component" "$plugins/Components/Matriarch Lab.component"
 ditto "$src/VST3/Matriarch Lab.vst3" "$plugins/VST3/Matriarch Lab.vst3"
 ditto "$src/Standalone/Matriarch Lab.app" "$root/Applications/Matriarch Lab.app"
-pkgbuild --root "$root" --identifier music.rodgers.matriarch.lab --version 0.2.3 Matriarch-Lab-unsigned.pkg
+pkgbuild --root "$root" --identifier music.rodgers.matriarch.lab --version 0.2.4 Matriarch-Lab-unsigned.pkg
 pkgutil --payload-files Matriarch-Lab-unsigned.pkg > "$root/payload.txt"
 for path in "Library/Audio/Plug-Ins/Components/Matriarch Lab.component" "Library/Audio/Plug-Ins/VST3/Matriarch Lab.vst3" "Applications/Matriarch Lab.app"; do
   grep -F "$path/Contents/MacOS/Matriarch Lab" "$root/payload.txt"

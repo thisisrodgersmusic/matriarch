@@ -77,6 +77,8 @@ int main(int argc, char **argv) {
   if (!presetFiles())
     return 80;
   Processor synth;
+  if (synth.uiWidth != 1712)
+    return 81;
   for (int n : {2, 128, 7351, 938609, 2905436, 4194303, 4194304, 4194305, 1}) {
     synth.set(lab::unitSeed, n);
     if (synth.patch().value[lab::unitSeed] != n) {
@@ -129,7 +131,10 @@ int main(int argc, char **argv) {
   synth.set(lab::count, lab::sources);
   if (synth.patch().wires[0] != lab::sources)
     return 11;
+  synth.uiWidth = 1284;
   synth.setStateInformation(legacy.getData(), int(legacy.getSize()));
+  if (synth.uiWidth != 1712)
+    return 82;
   if (synth.patch().wires != before.wires ||
       synth.patch().value[lab::sync] != 0 ||
       synth.patch().value[lab::sequencer] != 1) {
